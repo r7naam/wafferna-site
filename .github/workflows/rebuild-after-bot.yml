@@ -1,7 +1,8 @@
 name: Rebuild after offers bot
 # The offers bot (Wafferna Bot) rewrites the homepage cards block with 6 offers
 # and updates data/offers.json. This job restores 21 homepage cards and
-# regenerates the Amazon / Noon / AliExpress store pages after each bot push.
+# regenerates the Amazon / AliExpress store pages after each bot push. tools/drop_stores.py drops any offer
+# from a store the site no longer carries (Noon), so data/offers.json and sitemap.xml are pushed too.
 on:
   push:
     branches: [main]
@@ -26,4 +27,4 @@ jobs:
       - name: Rebuild homepage hero + cards and store pages
         run: bash tools/rebuild_all.sh
       - name: Commit and push (regenerates on top of main if the bot pushed meanwhile)
-        run: bash tools/push_generated.sh "إعادة بناء بطاقات الرئيسية وصفحات المتاجر بعد تحديث العروض" index.html offers/amazon.html offers/noon.html offers/aliexpress.html offers/img "offers/offer-*.html"
+        run: bash tools/push_generated.sh "إعادة بناء بطاقات الرئيسية وصفحات المتاجر بعد تحديث العروض" index.html offers/amazon.html offers/aliexpress.html offers/img "offers/offer-*.html" offers/index.html "offers/under-*.html" offers/big-discounts.html data/offers.json sitemap.xml

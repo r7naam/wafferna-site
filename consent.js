@@ -40,7 +40,7 @@
 })();
 /* store badge colors: mark .tag/.merchant with the store key so CSS can color them */
 (function () {
-  var d = document, K = { amazon: 1, noon: 1, aliexpress: 1 };
+  var d = document, K = { amazon: 1, aliexpress: 1 };
   function run() {
     d.querySelectorAll('.ocard .tag,.deal .merchant').forEach(function (e) {
       var s = (e.textContent || '').trim().toLowerCase();

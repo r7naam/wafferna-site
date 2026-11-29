@@ -7,7 +7,7 @@
 2. load_picks(): every explained Amazon product page (amazon-*.html in the repo root,
    except amazon-picks*.html) as a small dict, newest first. Upload a new amazon-*.html
    page and it joins the latest offers on the homepage and on /offers/amazon.html after the next rebuild.
-3. fix_drawer(): side menu without the "منتجات أمازون" link and with the three store shortcuts,
+3. fix_drawer(): side menu without the "منتجات أمازون" link and with the two store shortcuts,
    plus the topic hub links (add_hub_links()).
 """
 import html, re
@@ -23,15 +23,22 @@ _STORES = {
     "علي إكسبرس": "AliExpress", "على اكسبرس": "AliExpress",
 }
 
+# Stores the site no longer carries (Noon removed 2026-11-29). Their offers are dropped from data/offers.json
+# and their pages become redirects by tools/drop_stores.py; nothing else should ever show them.
+DROPPED_STORES = {"Noon"}
+
+def is_dropped(o):
+    return norm_store(o.get("store")) in DROPPED_STORES
+
 def norm_store(s):
     """'أمازون' / 'amazon' / ' Amazon ' -> 'Amazon'. Unknown names are returned unchanged."""
     k = " ".join(str(s or "").split())
     return _STORES.get(k.lower(), k)
 
 def store_key(s):
-    """CSS key used in class names and data-s: amazon / noon / aliexpress / other."""
+    """CSS key used in class names and data-s: amazon / aliexpress / other."""
     k = norm_store(s).lower()
-    return k if k in ("amazon", "noon", "aliexpress") else "other"
+    return k if k in ("amazon", "aliexpress") else "other"
 
 _unesc = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
@@ -71,7 +78,7 @@ _CART = ('<svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><cir
 DRAWER_OLD = '<li><a href="/amazon-picks.html">منتجات أمازون</a></li>'
 DRAWER_NEW = '<li class="dr-stores">' + "".join(
     f'<a class="dst" href="/offers/{k}.html" aria-label="عروض {ar}"><span class="sdot st-{k}" aria-hidden="true">{_CART}</span>{en}</a>'
-    for k, en, ar in (("amazon", "Amazon", "أمازون"), ("noon", "Noon", "نون"), ("aliexpress", "AliExpress", "علي اكسبرس"))) + '</li>'
+    for k, en, ar in (("amazon", "Amazon", "أمازون"), ("aliexpress", "AliExpress", "علي اكسبرس"))) + '</li>'
 
 def fix_drawer(t):
     t = t.replace('<img src="/wordmark-light.png" alt="Wafferna"', '<img src="/wordmark-light.png" alt=""')  # brand name is already in the link\'s aria-label

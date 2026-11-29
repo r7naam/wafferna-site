@@ -143,7 +143,7 @@ main a.obtn:not([class*="st-"])::after{content:"";width:19px;height:19px;flex:0 
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.4'/%3E%3Ccircle cx='18' cy='20' r='1.4'/%3E%3Cpath d='M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6'/%3E%3C/svg%3E") center/contain no-repeat}
 main a.obtn[href*="aliexpress"]:not([class*="st-"]){background:#DC2A00;color:#fff}
 main a.obtn[href*="amazon"]:not([class*="st-"]),main a.obtn[href*="amzn"]:not([class*="st-"]){background:#131921;color:#fff}
-main a.obtn[href*="noon"]:not([class*="st-"]){background:#FEEE00;color:#20201f}
+
 main a.obtn:not([class*="st-"]):hover{filter:brightness(1.1)}
 
 /* footer band, same as the home page */
@@ -227,13 +227,13 @@ main.tips-page .tip-feature:after{grid-column:2;grid-row:4;margin:8px 22px 20px;
 
 /* store badges = each store's own colors */
 main .ocard .tag[data-s=amazon]{background:#131921;color:#fff}
-main .ocard .tag[data-s=noon]{background:#FEEE00;color:#20201f}
+
 main .ocard .tag[data-s=aliexpress]{background:#DC2A00;color:#fff}
 main .ocard .tag[data-s]{font-family:Arial,Helvetica,sans-serif;font-weight:800}
 
-/* side menu: store shortcuts (Amazon / Noon / AliExpress) in each store's colour */
-.sdot{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;flex:none}.sdot svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sdot.st-amazon{background:#131921;color:#fff}.sdot.st-noon{background:#FEEE00;color:#20201f}.sdot.st-aliexpress{background:#DC2A00;color:#fff}
-.drawer .dr-list>li.dr-stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0}.drawer .dr-list a.dst{flex-direction:column;justify-content:center;gap:6px;min-height:76px;margin:0;padding:8px 2px;border:1.5px solid var(--dline);border-radius:14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:800}.dst .sdot{width:34px;height:34px}
+/* side menu: store shortcuts (Amazon / AliExpress) in each store's colour */
+.sdot{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;flex:none}.sdot svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sdot.st-amazon{background:#131921;color:#fff}.sdot.st-aliexpress{background:#DC2A00;color:#fff}
+.drawer .dr-list>li.dr-stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0}.drawer .dr-list a.dst{flex-direction:column;justify-content:center;gap:6px;min-height:76px;margin:0;padding:8px 2px;border:1.5px solid var(--dline);border-radius:14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:800}.dst .sdot{width:34px;height:34px}
 
 /* product photo on the Amazon product pages: never wider than the phone screen */
 main .pimg{display:block;width:100%;max-width:440px;height:auto;margin:18px auto 6px;border-radius:16px;background:#fff;border:1px solid var(--line)}

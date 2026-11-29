@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Generate /offers/aliexpress.html, /offers/amazon.html, /offers/noon.html
+"""Generate /offers/aliexpress.html and /offers/amazon.html
 from data/offers.json. Run from the repo root:  python3 tools/build_store_pages.py
 Uses offers/under-100.html as the shell (head, header, drawer, footer)."""
 import json, html, re, sys
 from pathlib import Path
-from wf_lib import norm_store, store_key, load_picks, fix_drawer, fmt_price, is_deal
+from wf_lib import norm_store, store_key, load_picks, fix_drawer, fmt_price, is_deal, is_dropped
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
-offers = [o for o in json.loads((ROOT / "data/offers.json").read_text("utf-8")) if not o.get("archived") and is_deal(o)]
+offers = [o for o in json.loads((ROOT / "data/offers.json").read_text("utf-8")) if not o.get("archived") and is_deal(o) and not is_dropped(o)]
 for o in offers:
     o["store"] = norm_store(o["store"])  # أمازون -> Amazon, so the offer lands on its store page
 PICKS = load_picks()
@@ -50,27 +50,16 @@ STORES = {
          "راجع مدة التوصيل وسياسة الإرجاع المذكورة في صفحة المنتج."],
    faq=[("هل السعر هنا نهائي؟","لا، هو سعر وقت النشر. السعر النهائي هو المعروض في صفحة أمازون عند الدفع."),
         ("هل تحصلون على عمولة؟","نعم، بصفتنا مشاركين في برنامج أمازون للعمولة نكسب من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.")]),
- "noon": dict(db="Noon", ar="نون", page="noon.html", cls="st-noon",
-   cover="/covers/og-store-comparison.jpg",
-   h1="عروض نون: منتجات مختارة بأسعار محدّثة",
-   title="عروض نون السعودية | منتجات مختارة | Wafferna",
-   desc="منتجات مختارة من نون مع السعر وقت النشر والسعر السابق إن وُجد. كل عرض له صفحة بتفاصيله، ومقارنة بين نون وأمازون وعلي اكسبرس.",
-   lead="هنا العروض المنشورة من نون في وفّرنا، الأحدث أولاً. السعر المكتوب هو سعر وقت النشر، وقد يتغير في صفحة المتجر.",
-   tips=["قارن السعر نفسه في أمازون ونون قبل الشراء، واقرأ <a href=\"/noon-amazon-aliexpress-comparison.html\">مقارنة نون وأمازون وعلي اكسبرس</a>.",
-         "تحقق من اسم البائع وسياسة الإرجاع في صفحة المنتج.",
-         "إن كنت ستقسّط، راجع <a href=\"/tabby-tamara-installments.html\">دليل التقسيط مع تابي وتمارا</a> قبل الدفع."],
-   faq=[("هل السعر هنا نهائي؟","لا، هو سعر وقت النشر. السعر النهائي هو المعروض في صفحة نون عند الدفع."),
-        ("هل تحصلون على عمولة؟","بعض الروابط تسويقية، وقد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك. راجع صفحة من نحن.")]),
 }
 
 EMOJI = __import__("re").compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]+")
 clean = lambda s: " ".join(EMOJI.sub("", str(s)).split()).rstrip("!").strip()
 
 # side-menu store shortcuts: kept inline so the page does not depend on which style.css version is cached
-DR_CSS = ('.drawer .dr-list>li.dr-stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0}'
+DR_CSS = ('.drawer .dr-list>li.dr-stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0}'
           '.drawer .dr-list a.dst{flex-direction:column;justify-content:center;gap:6px;min-height:76px;margin:0;padding:8px 2px;border:1.5px solid var(--dline);border-radius:14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:800}'
           '.sdot{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;flex:none}.sdot svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
-          '.sdot.st-amazon{background:#131921;color:#fff}.sdot.st-noon{background:#FEEE00;color:#20201f}.sdot.st-aliexpress{background:#DC2A00;color:#fff}')
+          '.sdot.st-amazon{background:#131921;color:#fff}.sdot.st-aliexpress{background:#DC2A00;color:#fff}')
 
 def card(o):
     seo = o.get("seo") or {}
@@ -134,7 +123,7 @@ def build(key, s):
 </main>'''
     mid = fix_drawer(middle)  # header/drawer from the shell, with the store shortcuts in the side menu
     style = ('<style>' + DR_CSS + '.storenav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}.stab{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-weight:800;text-decoration:none;border:2px solid transparent}'
-             '.stab.on{opacity:1;border-color:var(--ink)}.stab.st-aliexpress{background:#DC2A00;color:#fff}.stab.st-amazon{background:#131921;color:#fff}.stab.st-noon{background:#FEEE00;color:#20201f}'
+             '.stab.on{opacity:1;border-color:var(--ink)}.stab.st-aliexpress{background:#DC2A00;color:#fff}.stab.st-amazon{background:#131921;color:#fff}'
              '.ocard{position:relative}.ocard .pill{position:absolute;inset-inline-start:20px;top:20px;background:var(--gold);color:var(--ink);padding:0 10px;border-radius:8px;font-weight:800;font-size:14px}.ocard .old{color:var(--muted);font-weight:400;margin-inline-start:6px}</style>\n')
     out = h + style + mid + body + tail
     (ROOT / "offers" / s["page"]).write_text(out, "utf-8")

@@ -21,20 +21,20 @@ HUBS = [
     "slug": "tools", "name": "أدوات التسوق الذكي", "side": "أدوات التسوق الذكي",
     "title": "حاسبات التسوق: الجمارك والضريبة والخصم | Wafferna",
     "h1": "أدوات التسوق الذكي: احسب قبل ما تدفع",
-    "desc": "حاسبات مجانية تحسب لك قبل الشراء: الجمارك والضريبة على طلبك الخارجي، ضريبة 15%، الخصم الحقيقي، ومقارنة السعر النهائي بين نون وأمازون وعلي إكسبرس.",
+    "desc": "حاسبات مجانية تحسب لك قبل الشراء: الجمارك والضريبة على طلبك الخارجي، ضريبة 15%، الخصم الحقيقي، ومقارنة السعر النهائي بين أمازون وعلي إكسبرس.",
     "cover": "og-customs-calculator",
     "lead": "السعر المكتوب على المنتج نادراً ما يكون اللي تدفعه فعلاً. الشحن وضريبة القيمة المضافة والجمارك ورسوم المعالجة تنضاف في آخر خطوة، والخصم المعلن قد يكون محسوباً من سعر مرفوع. هذي الأدوات تعطيك الرقم الحقيقي قبل ما تضغط «ادفع».",
     "steps": [
       "طلبك من متجر خارج السعودية؟ ابدأ بـ<a href=\"customs-calculator.html\">حاسبة الجمارك والضريبة</a> لتعرف الإجمالي بعد وصوله.",
       "تشوف سعراً بدون ضريبة أو تبي تعرف كم الضريبة داخل سعر شامل؟ استخدم <a href=\"vat-calculator.html\">حاسبة ضريبة 15%</a>.",
       "العرض يقول خصم كبير؟ أدخل السعرين في <a href=\"discount-calculator.html\">حاسبة الخصم الحقيقي</a> بعد إضافة الشحن.",
-      "نفس المنتج في أكثر من متجر؟ قارن السعر النهائي في <a href=\"noon-amazon-aliexpress-comparison.html\">مقارنة نون وأمازون وعلي إكسبرس</a>.",
+      "نفس المنتج في أكثر من متجر؟ قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>.",
     ],
     "groups": [
-      ("الحاسبات", ["customs-calculator", "vat-calculator", "discount-calculator", "noon-amazon-aliexpress-comparison"]),
+      ("الحاسبات", ["customs-calculator", "vat-calculator", "discount-calculator", "amazon-aliexpress-comparison"]),
       ("أدوات قبل الشراء وبعده", ["running-shoes-size-guide", "aliexpress-tracking-status"]),
     ],
-    "members": ["vat-calculator", "discount-calculator", "noon-amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator"],
+    "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator"],
     "note": "الحاسبات تعطي تقديراً مبنياً على القواعد المنشورة، والرقم النهائي هو ما يظهر في صفحة الدفع أو في فاتورة شركة الشحن.",
   },
   {
@@ -133,7 +133,7 @@ def webp_set(cover):
 def card(p, first):
     src, srcset, w, h = webp_set(p["cover"])
     load = 'fetchpriority="high"' if first else 'loading="lazy"'
-    tag = "فيديو قصير" if p["video"] else ("أداة" if "calculator" in p["slug"] or p["slug"] in ("aliexpress-tracking-status", "running-shoes-size-guide", "noon-amazon-aliexpress-comparison") else "دليل")
+    tag = "فيديو قصير" if p["video"] else ("أداة" if "calculator" in p["slug"] or p["slug"] in ("aliexpress-tracking-status", "running-shoes-size-guide", "amazon-aliexpress-comparison") else "دليل")
     return (f'    <a class="tip" href="{p["slug"]}.html"><img src="{src}" srcset="{srcset}" sizes="(max-width:600px) 90vw, 360px" '
             f'width="{w}" height="{h}" alt="{E(p["alt"])}" {load} decoding="async"><span class="tag">{tag}</span>'
             f'<b>{E(p["h1"])}</b><span>{E(short(p["desc"]))}</span></a>')
@@ -232,7 +232,7 @@ def patch_menus():
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from wf_lib import add_hub_links
-    files = sorted(ROOT.glob("*.html")) + [ROOT / "offers" / f"{s}.html" for s in ("amazon", "noon", "aliexpress")]
+    files = sorted(ROOT.glob("*.html")) + [ROOT / "offers" / f"{s}.html" for s in ("amazon", "aliexpress")]
     n = 0
     for p in files:
         t = p.read_text("utf-8"); new = add_hub_links(t)

@@ -81,7 +81,7 @@ def sitemap():
     newest = max((o.get("updated") or o.get("created") or "")[:10] for o in offers)
     if not newest: return
     for path in ("", "offers/", "offers/under-100.html", "offers/under-50.html", "offers/big-discounts.html",
-                 "offers/amazon.html", "offers/noon.html", "offers/aliexpress.html"):
+                 "offers/amazon.html", "offers/aliexpress.html"):
         t = re.sub(r"(<loc>" + re.escape(f"{SITE}/{path}") + r"</loc><lastmod>)[^<]*", r"\g<1>" + newest, t)
     p.write_text(t, "utf-8")
 
@@ -90,7 +90,7 @@ changed = 0
 # Only files this repo's Action builds. Files the server bot rewrites (offers/offer-*.html, offers/index.html,
 # under-*.html, big-discounts.html, sitemap.xml) must NOT be edited here: the bot merges without rebase and
 # aborts its push on any conflict.
-OWNED = ["index.html", "offers/amazon.html", "offers/noon.html", "offers/aliexpress.html"]
+OWNED = ["index.html", "offers/amazon.html", "offers/aliexpress.html"]
 for p in [ROOT / f for f in OWNED]:
     t = p.read_text("utf-8"); n = IMG_RE.sub(fix_img, t)
     if n != t:

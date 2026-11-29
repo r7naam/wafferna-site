@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Rebuild everything that is generated from data/offers.json (used by the workflows).
 set -euo pipefail
+# drop offers from stores the site no longer carries (Noon) before anything is built from data/offers.json
+python3 tools/drop_stores.py
 python3 tools/build_home_cards.py 21
 python3 tools/build_store_pages.py
 pip install --quiet pillow

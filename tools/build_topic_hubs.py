@@ -53,7 +53,7 @@ HUBS = [
     "groups": [
       ("الجمارك والرسوم", ["customs-exemption-limit", "aliexpress-customs-guide", "customs-calculator"]),
       ("تتبع الشحنة", ["shipment-tracking", "aliexpress-tracking-status"]),
-      ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days"]),
+      ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-price-dropped-after-purchase"]),
     ],
     "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status"],
     "note": "الأنظمة والرسوم قد تتغير. نذكر المصدر الرسمي داخل كل دليل، وإن وجدت معلومة تغيّرت فراسلنا على info@wafferna.com.",
@@ -75,6 +75,7 @@ HUBS = [
       ("الأدلة", ["fake-stores", "fake-reviews", "real-discount"]),
       ("فيديوهات: متجر ورابط ورسالة", ["video-trusted-store", "video-new-store-5-checks", "video-fake-link-check", "video-fake-shipping-sms", "video-fake-reviews-amazon"]),
       ("فيديوهات: حيل الأسعار", ["video-price-history", "video-dark-patterns", "video-personalized-pricing", "video-store-tricks"]),
+      ("فيديوهات: فخاخ العروض", ["video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
     ],
     "members": ["fake-stores", "fake-reviews", "real-discount"],
     "note": "لو دفعت لمتجر أو رابط احتيالي: تواصل مع بنكك فوراً لإيقاف البطاقة، ثم بلّغ عن الحساب أو المتجر عبر القنوات الرسمية.",
@@ -95,7 +96,7 @@ HUBS = [
     "groups": [
       ("الأدلة", ["safe-payment", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"]),
       ("فيديوهات: قرار الشراء", ["video-before-you-pay", "video-24h-rule", "video-impulse-buying"]),
-      ("فيديوهات: الخصم من حسابك والاشتراكات", ["video-charged-no-order", "video-amazon-prime-price"]),
+      ("فيديوهات: الخصم من حسابك والاشتراكات", ["video-charged-no-order", "video-amazon-prime-price", "video-bank-card-extra-discount"]),
     ],
     "members": ["safe-payment", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"],
     "note": "شروط التقسيط والرسوم المتأخرة تحددها كل شركة وتتغير. ارجع دائماً لشروط الشركة قبل الموافقة.",

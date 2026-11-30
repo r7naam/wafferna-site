@@ -59,7 +59,7 @@ footer a{display:inline-block;padding:12px 0;margin-inline-end:16px}
 .sh-btn:hover,.sh-btn:focus-visible{background:rgba(61,57,41,.10)}.sh-btn:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .sh-btn i{display:block;width:26px;height:18px;background:linear-gradient(var(--ink),var(--ink)) 0 0/26px 3px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 50%/18px 3px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 100%/26px 3px no-repeat;background-position:100% 0,100% 50%,100% 100%}
 .sh-logo{justify-self:center;display:flex;align-items:center;gap:8px;line-height:0;min-height:48px;padding:0}@media(max-width:340px){.sh-logo img:last-child{width:140px;height:auto}}
-.mk{height:30px;width:auto}.dr-lg{display:flex;align-items:center;gap:10px;line-height:0}.dr-lg .mk{height:34px}
+.mk{height:30px;width:auto}.dr-lg{display:flex;align-items:center;gap:10px;line-height:0;min-height:48px}.dr-lg .mk{height:34px}
 .sh-logo img{height:30px;width:auto;display:block}
 .sh-tg{justify-self:end;width:48px;height:48px;display:grid;place-items:center;color:var(--ink);border-radius:12px;text-decoration:none}
 .sh-tg:hover,.sh-tg:focus-visible{background:rgba(61,57,41,.10)}.sh-tg:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
@@ -71,7 +71,7 @@ footer a{display:inline-block;padding:12px 0;margin-inline-end:16px}
 html.lock{overflow:hidden}
 .dr-top{display:flex;align-items:center;justify-content:space-between}
 .dr-top img{height:34px;width:auto;display:block}
-.dr-x{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;font-size:30px;line-height:1;border-radius:12px;color:var(--bg)}
+.dr-x{all:unset;box-sizing:border-box;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;font-size:30px;line-height:1;border-radius:12px;color:var(--bg)}
 .dr-x:hover,.dr-x:focus-visible{background:rgba(238,236,226,.12)}.dr-x:focus-visible{outline:3px solid var(--gold)}
 .dr-list{list-style:none;margin:22px 0 0;padding:0}
 .dr-list>li{margin:0;border-bottom:1px solid rgba(238,236,226,.08)}
@@ -82,7 +82,7 @@ html.lock{overflow:hidden}
 .dr-list a:hover,.dr-list summary:hover{color:var(--gold)}
 .dr-list a:focus-visible,.dr-list summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 .dr-sub{list-style:none;margin:0 0 10px;padding:0 14px 0 0;padding-inline:0 14px}
-.dr-sub a{font-weight:500;font-size:17px;min-height:46px;color:#D3D0C7}
+.dr-sub a{font-weight:500;font-size:17px;min-height:48px;color:#D3D0C7}
 .bdg{font-size:12px;font-weight:800;line-height:1.7;padding:0 10px;border-radius:999px;background:rgba(238,236,226,.1);flex:none;margin-inline-start:auto;margin-inline-end:4px}
 .bdg.n{color:#4be08b}.bdg.b{color:var(--gold)}.bdg.v{color:#ff9d7a}
 .dr-soc{margin-top:26px}
@@ -158,7 +158,7 @@ footer .note b{color:#fff}
 .drawer .dr-lg{gap:8px}
 .drawer .dr-lg .mk{height:30px;width:auto}
 .drawer .dr-lg img:not(.mk){height:auto;width:min(150px,38vw)}
-.drawer .dr-x{width:44px;height:44px;border:1.5px solid rgba(243,239,227,.4);border-radius:50%;font-size:24px;flex:none;color:#f3efe3}
+.drawer .dr-x{width:48px;height:48px;border:1.5px solid rgba(243,239,227,.4);border-radius:50%;font-size:24px;flex:none;color:#f3efe3}
 .drawer .dr-x:hover,.drawer .dr-x:focus-visible{background:rgba(243,239,227,.14);border-color:var(--gold)}
 .drawer .dr-list{margin-top:6px}
 .drawer .dr-list>li{border-bottom:1px dashed var(--dline)}
@@ -170,7 +170,7 @@ footer .note b{color:#fff}
 .drawer .dr-list details[open]{background:var(--dstub);border-radius:14px;margin-inline:-10px;padding:0 10px 8px}
 .drawer .dr-list details[open]>summary{margin-inline:-10px;padding-inline:10px;color:var(--accent-d)}
 .drawer .dr-sub{padding:0;margin:0}
-.drawer .dr-sub a{justify-content:flex-start;gap:12px;min-height:46px;font-size:16px;font-weight:500;color:var(--ink);padding-inline:8px;margin-inline:0}
+.drawer .dr-sub a{justify-content:flex-start;gap:12px;min-height:48px;font-size:16px;font-weight:500;color:var(--ink);padding-inline:8px;margin-inline:0}
 .drawer .dr-sub a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 .drawer .dr-sub a:hover{background:rgba(61,57,41,.08);color:var(--accent-d)}
 .drawer .bdg{margin:0;padding:1px 10px;border-radius:8px;font-size:12px;line-height:1.7}
@@ -196,6 +196,7 @@ footer .note b{color:#fff}
 <meta name="twitter:image" content="https://wafferna.com/covers/og-about.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "وفّرنا | Wafferna", "alternateName": "Wafferna", "url": "https://wafferna.com/", "logo": {"@type": "ImageObject", "url": "https://wafferna.com/favicon-192.png", "width": 192, "height": 192}, "slogan": "وفّر أكثر، وادفع أقل", "sameAs": ["https://t.me/Wafferna", "https://www.youtube.com/@wafferna", "https://www.instagram.com/wafferna", "https://www.tiktok.com/@waffernaa", "https://x.com/Waffernaa", "https://www.snapchat.com/add/wafferna"], "email": "info@wafferna.com", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "info@wafferna.com", "availableLanguage": ["ar"]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "من نحن", "url": "https://wafferna.com/about.html", "inLanguage": "ar", "about": {"@type": "Organization", "name": "وفّرنا | Wafferna"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://wafferna.com/"},{"@type":"ListItem","position":2,"name":"من نحن","item":"https://wafferna.com/about.html"}]}</script>
 </head>
 <body>
 <header class="site-header">

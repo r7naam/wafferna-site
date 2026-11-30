@@ -33,7 +33,7 @@ CSS = ('<style>.vid{position:relative;aspect-ratio:16/9;border-radius:18px;overf
  '.vid-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#C15F3C;box-shadow:0 8px 24px rgba(61,57,41,.35)}'
  '.vid-play:after{content:"";position:absolute;left:30px;top:22px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #EEECE2}.vid-btn:focus-visible{outline:3px solid #C15F3C;outline-offset:-3px}'
  '.vp-sum{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 20px 16px;margin-top:22px}.vp-sum h2{margin-top:14px}'
- '.srcs a{display:inline-block;padding:10px 0;min-height:44px;line-height:24px}.srcs ul{margin:0;padding-inline-start:20px}'
+ '.srcs a{display:inline-block;padding:10px 0;min-height:48px;line-height:24px}.srcs ul{margin:0;padding-inline-start:20px}'
  '.vp-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}'
  '.vp-card{display:flex;flex-direction:column;background:#E9DFC9;color:#3D3929;border:1px solid rgba(61,57,41,.14);border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 10px 20px -14px rgba(61,57,41,.5)}'
  '.vp-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}.vp-card b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding:10px 12px 12px;font-size:14px;line-height:1.6}'

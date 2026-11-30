@@ -95,4 +95,11 @@ for p in [ROOT / f for f in OWNED]:
     t = p.read_text("utf-8"); n = IMG_RE.sub(fix_img, t)
     if n != t:
         p.write_text(n, "utf-8"); changed += 1
+# offers/index.html is rewritten by the server bot without JSON-LD, so its BreadcrumbList + ItemList are
+# put back here on every rebuild (the rebuild-after-bot workflow pushes this file, so nothing is lost).
+p = ROOT / "offers/index.html"
+if p.exists():
+    t = p.read_text("utf-8"); n = offers_index_ld(IMG_RE.sub(fix_img, t))
+    if n != t:
+        p.write_text(n, "utf-8"); changed += 1
 print(f"html: {changed} files updated")

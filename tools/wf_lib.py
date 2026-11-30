@@ -10,7 +10,7 @@
 3. fix_drawer(): side menu without the "منتجات أمازون" link and with the two store shortcuts,
    plus the topic hub links (add_hub_links()).
 """
-import html, re
+import html, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,3 +111,65 @@ def fmt_price(v):
 def is_deal(o):
     """Announcements (no price, non-Amazon) are not deals: keep them off the deal grids. Amazon offers may omit prices on purpose."""
     return not (o.get("price") is None and store_key(norm_store(o.get("store"))) != "amazon")
+
+# ---- one publisher identity for the whole site -----------------------------------------
+# Every Article / VideoObject / WebApplication / CollectionPage on the site must point at the
+# SAME Organization node, so Google merges all pages under one publisher entity instead of
+# treating each page's "Wafferna" as a separate thing. Before this the site emitted six
+# different publisher shapes and only one page used @id.
+#   publisher -> ORG      (the full node, so each page is self-sufficient)
+#   author    -> ORG_REF  (a reference; the node is already defined on the page by publisher)
+SITE = "https://wafferna.com"
+ORG_ID = SITE + "/#organization"
+
+def org(full=True):
+    """full=True -> the Organization node (with @id). full=False -> a bare {"@id": ...} reference."""
+    if not full:
+        return {"@id": ORG_ID}
+    return {"@type": "Organization", "@id": ORG_ID, "name": "وفّرنا | Wafferna",
+            "url": SITE + "/",
+            "logo": {"@type": "ImageObject", "url": SITE + "/logo.png", "width": 260, "height": 151}}
+
+ORG, ORG_REF = org(), org(False)
+# schema types that should carry both author and publisher
+AUTHORED = ("Article", "NewsArticle", "BlogPosting", "VideoObject", "WebApplication", "CollectionPage")
+
+def set_publisher(node):
+    """Give one schema node the shared publisher/author identity. Returns True if anything changed."""
+    if not isinstance(node, dict) or node.get("@type") not in AUTHORED:
+        return False
+    before = (node.get("publisher"), node.get("author"))
+    node["publisher"] = ORG
+    node["author"] = ORG_REF
+    return before != (node["publisher"], node["author"])
+
+def walk_schema(obj, fn):
+    """Apply fn to every dict in a parsed JSON-LD tree. Returns True if any call changed something."""
+    hit = False
+    if isinstance(obj, dict):
+        hit = bool(fn(obj)) or hit
+        for v in obj.values():
+            hit = walk_schema(v, fn) or hit
+    elif isinstance(obj, list):
+        for v in obj:
+            hit = walk_schema(v, fn) or hit
+    return hit
+
+# The WebSite entity: WebPage-type pages (the explained Amazon product pages) carry no publisher of
+# their own in schema.org terms, so they join the graph through isPartOf -> WebSite -> publisher.
+WEBSITE_ID = SITE + "/#website"
+WEBSITE_REF = {"@id": WEBSITE_ID}
+WEBSITE = {"@type": "WebSite", "@id": WEBSITE_ID, "name": "وفّرنا | Wafferna",
+           "url": SITE + "/", "inLanguage": "ar", "publisher": ORG_REF}
+
+def set_site(node):
+    """Link a WebPage/AboutPage to the shared WebSite + Organization, and give any WebSite node its @id."""
+    if not isinstance(node, dict):
+        return False
+    before = json.dumps(node, sort_keys=True, ensure_ascii=False)
+    if node.get("@type") in ("WebPage", "AboutPage", "ItemPage", "CollectionPage"):
+        node["publisher"] = ORG
+        node["isPartOf"] = WEBSITE_REF
+    elif node.get("@type") == "WebSite":
+        node.update({k: v for k, v in WEBSITE.items() if k != "@type"})
+    return json.dumps(node, sort_keys=True, ensure_ascii=False) != before

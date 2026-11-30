@@ -102,4 +102,30 @@ if p.exists():
     t = p.read_text("utf-8"); n = offers_index_ld(IMG_RE.sub(fix_img, t))
     if n != t:
         p.write_text(n, "utf-8"); changed += 1
-print(f"html: {changed} files updated")
+
+# The bot also rewrites the listing pages with its own publisher shape. Point them back at the shared
+# Organization @id so every page on the site stays under one publisher entity. These files are in the
+# rebuild-after-bot push list, so the fix is re-applied after each bot update instead of being lost.
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wf_lib import set_publisher, set_site, walk_schema
+LD_RE = re.compile(r'(<script type="application/ld\+json"[^>]*>)(.*?)(</script>)', re.S)
+listing = 0
+for p in sorted((ROOT / "offers").glob("*.html")):
+    if p.name.startswith("offer-"):
+        continue
+    t = p.read_text("utf-8")
+
+    def norm(m):
+        try:
+            j = json.loads(m.group(2))
+        except ValueError:
+            return m.group(0)
+        if walk_schema(j, set_publisher) | walk_schema(j, set_site):
+            return m.group(1) + json.dumps(j, ensure_ascii=False, separators=(",", ":")) + m.group(3)
+        return m.group(0)
+
+    n = LD_RE.sub(norm, t)
+    if n != t:
+        p.write_text(n, "utf-8"); listing += 1
+print(f"html: {changed} files updated; publisher identity on {listing} listing pages")

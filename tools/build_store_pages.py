@@ -4,7 +4,7 @@ from data/offers.json. Run from the repo root:  python3 tools/build_store_pages.
 Uses offers/under-100.html as the shell (head, header, drawer, footer)."""
 import json, html, re, sys
 from pathlib import Path
-from wf_lib import norm_store, store_key, load_picks, fix_drawer, fmt_price, is_deal, is_dropped
+from wf_lib import norm_store, store_key, load_picks, fix_drawer, fmt_price, is_deal, is_dropped, ORG, ORG_REF, WEBSITE_REF
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
@@ -94,7 +94,7 @@ def build(key, s):
     grid = chr(10).join("    " + r[1] for r in rows).strip()
     others = "".join(f'<a href="/offers/{v["page"]}">{v["ar"]}</a> · ' for k, v in STORES.items() if k != key)
     ld = [
-      {"@context":"https://schema.org","@type":"CollectionPage","name":s["h1"],"url":url,"inLanguage":"ar","description":s["desc"],
+      {"@context":"https://schema.org","@type":"CollectionPage","name":s["h1"],"url":url,"inLanguage":"ar","description":s["desc"],"publisher":ORG,"author":ORG_REF,"isPartOf":WEBSITE_REF,
        "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":x["url"],"name":x["name"]} for i,x in enumerate(listed)]}},
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"الرئيسية","item":SITE+"/"},

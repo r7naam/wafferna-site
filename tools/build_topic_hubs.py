@@ -7,6 +7,10 @@ CollectionPage + ItemList + BreadcrumbList JSON-LD. Card titles/images come from
 so a hub never drifts from the page it points to.
 Video pages that have a matching article are left out on purpose (the article embeds the same video).
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wf_lib import ORG, ORG_REF, WEBSITE_REF
 import html, json, re
 from pathlib import Path
 
@@ -35,6 +39,12 @@ HUBS = [
       ("أدوات قبل الشراء وبعده", ["running-shoes-size-guide", "aliexpress-tracking-status"]),
     ],
     "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator"],
+    "faq": [
+      ('هل أرقام الحاسبات دقيقة ونهائية؟', 'الحاسبات تعطي تقديراً مبنياً على القواعد المنشورة من هيئة الزكاة والضريبة والجمارك. الرقم الملزم هو ما يظهر في صفحة الدفع لدى المتجر أو في فاتورة شركة الشحن، فاستخدم التقدير للمقارنة قبل الشراء لا كإقرار جمركي.'),
+      ('كم نسبة ضريبة القيمة المضافة في السعودية؟', '15% على قيمة الشحنة شاملة الشحن، ويُضاف إليها الرسم الجمركي إن وُجد ورسم المعالجة قبل حساب الضريبة.'),
+      ('هل أدفع جمارك على كل طلب من الخارج؟', 'لا. تُعفى الشحنات الشخصية من الرسم الجمركي إذا كانت قيمتها شاملة الشحن أقل من 1000 ريال، لكن ضريبة القيمة المضافة 15% ورسم المعالجة يبقيان مستحقين حتى تحت هذا الحد.'),
+      ('هل استخدام الأدوات مجاني؟', 'نعم، كل الحاسبات مجانية وتعمل داخل متصفحك بلا تسجيل، ولا نحفظ الأرقام التي تدخلها.'),
+    ],
     "note": "الحاسبات تعطي تقديراً مبنياً على القواعد المنشورة، والرقم النهائي هو ما يظهر في صفحة الدفع أو في فاتورة شركة الشحن.",
   },
   {
@@ -56,6 +66,13 @@ HUBS = [
       ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-price-dropped-after-purchase"]),
     ],
     "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status"],
+    "faq": [
+      ('كم الحد المعفى من الرسوم الجمركية للشحنات الشخصية؟', '1000 ريال شاملة الشحن، حسب توضيح هيئة الزكاة والضريبة والجمارك. القيمة تُحسب مع الشحن لا على سعر المنتج وحده.'),
+      ('هل تبقى الضريبة إذا كان طلبي أقل من الحد؟', 'نعم. الإعفاء يخص الرسم الجمركي فقط، وتبقى ضريبة القيمة المضافة 15% ورسم المعالجة البالغ 15 ريالاً على شحنات الأفراد من المتاجر الإلكترونية.'),
+      ('كم مدة الاسترجاع بعد استلام الطلب؟', 'يعطيك نظام التجارة الإلكترونية (المادة 13) سبعة أيام من يوم الاستلام لإلغاء الشراء، بشرط ألا تكون استخدمت المنتج، مع استثناءات مثل المنتجات المصنوعة حسب الطلب.'),
+      ('طلبي تأخر كثيراً، متى يحق لي الإلغاء واسترداد المبلغ؟', 'إذا تأخر الطلب أكثر من 15 يوماً من تاريخ الطلب دون أن تتفق مع المتجر على موعد آخر، يعطيك النظام (المادة 14) حق الإلغاء واسترداد المبلغ.'),
+      ('شحنتي متوقفة عند الجمارك، ماذا أفعل؟', 'غالباً تكون بانتظار سداد الرسوم أو استكمال بيانات. ادفع من تطبيق شركة الشحن أو موقعها الرسمي فقط، ولا تدفع عبر رابط وصلك في رسالة نصية.'),
+    ],
     "note": "الأنظمة والرسوم قد تتغير. نذكر المصدر الرسمي داخل كل دليل، وإن وجدت معلومة تغيّرت فراسلنا على info@wafferna.com.",
   },
   {
@@ -78,6 +95,13 @@ HUBS = [
       ("فيديوهات: فخاخ العروض", ["video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
     ],
     "members": ["fake-stores", "fake-reviews", "real-discount"],
+    "faq": [
+      ('كيف أتأكد أن المتجر الإلكتروني السعودي حقيقي؟', 'تحقق من تسجيله في منصة المركز السعودي للأعمال، وطابق اسمه وبياناته مع ما هو مكتوب في الموقع، وتأكد من وجود عنوان ووسيلة تواصل حقيقية وطريقة دفع موثوقة.'),
+      ('وصلتني رسالة تطلب رسوم شحن بسيطة عبر رابط، هل هي احتيال؟', 'هذا من أشهر أساليب الاحتيال في مواسم العروض. لا تدفع من الرابط، وادخل على حساب شركة الشحن أو المتجر بنفسك للتحقق من وجود أي رسوم مستحقة فعلاً.'),
+      ('أعطيت رمز التحقق OTP لشخص، ماذا أفعل الآن؟', 'اتصل ببنكك فوراً لإيقاف البطاقة والإبلاغ عن العملية. السرعة هنا هي الفارق، ولا تنتظر لترى إن كان سيُخصم مبلغ.'),
+      ('كيف أعرف أن الخصم وهمي؟', 'تابع سعر المنتج قبل العرض بأسبوعين على الأقل وسجّله، ثم قارنه بسعر العرض. الخصم المحسوب من سعر مرفوع قبل الموسم هو أشهر صور الخصم الوهمي.'),
+      ('أين أبلّغ عن متجر أو إعلان احتيالي؟', 'يمكنك الإبلاغ عبر تطبيق «بلاغ تجاري» أو الاتصال بـ«بيّنة» على 935. وإذا كان الأمر يخص بطاقتك البنكية فابدأ ببنكك أولاً.'),
+    ],
     "note": "لو دفعت لمتجر أو رابط احتيالي: تواصل مع بنكك فوراً لإيقاف البطاقة، ثم بلّغ عن الحساب أو المتجر عبر القنوات الرسمية.",
   },
   {
@@ -99,6 +123,12 @@ HUBS = [
       ("فيديوهات: الخصم من حسابك والاشتراكات", ["video-charged-no-order", "video-amazon-prime-price", "video-bank-card-extra-discount"]),
     ],
     "members": ["safe-payment", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"],
+    "faq": [
+      ('هل أحفظ بيانات بطاقتي في المتجر؟', 'تجنّبه قدر الإمكان، خصوصاً في متجر تتعامل معه لأول مرة. حفظ البطاقة يسهّل الشراء الاندفاعي ويزيد الضرر لو تعرّض المتجر لاختراق.'),
+      ('القسط صغير، لماذا أحتاج أحسبه؟', 'لأن الأقساط تتجمع. قسط من 100 ريال وآخر من 150 وثالث من 100 تعني 350 ريالاً تُخصم كل شهر. احسب مجموع أقساطك الحالية قبل إضافة قسط جديد.'),
+      ('انخصم من حسابي مبلغ لا أعرفه، ماذا أفعل؟', 'راجع كشف البطاقة وطابقه بفواتيرك، فقد يكون اشتراكاً تلقائياً أو تجربة مجانية انتهت. إذا لم تتعرّف على العملية فتواصل مع بنكك فوراً.'),
+      ('هل تتحول التجربة المجانية إلى اشتراك مدفوع تلقائياً؟', 'نعم في كثير من الخدمات، إذا لم تُلغِ قبل انتهاء مدة التجربة. سجّل موعد الإلغاء في تقويمك يوم تسجيل البطاقة لا بعده.'),
+    ],
     "note": "شروط التقسيط والرسوم المتأخرة تحددها كل شركة وتتغير. ارجع دائماً لشروط الشركة قبل الموافقة.",
   },
 ]
@@ -151,6 +181,9 @@ def build(hub, tpl, all_hubs):
         body.append("  </div>")
     others = " · ".join(f'<a href="{h["slug"]}.html">{E(h["name"])}</a>' for h in all_hubs if h is not hub)
     steps = "\n".join(f"    <li>{s}</li>" for s in hub["steps"])
+    faq = hub.get("faq") or []
+    faq_html = ("\n  <h2 id=\"faq\">أسئلة شائعة</h2>\n  <div class=\"faq\">"
+                + "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in faq) + "</div>") if faq else ""
     main = f'''<main class="wrap article tips-page">
   <p class="crumbs"><a href="/">الرئيسية</a> › <a href="tips.html">نصائح</a> › {E(hub["name"])}</p>
   <h1>{E(hub["h1"])}</h1>
@@ -161,15 +194,18 @@ def build(hub, tpl, all_hubs):
 {steps}
   </ol>
 {chr(10).join(body)}
+{faq_html}
   <p class="note">{E(hub["note"])}</p>
   <p class="note">أدلة أخرى: {others} · <a href="tips.html">كل النصائح</a></p>
 </main>'''
     cover_src = f"{SITE}/covers/{hub['cover']}.jpg"
     ld_page = {"@context": "https://schema.org", "@type": "CollectionPage", "name": hub["name"], "url": url, "inLanguage": "ar",
                "description": hub["desc"], "dateModified": UPDATED, "image": cover_src,
-               "isPartOf": {"@type": "WebSite", "name": "وفّرنا", "url": SITE + "/"},
-               "publisher": {"@type": "Organization", "name": "Wafferna", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/logo.png"}},
+               "isPartOf": WEBSITE_REF,
+               "publisher": ORG, "author": ORG_REF,
                "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}
+    ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]} if faq else None
     ld_bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "نصائح", "item": SITE + "/tips.html"},
@@ -190,8 +226,9 @@ def build(hub, tpl, all_hubs):
         t, n = re.subn(pat, lambda m: new, t, count=1)
         assert n == 1, pat
     t = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", t, flags=re.S)
-    t = t.replace("</head>", "<script type=\"application/ld+json\">" + json.dumps(ld_page, ensure_ascii=False) + "</script>\n"
-                  "<script type=\"application/ld+json\">" + json.dumps(ld_bc, ensure_ascii=False) + "</script>\n</head>", 1)
+    blocks = [ld_page, ld_bc] + ([ld_faq] if ld_faq else [])
+    t = t.replace("</head>", "".join('<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False) + "</script>\n"
+                                     for b in blocks) + "</head>", 1)
     t, n = re.subn(r"<main .*?</main>", lambda m: main, t, count=1, flags=re.S)
     assert n == 1
     (ROOT / f"{hub['slug']}.html").write_text(t, "utf-8", newline=LF)

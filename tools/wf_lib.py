@@ -27,8 +27,17 @@ _STORES = {
 # and their pages become redirects by tools/drop_stores.py; nothing else should ever show them.
 DROPPED_STORES = {"Noon"}
 
+# Products the site never shows, whatever the offers bot sends (dance gear such as pole-dance shoes, banned
+# 2026-12-01). Checked against the offer's title, note, link and SEO text; a match is dropped like a Noon offer.
+BANNED_PRODUCTS = re.compile(
+    r"رقص|راقص|بول\s*دانس|pole[\s_-]*danc|\bdanc(?:e|er|ers|ing)\b|stripper|exotic\s*danc|belly\s*danc", re.I)
+
+def is_banned(o):
+    text = " ".join(str(o.get(k) or "") for k in ("title", "note", "link"))
+    return bool(BANNED_PRODUCTS.search(text + " " + json.dumps(o.get("seo") or {}, ensure_ascii=False)))
+
 def is_dropped(o):
-    return norm_store(o.get("store")) in DROPPED_STORES
+    return norm_store(o.get("store")) in DROPPED_STORES or is_banned(o)
 
 def norm_store(s):
     """'أمازون' / 'amazon' / ' Amazon ' -> 'Amazon'. Unknown names are returned unchanged."""

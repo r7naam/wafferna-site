@@ -21,6 +21,7 @@
     <image:image><image:loc>https://wafferna.com/covers/fake-reviews.jpg</image:loc></image:image></url>
   <url><loc>https://wafferna.com/safe-payment.html</loc><lastmod>2026-11-30</lastmod>
     <image:image><image:loc>https://wafferna.com/covers/safe-payment.jpg</image:loc></image:image></url>
+<<<<<<< Updated upstream
   <url><loc>https://wafferna.com/customs-calculator.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://wafferna.com/aliexpress-customs-guide.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://wafferna.com/customs-exemption-limit.html</loc><lastmod>2026-11-20</lastmod></url>
@@ -28,6 +29,15 @@
   <url><loc>https://wafferna.com/shipment-tracking.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://wafferna.com/aliexpress-tracking-status.html</loc><lastmod>2026-11-30</lastmod><image:image><image:loc>https://wafferna.com/covers/tracking-status.jpg</image:loc></image:image></url>
  <url><loc>https://wafferna.com/white-friday-11-11-2026.html</loc><lastmod>2026-11-30</lastmod>
+=======
+  <url><loc>https://wafferna.com/customs-calculator.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://wafferna.com/aliexpress-customs-guide.html</loc><lastmod>2026-11-02</lastmod></url>
+  <url><loc>https://wafferna.com/customs-exemption-limit.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://wafferna.com/vat-calculator.html</loc><lastmod>2026-11-02</lastmod></url>
+  <url><loc>https://wafferna.com/shipment-tracking.html</loc><lastmod>2026-11-07</lastmod></url>
+  <url><loc>https://wafferna.com/aliexpress-tracking-status.html</loc><lastmod>2026-11-07</lastmod><image:image><image:loc>https://wafferna.com/covers/tracking-status.jpg</image:loc></image:image></url>
+ <url><loc>https://wafferna.com/white-friday-11-11-2026.html</loc><lastmod>2026-11-20</lastmod>
+>>>>>>> Stashed changes
     <video:video><video:thumbnail_loc>https://wafferna.com/covers/video-24h-rule.jpg</video:thumbnail_loc><video:title>عدّاد الجمعة البيضاء يضحك عليك؟ قاعدة الـ24 ساعة قبل لا تشتري</video:title><video:description>العدّاد التنازلي يضغط عليك تشتري بسرعة. قاعدة الـ24 ساعة تحميك: أجّل القرار وقارن السعر قبل الدفع.</video:description><video:player_loc>https://www.youtube-nocookie.com/embed/w4xvbnuEJbs</video:player_loc><video:duration>58</video:duration><video:publication_date>2026-11-05</video:publication_date></video:video>
     <image:image><image:loc>https://wafferna.com/covers/video-24h-rule.jpg</image:loc></image:image></url>
   <url><loc>https://wafferna.com/free-trial-auto-charge.html</loc><lastmod>2026-11-25</lastmod>

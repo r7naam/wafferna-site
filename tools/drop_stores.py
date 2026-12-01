@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Keep stores the site no longer carries (wf_lib.DROPPED_STORES, Noon since 2026-11-29) off the site.
+"""Keep stores the site no longer carries (wf_lib.DROPPED_STORES, Noon since 2026-11-29) and banned products
+(wf_lib.BANNED_PRODUCTS: dance gear such as pole-dance shoes, since 2026-12-01) off the site.
 Run by tools/rebuild_all.sh before anything is built. Idempotent: a clean repo is left untouched.
 
 1. data/offers.json: offers from a dropped store are removed (the file keeps its own JSON layout).

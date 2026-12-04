@@ -8,6 +8,9 @@ Run by tools/rebuild_all.sh before anything is built. Idempotent: a clean repo i
    deleted and its sitemap entry is removed. The URL keeps working, so old links do not end in a 404.
 3. Pages the offers bot writes (offers/*.html) still get their side menu and wording from the server
    templates; the Noon store shortcut, Noon colours and Noon wording are stripped from them here.
+4. Links to a retired offer page (any offers/offer-*.html that is now the redirect) are taken out of the pages
+   the bot writes and of posts.json: offer cards in the listings, "عروض أخرى" items and ItemList entries.
+   Single offers can be banned by product ID with wf_lib.BANNED_IDS (2026-12-04).
 Run from the repo root:  python3 tools/drop_stores.py
 """
 import json, re, sys
@@ -124,8 +127,81 @@ def clean_bot_pages():
             write(p, new, crlf); n += 1
     return n
 
+# ---- 4: links to retired offer pages ---------------------------------------------------------
+LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
+
+def retired_slugs():
+    return {p.stem for p in (ROOT / "offers").glob("offer-*.html")
+            if 'http-equiv="refresh"' in (t := p.read_text("utf-8")) and "url=/offers/" in t}
+
+def _prune_ld(node, dead):
+    """Drop ItemList entries that point at a dead page; renumber the rest. Returns True if changed."""
+    changed = False
+    if isinstance(node, dict):
+        items = node.get("itemListElement")
+        if isinstance(items, list):
+            def url(i):
+                item = i.get("item")
+                return str(i.get("url") or (item.get("url") or item.get("@id") if isinstance(item, dict) else item) or "")
+            keep = [i for i in items if not (isinstance(i, dict) and dead(url(i)))]
+            if len(keep) != len(items):
+                for n, i in enumerate(keep, 1):
+                    if isinstance(i, dict) and "position" in i:
+                        i["position"] = n
+                node["itemListElement"] = keep
+                if "numberOfItems" in node:
+                    node["numberOfItems"] = len(keep)
+                changed = True
+        for v in node.values():
+            changed |= _prune_ld(v, dead)
+    elif isinstance(node, list):
+        for v in node:
+            changed |= _prune_ld(v, dead)
+    return changed
+
+def strip_retired(t, slugs):
+    alt = "|".join(map(re.escape, sorted(slugs)))
+    href = r'href="(?:https://wafferna\.com)?/offers/(?:' + alt + r')\.html"'
+    t = re.sub(r'\n?[ \t]*<a class="ocard" ' + href + r'[^>]*>.*?</a>', "", t, flags=re.S)
+    t = re.sub(r'<li><a ' + href + r'[^>]*>.*?</a></li>', "", t, flags=re.S)
+    dead_rx = re.compile(r'/offers/(?:' + alt + r')\.html$')
+    def ld(m):
+        try:
+            data = json.loads(m.group(2))
+        except ValueError:
+            return m.group(0)
+        if not _prune_ld(data, lambda u: bool(dead_rx.search(u))):
+            return m.group(0)
+        compact = '","' in m.group(2) or '":"' in m.group(2)
+        return m.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":") if compact else None) + m.group(3)
+    return LD.sub(ld, t)
+
+def purge_links(slugs):
+    if not slugs:
+        return 0
+    n = 0
+    for p in sorted((ROOT / "offers").glob("*.html")):
+        t, crlf = read(p)
+        if 'http-equiv="refresh"' in t or not any(s in t for s in slugs):
+            continue
+        new = strip_retired(t, slugs)
+        if new != t:
+            write(p, new, crlf); n += 1
+    pj = ROOT / "posts.json"
+    if pj.exists():
+        txt, crlf = read(pj)
+        posts = json.loads(txt)
+        keep = [x for x in posts if not any(f"/offers/{s}.html" in str(x.get("page") or "") or
+                                            f"/offers/img/{s}." in str(x.get("image") or "") for s in slugs)]
+        if len(keep) != len(posts):
+            indent = next((i for i in (1, 2, None) if json.dumps(posts, ensure_ascii=False, indent=i).rstrip("\n") == txt.rstrip("\n")), 1)
+            write(pj, json.dumps(keep, ensure_ascii=False, indent=indent) + ("\n" if txt.endswith("\n") else ""), crlf)
+            n += 1
+    return n
+
 if __name__ == "__main__":
     slugs = drop_offers()
     retire_pages(slugs)
     print(f"drop_stores: {len(slugs)} offers from dropped stores removed{': ' + ', '.join(slugs) if slugs else ''}")
     print(f"drop_stores: {clean_bot_pages()} offer pages cleaned")
+    print(f"drop_stores: links to retired offers removed from {purge_links(retired_slugs())} files")

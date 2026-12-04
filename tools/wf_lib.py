@@ -32,7 +32,16 @@ DROPPED_STORES = {"Noon"}
 BANNED_PRODUCTS = re.compile(
     r"رقص|راقص|بول\s*دانس|pole[\s_-]*danc|\bdanc(?:e|er|ers|ing)\b|stripper|exotic\s*danc|belly\s*danc", re.I)
 
+# Single offers taken down by hand, by product ID (Amazon ASIN or AliExpress item number). Matched against the
+# offer's id, slug and link, so the offer stays off the site even if the bot sends it again.
+# B07T3K157H: PROIRON resistance bands, its photo shows a woman (removed 2026-12-04; no photos of women).
+BANNED_IDS = {"B07T3K157H"}
+_BANNED_IDS_RX = re.compile(r"(?<![A-Za-z0-9])(?:amz-?)?(?:" + "|".join(map(re.escape, sorted(BANNED_IDS))) + r")(?![A-Za-z0-9])", re.I)
+
 def is_banned(o):
+    ids = " ".join(str(o.get(k) or "") for k in ("id", "slug", "link", "image"))
+    if _BANNED_IDS_RX.search(ids):
+        return True
     text = " ".join(str(o.get(k) or "") for k in ("title", "note", "link"))
     return bool(BANNED_PRODUCTS.search(text + " " + json.dumps(o.get("seo") or {}, ensure_ascii=False)))
 

@@ -27,4 +27,4 @@ jobs:
       - name: Rebuild homepage hero + cards and store pages
         run: bash tools/rebuild_all.sh
       - name: Commit and push (regenerates on top of main if the bot pushed meanwhile)
-        run: bash tools/push_generated.sh "إعادة بناء بطاقات الرئيسية وصفحات المتاجر بعد تحديث العروض" index.html offers/amazon.html offers/aliexpress.html offers/img "offers/offer-*.html" offers/index.html "offers/under-*.html" offers/big-discounts.html data/offers.json sitemap.xml posts.json
+        run: bash tools/push_generated.sh "إعادة بناء بطاقات الرئيسية وصفحات المتاجر بعد تحديث العروض" index.html offers/amazon.html offers/aliexpress.html offers/img "offers/offer-*.html" offers/index.html "offers/under-*.html" offers/big-discounts.html data/offers.json sitemap.xml posts.json "amazon-*.html"

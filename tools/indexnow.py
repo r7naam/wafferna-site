@@ -12,7 +12,7 @@ import json, subprocess, sys, urllib.request, urllib.error
 
 HOST = "wafferna.com"
 KEY = "f24185cfc22d8279706172234f689ef7"
-SKIP = {"404.html", "amazon-picks.html"}
+SKIP = {"404.html", "amazon-picks.html", "c6d62f788f.html"}  # c6d62f788f.html = Petal Search verification
 LIMIT = 1000
 
 def changed(before, after):

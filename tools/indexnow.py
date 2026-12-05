@@ -33,7 +33,7 @@ def pick(files):
     urls = []
     for status, path in files:
         name = path.rsplit("/", 1)[-1]
-        if not path.endswith(".html") or name in SKIP or name.startswith(("google", "yandex")):
+        if not path.endswith(".html") or name in SKIP or name.startswith(("google", "yandex", "naver")):
             continue
         if path.startswith(".") or path.startswith("tools/"):
             continue

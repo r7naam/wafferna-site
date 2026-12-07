@@ -13,3 +13,5 @@ python3 tools/seo_postprocess.py
 python3 tools/fix_product_schema.py
 # offer pages the bot wrote but never added to data/offers.json: noindex them like expired offers
 python3 tools/fix_orphan_offers.py
+# noindex offer pages listed outside the bot's OFFERS block (e.g. re-added by hand, then archived by the bot again)
+python3 tools/prune_sitemap_noindex.py

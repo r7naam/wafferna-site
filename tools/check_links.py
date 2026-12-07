@@ -52,6 +52,18 @@ def classify(store, url):
 
 NOTE = '<div class="box"><p class="note"><b>تنبيه:</b> هذا عرض قديم نُشر بتاريخ {d} وقد انتهى أو تغيّر سعره. تأكد من السعر الحالي في صفحة المتجر، أو شاهد <a href="/offers/">أحدث العروض</a>.</p></div>\n'
 
+ARCHIVE_REASONS = {"dead", "expired", "unavailable", "price_suspicious", "bot"}
+
+def mark_archived(o, reason, when):
+    """Archive an offer in the data and say why. dead: link check found it gone; expired: too old for the
+    bot's window; unavailable: checked by hand, seller says not available; price_suspicious: the page price
+    looks wrong, needs a human; bot: archived by the offers bot, reason not recorded there."""
+    if reason not in ARCHIVE_REASONS:
+        raise ValueError(f"unknown archive reason: {reason}")
+    o["archived"] = True
+    o["archive_reason"] = reason
+    o["updated"] = when
+
 def archive_page(o):
     p = ROOT / "offers" / f'{o["slug"]}.html'
     if p.exists():
@@ -83,7 +95,7 @@ def main(dry):
             o["lc_miss"] = n + 1; changed += 1
             print(f'dead {o["lc_miss"]}/{DEAD_LIMIT}: {o["slug"]} {o["link"]}')
             if o["lc_miss"] >= DEAD_LIMIT and archived < MAX_ARCHIVE:
-                o["archived"] = True; o["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds"); archived += 1
+                mark_archived(o, "dead", datetime.now(timezone.utc).isoformat(timespec="seconds")); archived += 1
                 if not dry: archive_page(o)
                 print(f'archived: {o["slug"]}')
     if changed and not dry:

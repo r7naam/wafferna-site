@@ -7,6 +7,7 @@ Errors (exit 1):
   - an active non-Amazon offer without a price (the site shows it as an announcement, not a deal)
 Warnings (printed, exit 0):
   - offer pages that are not in data/offers.json and are indexable (the bot wrote them without a record)
+  - archived offers without an archive_reason (so nobody can tell later why an offer was taken down)
 Run from the repo root:  python3 tools/check_guards.py
 """
 import json, re, sys
@@ -51,7 +52,12 @@ def main():
         if o.get("price") is None and norm_store(o.get("store")) != "Amazon":
             errors.append(f"active non-Amazon offer without a price: {slug}")
 
-    # 3) indexable offer pages that the data does not know about
+    # 3) archived offers must say why they were archived
+    for o in offers:
+        if o.get("archived") and not o.get("archive_reason"):
+            warnings.append(f"archived offer has no archive_reason: {o['slug']}")
+
+    # 4) indexable offer pages that the data does not know about
     for p in sorted((ROOT / "offers").glob("offer-*.html")):
         if p.stem in known:
             continue

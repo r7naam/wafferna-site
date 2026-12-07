@@ -4902,7 +4902,8 @@
     "p": 184.84
    }
   ],
-  "miss": 2
+  "miss": 2,
+  "archive_reason": "dead"
  },
  {
   "id": "1005007078790760",
@@ -5106,7 +5107,8 @@
     "p": 35.96
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005006967752138",
@@ -5324,7 +5326,8 @@
     "p": 16.61
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005012588925269",
@@ -5436,7 +5439,8 @@
     "p": 15.71
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005010247655014",
@@ -5544,7 +5548,8 @@
     "p": 39.38
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005007822700043",
@@ -5652,7 +5657,8 @@
     "p": 108.3
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005009577109019",
@@ -5764,7 +5770,8 @@
     "p": 10.39
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005006631309573",
@@ -5874,7 +5881,8 @@
     }
    ]
   },
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005007129354492",
@@ -5988,7 +5996,8 @@
     }
    ]
   },
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005010438496609",
@@ -6102,7 +6111,8 @@
     }
    ]
   },
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005012594430190",
@@ -6334,7 +6344,8 @@
     }
    ]
   },
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005009384887279",
@@ -6446,7 +6457,8 @@
     "p": 24.94
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005010430003361",
@@ -6677,7 +6689,8 @@
     "p": 42.26
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005010171888781",
@@ -6796,7 +6809,8 @@
     "p": 23.21
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005010376374580",
@@ -6912,7 +6926,8 @@
     "p": 111.9
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005010109558871",
@@ -7028,7 +7043,8 @@
     "p": 32.96
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005005215387485",
@@ -7148,7 +7164,8 @@
     "p": 237.71
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005005275921021",
@@ -7265,7 +7282,8 @@
     "p": 11.21
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005002897759669",
@@ -7381,7 +7399,8 @@
     "p": 23.14
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005008226452050",
@@ -7501,7 +7520,8 @@
     "p": 35.59
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005006995392123",
@@ -7625,7 +7645,8 @@
     "p": 13.31
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005006782986446",
@@ -7744,7 +7765,8 @@
     "p": 39.71
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005007170841697",
@@ -7971,7 +7993,8 @@
     "p": 8.81
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005010487219989",
@@ -8187,7 +8210,8 @@
     "p": 0.41
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005004215727246",
@@ -8391,7 +8415,8 @@
     "p": 17.4
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005005842714574",
@@ -8486,7 +8511,8 @@
     "p": 2.29
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005010477636259",
@@ -8573,7 +8599,8 @@
     "p": 114.64
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "amazon-dyson-v8-total-clean",
@@ -8667,7 +8694,8 @@
   "updated": "2026-11-19T00:00:00+00:00",
   "img_w": 993,
   "img_h": 1000,
-  "history": []
+  "history": [],
+  "archive_reason": "bot"
  },
  {
   "id": "amazon-airpods-pro-3",
@@ -8837,7 +8865,8 @@
     "p": 128.32
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005009444249192",
@@ -8924,7 +8953,8 @@
     "p": 17.32
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005006082216545",
@@ -9012,7 +9042,8 @@
     "p": 23.21
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005006648408257",
@@ -9107,7 +9138,8 @@
     "p": 148.35
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005007663739272",
@@ -9307,7 +9339,8 @@
     "p": 0.49
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005007865149187",
@@ -9415,7 +9448,8 @@
     "p": 32.06
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005007401129121",
@@ -10240,7 +10274,8 @@
     "p": 10.2
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005012692671488",
@@ -11125,7 +11160,8 @@
     "p": 20.93
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005007929574637",
@@ -11304,7 +11340,8 @@
   },
   "img_w": 720,
   "img_h": 480,
-  "img_remote": true
+  "img_remote": true,
+  "archive_reason": "bot"
  },
  {
   "id": "1005007539820877",
@@ -11387,7 +11424,8 @@
     "d": "2026-11-14",
     "p": 12.34
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "01aeb8c1d70994",
@@ -11626,7 +11664,8 @@
     }
    ]
   },
-  "img_remote": true
+  "img_remote": true,
+  "archive_reason": "bot"
  },
  {
   "id": "1005007650452481",
@@ -11705,7 +11744,8 @@
     "d": "2026-11-15",
     "p": 19.84
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005007382212681",
@@ -12285,7 +12325,8 @@
     }
    ]
   },
-  "img_remote": true
+  "img_remote": true,
+  "archive_reason": "unavailable"
  },
  {
   "id": "1005009532501677",
@@ -12694,7 +12735,8 @@
     "d": "2026-11-17",
     "p": 309.34
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amz-B0DD413Q9J",
@@ -13026,7 +13068,8 @@
     "d": "2026-11-17",
     "p": 47.81
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005002008448271",
@@ -13192,7 +13235,8 @@
     "d": "2026-11-18",
     "p": 40.58
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amz-B01C9NXXTK",
@@ -13271,7 +13315,8 @@
     }
    ]
   },
-  "img_remote": true
+  "img_remote": true,
+  "archive_reason": "unavailable"
  },
  {
   "id": "1005008094638318",
@@ -13350,7 +13395,8 @@
     "d": "2026-11-18",
     "p": 32.4
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amz-B0C547NMB2",
@@ -16098,7 +16144,8 @@
     "d": "2026-11-24",
     "p": 129.0
    }
-  ]
+  ],
+  "archive_reason": "unavailable"
  },
  {
   "id": "amzB0CX558B69",
@@ -16176,7 +16223,8 @@
     "d": "2026-11-25",
     "p": 75.0
    }
-  ]
+  ],
+  "archive_reason": "unavailable"
  },
  {
   "id": "amzB0F2B7N2NM",
@@ -16590,7 +16638,8 @@
   "img_path": true,
   "img_w": 720,
   "img_h": 720,
-  "history": []
+  "history": [],
+  "archive_reason": "unavailable"
  },
  {
   "id": "amzB08BLTZQ7R",
@@ -17650,7 +17699,8 @@
     "p": 19.5
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005005810460574",
@@ -17737,7 +17787,8 @@
     "p": 119.78
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005007433796858",
@@ -17825,7 +17876,8 @@
     "p": 0.56
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "price_suspicious"
  },
  {
   "id": "1005007104343802",
@@ -17914,7 +17966,8 @@
     "p": 43.09
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "1005011807210123",
@@ -18006,7 +18059,8 @@
     "p": 51.67
    }
   ],
-  "miss": 0
+  "miss": 0,
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0DPD93TZ1",
@@ -18168,7 +18222,8 @@
     "d": "2026-11-28",
     "p": 97.84
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB079GV6RX7",
@@ -18329,7 +18384,8 @@
     "d": "2026-11-28",
     "p": 49.31
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0GZL35ZKF",
@@ -18412,7 +18468,8 @@
     "d": "2026-11-28",
     "p": 3099.0
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005010257457834",
@@ -18825,7 +18882,8 @@
   "img_path": true,
   "img_w": 720,
   "img_h": 1039,
-  "history": []
+  "history": [],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0CKXSVTK7",
@@ -18903,7 +18961,8 @@
   "img_path": true,
   "img_w": 720,
   "img_h": 1039,
-  "history": []
+  "history": [],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB07V9Z3Z2H",
@@ -18982,7 +19041,8 @@
   "img_path": true,
   "img_w": 720,
   "img_h": 720,
-  "history": []
+  "history": [],
+  "archive_reason": "bot"
  },
  {
   "id": "1005005594718397",
@@ -19061,7 +19121,8 @@
     "d": "2026-11-29",
     "p": 75.56
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0F37H88FF",
@@ -19138,7 +19199,8 @@
   "img_path": true,
   "img_w": 720,
   "img_h": 720,
-  "history": []
+  "history": [],
+  "archive_reason": "bot"
  },
  {
   "id": "1005008468097913",
@@ -19217,7 +19279,8 @@
     "d": "2026-11-29",
     "p": 21.19
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0GCM2Q1T1",
@@ -19296,7 +19359,8 @@
     "d": "2026-11-29",
     "p": 229.0
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0B92Y18GT",
@@ -19374,7 +19438,8 @@
   "img_path": true,
   "img_w": 720,
   "img_h": 720,
-  "history": []
+  "history": [],
+  "archive_reason": "bot"
  },
  {
   "id": "1005012435530924",
@@ -19453,7 +19518,8 @@
     "d": "2026-11-29",
     "p": 12.56
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0C2QK3TJ5",
@@ -19532,7 +19598,8 @@
     "d": "2026-11-29",
     "p": 179.0
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB07ZKHPV9Y",
@@ -19610,7 +19677,8 @@
   "img_path": true,
   "img_w": 720,
   "img_h": 818,
-  "history": []
+  "history": [],
+  "archive_reason": "bot"
  },
  {
   "id": "1005010577564662",
@@ -19689,7 +19757,8 @@
     "d": "2026-11-29",
     "p": 8.47
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005007805715111",
@@ -19771,7 +19840,8 @@
     "d": "2026-11-29",
     "p": 120.56
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB08KXKVT4K",
@@ -19849,7 +19919,8 @@
   "img_path": true,
   "img_w": 720,
   "img_h": 720,
-  "history": []
+  "history": [],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0D2Q5M35Y",
@@ -19922,7 +19993,8 @@
   "img_path": true,
   "img_w": 720,
   "img_h": 720,
-  "history": []
+  "history": [],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0CS3B7MD8",
@@ -20000,7 +20072,8 @@
   "img_path": true,
   "img_w": 720,
   "img_h": 936,
-  "history": []
+  "history": [],
+  "archive_reason": "bot"
  },
  {
   "id": "1005012353006151",
@@ -20083,7 +20156,8 @@
     "d": "2026-11-30",
     "p": 17.93
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005012386119697",
@@ -20162,7 +20236,8 @@
     "d": "2026-11-30",
     "p": 277.8
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005008856763242",
@@ -20241,7 +20316,8 @@
     "d": "2026-11-30",
     "p": 11.81
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005009109540977",
@@ -20320,7 +20396,8 @@
     "d": "2026-11-30",
     "p": 22.31
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005010126584758",
@@ -20398,7 +20475,8 @@
     "d": "2026-11-30",
     "p": 13.91
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0DCBB2YTR",
@@ -20480,7 +20558,8 @@
     "d": "2026-12-01",
     "p": 249.14
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005005761200043",
@@ -20559,7 +20638,8 @@
     "d": "2026-12-01",
     "p": 12.34
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005012911492017",
@@ -20638,7 +20718,8 @@
     "d": "2026-12-01",
     "p": 11.32
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005012001146012",
@@ -20717,7 +20798,8 @@
     "d": "2026-12-01",
     "p": 48.71
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "1005008927633017",
@@ -20796,7 +20878,8 @@
     "d": "2026-12-01",
     "p": 109.16
    }
-  ]
+  ],
+  "archive_reason": "bot"
  },
  {
   "id": "amzB0G5PRW2L1",
@@ -20880,6 +20963,7 @@
     "d": "2026-12-01",
     "p": 599.0
    }
-  ]
+  ],
+  "archive_reason": "bot"
  }
 ]

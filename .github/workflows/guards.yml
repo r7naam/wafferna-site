@@ -1,0 +1,26 @@
+name: Guards and tests
+# Runs the link-check unit tests and the offer guards (tools/check_guards.py) after every push to main,
+# on pull requests, and once a day after the link check. A failure means something would reach the site
+# quietly again: a noindex page in the sitemap, an active offer without a page or price, or a regression
+# in the dead-page check.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "30 3 * * *"   # 06:30 Riyadh, after the daily link check
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests for the link check
+        run: python3 -m unittest discover -s tools -p "test_*.py" -v
+      - name: Offer and sitemap guards
+        run: python3 tools/check_guards.py

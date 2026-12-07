@@ -27,6 +27,17 @@ GONE = {
     "AliExpress": re.compile(r"page you requested (?:cannot|can't|can not) be found|no longer available|This item is no longer|الصفحة التي طلبتها غير موجودة|المنتج غير متوفر", re.I),
 }
 
+CAPTCHA = re.compile(r"captcha|robot check|verify you are human|px-captcha|unusual traffic|check if you are a robot", re.I)
+
+def verdict(store, code, body):
+    """Pure part of the check (no network), so tests/test_check_links.py can cover it."""
+    if code != 200:
+        return "unknown"
+    if CAPTCHA.search(body):
+        return "unknown"
+    rx = GONE.get(store)
+    return "dead" if rx and rx.search(body) else "ok"
+
 def classify(store, url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ar,en;q=0.8"})
     try:
@@ -37,12 +48,7 @@ def classify(store, url):
         return "dead" if e.code in (404, 410) else "unknown"
     except Exception:
         return "unknown"
-    if code != 200:
-        return "unknown"
-    if re.search(r"captcha|robot check|verify you are human|px-captcha|unusual traffic", body, re.I):
-        return "unknown"
-    rx = GONE.get(store)
-    return "dead" if rx and rx.search(body) else "ok"
+    return verdict(store, code, body)
 
 NOTE = '<div class="box"><p class="note"><b>تنبيه:</b> هذا عرض قديم نُشر بتاريخ {d} وقد انتهى أو تغيّر سعره. تأكد من السعر الحالي في صفحة المتجر، أو شاهد <a href="/offers/">أحدث العروض</a>.</p></div>\n'
 

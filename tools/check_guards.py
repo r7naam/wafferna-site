@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Guards that stop the offer problems of 2026-12 from coming back quietly (run by .github/workflows/guards.yml).
+
+Errors (exit 1):
+  - a URL in sitemap.xml whose local page carries noindex (Search Console then reports "submitted but noindex")
+  - an active offer whose page is missing, has noindex, or has no canonical
+  - an active non-Amazon offer without a price (the site shows it as an announcement, not a deal)
+Warnings (printed, exit 0):
+  - offer pages that are not in data/offers.json and are indexable (the bot wrote them without a record)
+Run from the repo root:  python3 tools/check_guards.py
+"""
+import json, re, sys
+from pathlib import Path
+from wf_lib import norm_store
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://wafferna.com"
+
+def local_path(url):
+    p = url.replace(SITE, "").lstrip("/")
+    if p == "" or p.endswith("/"):
+        p += "index.html"
+    return ROOT / p
+
+def main():
+    errors, warnings = [], []
+    offers = json.loads((ROOT / "data/offers.json").read_text("utf-8"))
+    known = {o["slug"] for o in offers}
+
+    # 1) sitemap must not list noindex pages
+    sm = (ROOT / "sitemap.xml").read_text("utf-8")
+    for url in re.findall(r"<loc>([^<]+)</loc>", sm):
+        p = local_path(url)
+        if p.exists() and 'name="robots" content="noindex' in p.read_text("utf-8", "ignore"):
+            errors.append(f"sitemap lists a noindex page: {url}")
+
+    # 2) active offers: page exists, indexable, canonical; non-Amazon offers need a price
+    for o in offers:
+        if o.get("archived"):
+            continue
+        slug = o["slug"]
+        p = ROOT / "offers" / f"{slug}.html"
+        if not p.exists():
+            errors.append(f"active offer has no page: {slug}")
+            continue
+        t = p.read_text("utf-8", "ignore")
+        if 'name="robots" content="noindex' in t:
+            errors.append(f"active offer is marked noindex: {slug}")
+        if f'rel="canonical" href="{SITE}/offers/{slug}.html"' not in t:
+            errors.append(f"active offer has no canonical: {slug}")
+        if o.get("price") is None and norm_store(o.get("store")) != "Amazon":
+            errors.append(f"active non-Amazon offer without a price: {slug}")
+
+    # 3) indexable offer pages that the data does not know about
+    for p in sorted((ROOT / "offers").glob("offer-*.html")):
+        if p.stem in known:
+            continue
+        if 'name="robots" content="noindex' not in p.read_text("utf-8", "ignore"):
+            warnings.append(f"indexable offer page not in offers.json: {p.stem}")
+
+    for w in warnings:
+        print("WARN", w)
+    for e in errors:
+        print("ERROR", e)
+    print(f"guards: {len(errors)} errors, {len(warnings)} warnings")
+    return 1 if errors else 0
+
+if __name__ == "__main__":
+    sys.exit(main())

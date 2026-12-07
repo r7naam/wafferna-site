@@ -241,3 +241,8 @@ main .pimg{display:block;width:100%;max-width:440px;height:auto;margin:18px auto
 .faq h3:first-child{margin-top:10px}
 .faq p{margin:0 0 6px;line-height:1.85}
 .faq h3+p{padding-inline-start:2px;border-inline-start:3px solid var(--line);padding-block:2px}
+
+/* AliExpress affiliate banner on the homepage: scales down on phones */
+.aff-banner{margin:18px auto 6px;max-width:725px;text-align:center}
+.aff-banner a{display:block}
+.aff-banner img{display:block;width:100%;max-width:725px;height:auto;margin:0 auto;border-radius:12px}

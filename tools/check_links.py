@@ -24,7 +24,7 @@ DEAD_LIMIT, MAX_ARCHIVE, MAX_DEAD_SHARE, TIMEOUT = 3, 5, 0.3, 20
 UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36"
 GONE = {
     "Amazon": re.compile(r"Currently unavailable|We don't know when or if this item will be back|Page Not Found|Sorry! We couldn't find that page|غير متوفر حاليًا|غير متوفر حالياً|غير متاح حاليًا|عذرًا! لم نتمكن من العثور على هذه الصفحة", re.I),
-    "AliExpress": re.compile(r"page you requested (?:cannot|can't) be found|no longer available|This item is no longer|الصفحة التي طلبتها غير موجودة|المنتج غير متوفر", re.I),
+    "AliExpress": re.compile(r"page you requested (?:cannot|can't|can not) be found|no longer available|This item is no longer|الصفحة التي طلبتها غير موجودة|المنتج غير متوفر", re.I),
 }
 
 def classify(store, url):

@@ -38,6 +38,22 @@ BANNED_PRODUCTS = re.compile(
 BANNED_IDS = {"B07T3K157H"}
 _BANNED_IDS_RX = re.compile(r"(?<![A-Za-z0-9])(?:amz-?)?(?:" + "|".join(map(re.escape, sorted(BANNED_IDS))) + r")(?![A-Za-z0-9])", re.I)
 
+# Writing instructions the offers bot's caption model sometimes leaves at the start of a title
+# ("يبدأ بالفائدة: ...", "أبدأ بالفائدة الرئيسية: ...", "الفائدة الرئيسية هنا ...", "ابدأ بالمنظم ...", seen 2026-12-08).
+# tools/fix_leaked_titles.py strips them from data/offers.json, posts.json and every page on each rebuild.
+LEAKED_TITLE_PREFIX = re.compile(
+    r"^\s*(?:"
+    r"[يأاإ]?بد[أا]\s+ب(?:ال)?فائدة(?:\s+الرئيسية)?\s*(?:هي\s*)?[:：،\-–]?\s*"   # يبدأ/أبدأ/ابدأ بالفائدة (الرئيسية):
+    r"|(?:ال)?فائدة\s+(?:ال)?رئيسية\s*(?:هنا|هي)?\s*(?:هي\s*)?[:：،\-–]?\s*"     # الفائدة الرئيسية هنا
+    r"|[أا]بدأ\s+ب(?=ال)"                                                       # ابدأ بالمنظم ... -> المنظم ...
+    r")")
+
+def clean_title(t):
+    """Title without a leaked writing instruction at its start; unchanged when there is none."""
+    s = str(t or "")
+    m = LEAKED_TITLE_PREFIX.match(s)
+    return s[m.end():].lstrip() if m and s[m.end():].strip() else s
+
 def is_banned(o):
     ids = " ".join(str(o.get(k) or "") for k in ("id", "slug", "link", "image"))
     if _BANNED_IDS_RX.search(ids):

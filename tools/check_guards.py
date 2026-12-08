@@ -8,11 +8,12 @@ Errors (exit 1):
 Warnings (printed, exit 0):
   - offer pages that are not in data/offers.json and are indexable (the bot wrote them without a record)
   - archived offers without an archive_reason (so nobody can tell later why an offer was taken down)
+  - offer titles that start with a leaked writing instruction (tools/fix_leaked_titles.py removes them on rebuild)
 Run from the repo root:  python3 tools/check_guards.py
 """
 import json, re, sys
 from pathlib import Path
-from wf_lib import norm_store
+from wf_lib import norm_store, clean_title
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
@@ -27,6 +28,11 @@ def main():
     errors, warnings = [], []
     offers = json.loads((ROOT / "data/offers.json").read_text("utf-8"))
     known = {o["slug"] for o in offers}
+
+    # 0) titles must not start with the caption model's own instruction ("يبدأ بالفائدة: ...")
+    for o in offers:
+        if clean_title(o.get("title", "")) != o.get("title", ""):
+            warnings.append(f"leaked instruction in title of {o.get('slug')}: {o['title'][:40]}")
 
     # 1) sitemap must not list noindex pages
     sm = (ROOT / "sitemap.xml").read_text("utf-8")

@@ -2,6 +2,8 @@
 # Rebuild everything that is generated from data/offers.json (used by the workflows).
 set -euo pipefail
 # drop offers from stores the site no longer carries (Noon) before anything is built from data/offers.json
+# writing instructions the bot's caption model left at the start of a title ("يبدأ بالفائدة: ...") come off everywhere
+python3 tools/fix_leaked_titles.py
 python3 tools/drop_stores.py
 python3 tools/build_home_cards.py 21
 python3 tools/build_store_pages.py

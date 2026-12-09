@@ -65,8 +65,10 @@ def summary(v):
     if not v.get("points"):
         return f'<section class="vp-sum">\n  <h2>ملخص الفيديو والروابط</h2>\n  {v["body"]}\n  </section>'
     pts = "".join(f'<li><b>{E(a)}:</b> {E(b)}</li>' for a, b in v["points"])
+    # optional "points_note" when the numbers are real (from the source), not an example
+    pnote = v.get("points_note", "الأرقام في الفيديو مثال توضيحي، والقواعد قد تتغير؛ راجع المصدر الرسمي قبل القرار.")
     out = (f'<section class="vp-sum">\n  <h2>ملخص الفيديو</h2>\n  <p>{E(v["lead"])}</p>\n'
-           f'  <h2>النقاط الأساسية</h2>\n  <ol>{pts}</ol>\n  <p class="note">الأرقام في الفيديو مثال توضيحي، والقواعد قد تتغير؛ راجع المصدر الرسمي قبل القرار.</p>\n')
+           f'  <h2>النقاط الأساسية</h2>\n  <ol>{pts}</ol>\n  <p class="note">{E(pnote)}</p>\n')
     if v.get("sources"):
         src = "".join(f'<li><a href="{E(s["url"])}" target="_blank" rel="noopener">{E(s["name"])}</a></li>' for s in v["sources"])
         out += f'  <h2 id="sources">المصادر الرسمية</h2>\n  <div class="srcs"><ul>{src}</ul></div>\n'

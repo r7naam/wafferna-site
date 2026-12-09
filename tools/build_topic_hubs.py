@@ -64,7 +64,7 @@ HUBS = [
       ("الجمارك والرسوم", ["customs-exemption-limit", "aliexpress-customs-guide", "customs-calculator"]),
       ("تتبع الشحنة", ["shipment-tracking", "aliexpress-tracking-status"]),
       ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-price-dropped-after-purchase", "video-customs-1000-limit"]),
-      ("فيديوهات: الضمان في نظام حماية المستهلك الجديد", ["video-warranty-2-years", "video-extended-warranty"]),
+      ("فيديوهات: الضمان والاستدعاء في نظام حماية المستهلك", ["video-warranty-2-years", "video-extended-warranty", "video-product-recall"]),
     ],
     "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status"],
     "faq": [

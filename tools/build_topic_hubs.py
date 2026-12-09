@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
-UPDATED, UPDATED_AR = "2026-11-22", "22 نوفمبر 2026"
+UPDATED, UPDATED_AR = "2026-12-09", "9 ديسمبر 2026"
 E = lambda s: html.escape(s, quote=True)
 LF = chr(10)  # write LF line endings on Windows too (the repo is LF)
 
@@ -63,7 +63,8 @@ HUBS = [
     "groups": [
       ("الجمارك والرسوم", ["customs-exemption-limit", "aliexpress-customs-guide", "customs-calculator"]),
       ("تتبع الشحنة", ["shipment-tracking", "aliexpress-tracking-status"]),
-      ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-price-dropped-after-purchase"]),
+      ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-price-dropped-after-purchase", "video-customs-1000-limit"]),
+      ("فيديوهات: الضمان في نظام حماية المستهلك الجديد", ["video-warranty-2-years", "video-extended-warranty"]),
     ],
     "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status"],
     "faq": [
@@ -91,7 +92,7 @@ HUBS = [
     "groups": [
       ("الأدلة", ["fake-stores", "fake-reviews", "real-discount"]),
       ("فيديوهات: متجر ورابط ورسالة", ["video-trusted-store", "video-new-store-5-checks", "video-fake-link-check", "video-fake-shipping-sms", "video-fake-reviews-amazon"]),
-      ("فيديوهات: حيل الأسعار", ["video-price-history", "video-dark-patterns", "video-personalized-pricing", "video-store-tricks"]),
+      ("فيديوهات: حيل الأسعار", ["video-price-history", "video-dark-patterns", "video-personalized-pricing", "video-store-tricks", "video-printer-ink-cost"]),
       ("فيديوهات: فخاخ العروض", ["video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
     ],
     "members": ["fake-stores", "fake-reviews", "real-discount"],
@@ -119,8 +120,9 @@ HUBS = [
     ],
     "groups": [
       ("الأدلة", ["safe-payment", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"]),
-      ("فيديوهات: قرار الشراء", ["video-before-you-pay", "video-24h-rule", "video-impulse-buying"]),
+      ("فيديوهات: قرار الشراء", ["video-before-you-pay", "video-24h-rule", "video-impulse-buying", "video-where-salary-went"]),
       ("فيديوهات: الخصم من حسابك والاشتراكات", ["video-charged-no-order", "video-amazon-prime-price", "video-bank-card-extra-discount"]),
+      ("فيديوهات: رسوم البنك والدفع بالبطاقة", ["video-card-payment-fee", "video-bank-fees-free"]),
     ],
     "members": ["safe-payment", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"],
     "faq": [

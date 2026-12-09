@@ -114,17 +114,18 @@ HUBS = [
     "lead": "لحظة الدفع هي آخر فرصة توقف فيها الخطأ: بطاقة تنحفظ في موقع غير آمن، أو قسط صغير ينضاف لأقساط ثانية، أو تجربة مجانية تتحول لاشتراك. هذا الدليل يجمع الفحوصات اللي تسويها في هذي اللحظة.",
     "steps": [
       "قبل إدخال البطاقة: راجع قواعد <a href=\"safe-payment.html\">الدفع الآمن</a>، ولا تعطِ رمز التحقق (OTP) لأي أحد.",
+      "تطلب من متجر خارجي؟ قارن الدفع بالريال والدولار مع رسوم بطاقتك في <a href=\"aliexpress-order-payment-saudi.html\">دليل الطلب من علي إكسبرس</a>.",
       "تفكر تقسّط؟ اجمع أقساطك الحالية والجديدة في <a href=\"tabby-tamara-installments.html\">حاسبة أقساط تابي وتمارا</a>.",
       "تسجّل في تجربة مجانية؟ اتبع خطوات <a href=\"free-trial-auto-charge.html\">تجنّب الخصم التلقائي</a> وسجّل موعد الإلغاء.",
       "قبل التأكيد: راجع <a href=\"shopping-mistakes.html\">أخطاء تخليك تدفع أكثر</a>.",
     ],
     "groups": [
-      ("الأدلة", ["safe-payment", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"]),
+      ("الأدلة", ["safe-payment", "aliexpress-order-payment-saudi", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"]),
       ("فيديوهات: قرار الشراء", ["video-before-you-pay", "video-24h-rule", "video-impulse-buying", "video-where-salary-went"]),
       ("فيديوهات: الخصم من حسابك والاشتراكات", ["video-charged-no-order", "video-amazon-prime-price", "video-bank-card-extra-discount"]),
       ("فيديوهات: رسوم البنك والدفع بالبطاقة", ["video-card-payment-fee", "video-bank-fees-free"]),
     ],
-    "members": ["safe-payment", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"],
+    "members": ["safe-payment", "aliexpress-order-payment-saudi", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"],
     "faq": [
       ('هل أحفظ بيانات بطاقتي في المتجر؟', 'تجنّبه قدر الإمكان، خصوصاً في متجر تتعامل معه لأول مرة. حفظ البطاقة يسهّل الشراء الاندفاعي ويزيد الضرر لو تعرّض المتجر لاختراق.'),
       ('القسط صغير، لماذا أحتاج أحسبه؟', 'لأن الأقساط تتجمع. قسط من 100 ريال وآخر من 150 وثالث من 100 تعني 350 ريالاً تُخصم كل شهر. احسب مجموع أقساطك الحالية قبل إضافة قسط جديد.'),

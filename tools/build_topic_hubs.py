@@ -57,16 +57,17 @@ HUBS = [
     "steps": [
       "قبل الطلب: اعرف <a href=\"customs-exemption-limit.html\">الحد المعفى من الجمارك</a> (1000 ريال شاملة الشحن) وأن الضريبة تبقى مستحقة حتى تحته.",
       "احسب الإجمالي بـ<a href=\"customs-calculator.html\">حاسبة الجمارك</a> أو بالخطوات في <a href=\"aliexpress-customs-guide.html\">طريقة حساب الجمارك</a>.",
+      "غيّرت رأيك بعد الدفع؟ <a href=\"aliexpress-cancel-order.html\">ألغِ الطلب قبل ما يشحنه البائع</a>، لأن الإلغاء ما يصير بعد الشحن.",
       "بعد الشحن: تابع طلبك بـ<a href=\"shipment-tracking.html\">دليل تتبع الشحنات</a>، وترجم أي رسالة غريبة في <a href=\"aliexpress-tracking-status.html\">قاموس حالات التتبع</a>.",
       "عند الاستلام: افتح الطرد قبل إعطاء رمز الاستلام، واعرف مدة الاسترجاع وحقك إذا تأخر الطلب. وإذا وصلك طلب علي إكسبرس تالفاً أو ما وصل، اتبع <a href=\"aliexpress-dispute-refund.html\">دليل فتح النزاع واسترجاع المبلغ</a>.",
     ],
     "groups": [
       ("الجمارك والرسوم", ["customs-exemption-limit", "aliexpress-customs-guide", "customs-calculator"]),
-      ("تتبع الشحنة والنزاع", ["shipment-tracking", "aliexpress-tracking-status", "aliexpress-dispute-refund"]),
+      ("تتبع الشحنة والإلغاء والنزاع", ["shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-dispute-refund"]),
       ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-price-dropped-after-purchase", "video-customs-1000-limit"]),
       ("فيديوهات: الضمان والاستدعاء في نظام حماية المستهلك", ["video-warranty-2-years", "video-extended-warranty", "video-product-recall"]),
     ],
-    "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-dispute-refund"],
+    "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-dispute-refund"],
     "faq": [
       ('كم الحد المعفى من الرسوم الجمركية للشحنات الشخصية؟', '1000 ريال شاملة الشحن، حسب توضيح هيئة الزكاة والضريبة والجمارك. القيمة تُحسب مع الشحن لا على سعر المنتج وحده.'),
       ('هل تبقى الضريبة إذا كان طلبي أقل من الحد؟', 'نعم. الإعفاء يخص الرسم الجمركي فقط، وتبقى ضريبة القيمة المضافة 15% ورسم المعالجة البالغ 15 ريالاً على شحنات الأفراد من المتاجر الإلكترونية.'),

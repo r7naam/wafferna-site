@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
-UPDATED, UPDATED_AR = "2026-12-09", "9 ديسمبر 2026"
+UPDATED, UPDATED_AR = "2026-12-10", "10 ديسمبر 2026"
 E = lambda s: html.escape(s, quote=True)
 LF = chr(10)  # write LF line endings on Windows too (the repo is LF)
 
@@ -36,7 +36,7 @@ HUBS = [
     ],
     "groups": [
       ("الحاسبات", ["customs-calculator", "vat-calculator", "discount-calculator", "amazon-aliexpress-comparison"]),
-      ("أدوات قبل الشراء وبعده", ["running-shoes-size-guide", "aliexpress-tracking-status"]),
+      ("أدوات قبل الشراء وبعده", ["store-trust-check", "running-shoes-size-guide", "aliexpress-tracking-status"]),
     ],
     "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator"],
     "faq": [
@@ -86,18 +86,18 @@ HUBS = [
     "cover": "fake-stores",
     "lead": "أغلب الخسائر في التسوق أونلاين ما تجي من منتج سيئ، بل من متجر غير حقيقي، أو رابط مزيف، أو خصم محسوب من سعر مرفوع. المحتال يعتمد على الاستعجال، فهذا الدليل يعطيك فحوصات قصيرة تسويها في دقائق قبل أي دفع.",
     "steps": [
-      "متجر ما تعرفه؟ <a href=\"fake-stores.html\">تحقق منه</a> قبل الدفع، من بياناته الرسمية إلى طرق الدفع اللي يقبلها.",
+      "متجر ما تعرفه؟ <a href=\"fake-stores.html\">تحقق منه</a> قبل الدفع، من بياناته الرسمية إلى طرق الدفع اللي يقبلها. أو جاوب على 12 سؤال في <a href=\"store-trust-check.html\">أداة فحص المتجر</a> وتطلع لك النتيجة فوراً.",
       "رسالة فيها رابط وعرض ينتهي اليوم أو رسوم شحن صغيرة؟ لا تضغطها قبل الفحوصات في الفيديوهات تحت.",
       "تقييمات ممتازة بشكل مبالغ فيه؟ اقرأها بالطريقة في <a href=\"fake-reviews.html\">كشف التقييمات المزيفة</a>.",
       "خصم كبير؟ تأكد أنه <a href=\"real-discount.html\">خصم حقيقي</a> بمقارنة السعر قبل العرض.",
     ],
     "groups": [
-      ("الأدلة", ["fake-stores", "fake-reviews", "real-discount"]),
+      ("الأدلة", ["fake-stores", "store-trust-check", "fake-reviews", "real-discount"]),
       ("فيديوهات: متجر ورابط ورسالة", ["video-trusted-store", "video-new-store-5-checks", "video-fake-link-check", "video-fake-shipping-sms", "video-fake-reviews-amazon"]),
       ("فيديوهات: حيل الأسعار", ["video-price-history", "video-dark-patterns", "video-personalized-pricing", "video-store-tricks", "video-printer-ink-cost"]),
       ("فيديوهات: فخاخ العروض", ["video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
     ],
-    "members": ["fake-stores", "fake-reviews", "real-discount"],
+    "members": ["fake-stores", "store-trust-check", "fake-reviews", "real-discount"],
     "faq": [
       ('كيف أتأكد أن المتجر الإلكتروني السعودي حقيقي؟', 'تحقق من تسجيله في منصة المركز السعودي للأعمال، وطابق اسمه وبياناته مع ما هو مكتوب في الموقع، وتأكد من وجود عنوان ووسيلة تواصل حقيقية وطريقة دفع موثوقة.'),
       ('وصلتني رسالة تطلب رسوم شحن بسيطة عبر رابط، هل هي احتيال؟', 'هذا من أشهر أساليب الاحتيال في مواسم العروض. لا تدفع من الرابط، وادخل على حساب شركة الشحن أو المتجر بنفسك للتحقق من وجود أي رسوم مستحقة فعلاً.'),
@@ -169,7 +169,7 @@ def webp_set(cover):
 def card(p, first):
     src, srcset, w, h = webp_set(p["cover"])
     load = 'fetchpriority="high"' if first else 'loading="lazy"'
-    tag = "فيديو قصير" if p["video"] else ("أداة" if "calculator" in p["slug"] or p["slug"] in ("aliexpress-tracking-status", "running-shoes-size-guide", "amazon-aliexpress-comparison") else "دليل")
+    tag = "فيديو قصير" if p["video"] else ("أداة" if "calculator" in p["slug"] or p["slug"] in ("aliexpress-tracking-status", "running-shoes-size-guide", "amazon-aliexpress-comparison", "store-trust-check") else "دليل")
     return (f'    <a class="tip" href="{p["slug"]}.html"><img src="{src}" srcset="{srcset}" sizes="(max-width:600px) 90vw, 360px" '
             f'width="{w}" height="{h}" alt="{E(p["alt"])}" {load} decoding="async"><span class="tag">{tag}</span>'
             f'<b>{E(p["h1"])}</b><span>{E(short(p["desc"]))}</span></a>')

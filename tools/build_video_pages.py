@@ -71,7 +71,8 @@ def summary(v):
            f'  <h2>النقاط الأساسية</h2>\n  <ol>{pts}</ol>\n  <p class="note">{E(pnote)}</p>\n')
     if v.get("sources"):
         src = "".join(f'<li><a href="{E(s["url"])}" target="_blank" rel="noopener">{E(s["name"])}</a></li>' for s in v["sources"])
-        out += f'  <h2 id="sources">المصادر الرسمية</h2>\n  <div class="srcs"><ul>{src}</ul></div>\n'
+        # optional "sources_title" when the list is not all official pages (e.g. a news source next to a ministry page)
+        out += f'  <h2 id="sources">{E(v.get("sources_title", "المصادر الرسمية"))}</h2>\n  <div class="srcs"><ul>{src}</ul></div>\n'
     return out + f'  {v.get("more", "")}\n  </section>'
 
 def affiliate(v):

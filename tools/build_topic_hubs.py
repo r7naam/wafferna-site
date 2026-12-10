@@ -125,7 +125,8 @@ HUBS = [
     ],
     "groups": [
       ("الأدلة", ["safe-payment", "aliexpress-order-payment-saudi", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"]),
-      ("فيديوهات: قرار الشراء", ["video-before-you-pay", "video-24h-rule", "video-impulse-buying", "video-where-salary-went"]),
+      ("فيديوهات: قرار الشراء", ["video-before-you-pay", "video-24h-rule", "video-impulse-buying"]),
+      ("فيديوهات: الراتب والميزانية", ["video-where-salary-went", "video-ramadan-budget"]),
       ("فيديوهات: الخصم من حسابك والاشتراكات", ["video-charged-no-order", "video-amazon-prime-price", "video-bank-card-extra-discount"]),
       ("فيديوهات: رسوم البنك والدفع بالبطاقة", ["video-card-payment-fee", "video-bank-fees-free"]),
     ],

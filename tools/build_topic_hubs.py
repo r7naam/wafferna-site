@@ -61,14 +61,15 @@ HUBS = [
       "بعد الشحن: تابع طلبك بـ<a href=\"shipment-tracking.html\">دليل تتبع الشحنات</a>، وترجم أي رسالة غريبة في <a href=\"aliexpress-tracking-status.html\">قاموس حالات التتبع</a>.",
       "عند الاستلام: افتح الطرد قبل إعطاء رمز الاستلام، واعرف مدة الاسترجاع وحقك إذا تأخر الطلب. وإذا وصلك طلب علي إكسبرس تالفاً أو ما وصل، اتبع <a href=\"aliexpress-dispute-refund.html\">دليل فتح النزاع واسترجاع المبلغ</a>.",
       "طلبت من أمازون وما عجبك؟ أغلب المنتجات تنرجع خلال 15 يوماً من الاستلام، واعرف متى تنخصم رسوم الشحن ومتى يرجع مبلغك في <a href=\"amazon-return-policy-saudi.html\">دليل الاسترجاع في أمازون السعودية</a>.",
+      "طلبك من أمازون وتنتظره؟ اعرف <a href=\"amazon-delivery-time-saudi.html\">كم يوم يوصل حسب مدينتك</a> مع برايم وبدونه، ووش تسوي لو عدّا الموعد.",
     ],
     "groups": [
       ("الجمارك والرسوم", ["customs-exemption-limit", "aliexpress-customs-guide", "customs-calculator"]),
-      ("تتبع الشحنة والإلغاء والاسترجاع", ["shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "amazon-return-policy-saudi", "aliexpress-dispute-refund"]),
+      ("تتبع الشحنة والإلغاء والاسترجاع", ["shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"]),
       ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-price-dropped-after-purchase", "video-customs-1000-limit"]),
       ("فيديوهات: الضمان والاستدعاء في نظام حماية المستهلك", ["video-warranty-2-years", "video-extended-warranty", "video-product-recall"]),
     ],
-    "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "amazon-return-policy-saudi", "aliexpress-dispute-refund"],
+    "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"],
     "faq": [
       ('كم الحد المعفى من الرسوم الجمركية للشحنات الشخصية؟', '1000 ريال شاملة الشحن، حسب توضيح هيئة الزكاة والضريبة والجمارك. القيمة تُحسب مع الشحن لا على سعر المنتج وحده.'),
       ('هل تبقى الضريبة إذا كان طلبي أقل من الحد؟', 'نعم. الإعفاء يخص الرسم الجمركي فقط، وتبقى ضريبة القيمة المضافة 15% ورسم المعالجة البالغ 15 ريالاً على شحنات الأفراد من المتاجر الإلكترونية.'),

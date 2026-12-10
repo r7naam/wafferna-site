@@ -88,18 +88,18 @@ HUBS = [
     "lead": "أغلب الخسائر في التسوق أونلاين ما تجي من منتج سيئ، بل من متجر غير حقيقي، أو رابط مزيف، أو خصم محسوب من سعر مرفوع. المحتال يعتمد على الاستعجال، فهذا الدليل يعطيك فحوصات قصيرة تسويها في دقائق قبل أي دفع.",
     "steps": [
       "متجر ما تعرفه؟ <a href=\"fake-stores.html\">تحقق منه</a> قبل الدفع، من بياناته الرسمية إلى طرق الدفع اللي يقبلها. أو جاوب على 12 سؤال في <a href=\"store-trust-check.html\">أداة فحص المتجر</a> وتطلع لك النتيجة فوراً.",
-      "أول طلب من تيمو؟ اعرف مين تشتري منه، ومدة التوصيل، والدفع عند الاستلام، ووش ما يرجع لك في الإرجاع من <a href=\"temu-saudi.html\">دليل هل تيمو موثوق في السعودية</a>.",
+      "أول طلب من تيمو؟ اعرف مين تشتري منه، ومدة التوصيل، والدفع عند الاستلام، ووش ما يرجع لك في الإرجاع من <a href=\"temu-saudi.html\">دليل هل تيمو موثوق في السعودية</a>. ولو بتطلب من ترينديول، اعرف مين البائع ورسوم الدفع عند الاستلام من <a href=\"trendyol-saudi.html\">دليل هل ترينديول موثوق في السعودية</a>.",
       "رسالة فيها رابط وعرض ينتهي اليوم أو رسوم شحن صغيرة؟ لا تضغطها قبل الفحوصات في الفيديوهات تحت.",
       "تقييمات ممتازة بشكل مبالغ فيه؟ اقرأها بالطريقة في <a href=\"fake-reviews.html\">كشف التقييمات المزيفة</a>.",
       "خصم كبير؟ تأكد أنه <a href=\"real-discount.html\">خصم حقيقي</a> بمقارنة السعر قبل العرض.",
     ],
     "groups": [
-      ("الأدلة", ["fake-stores", "store-trust-check", "temu-saudi", "fake-reviews", "real-discount"]),
+      ("الأدلة", ["fake-stores", "store-trust-check", "temu-saudi", "trendyol-saudi", "fake-reviews", "real-discount"]),
       ("فيديوهات: متجر ورابط ورسالة", ["video-trusted-store", "video-new-store-5-checks", "video-fake-link-check", "video-fake-shipping-sms", "video-fake-reviews-amazon"]),
       ("فيديوهات: حيل الأسعار", ["video-price-history", "video-dark-patterns", "video-personalized-pricing", "video-store-tricks", "video-printer-ink-cost"]),
       ("فيديوهات: فخاخ العروض", ["video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
     ],
-    "members": ["fake-stores", "store-trust-check", "temu-saudi", "fake-reviews", "real-discount"],
+    "members": ["fake-stores", "store-trust-check", "temu-saudi", "trendyol-saudi", "fake-reviews", "real-discount"],
     "faq": [
       ('كيف أتأكد أن المتجر الإلكتروني السعودي حقيقي؟', 'تحقق من تسجيله في منصة المركز السعودي للأعمال، وطابق اسمه وبياناته مع ما هو مكتوب في الموقع، وتأكد من وجود عنوان ووسيلة تواصل حقيقية وطريقة دفع موثوقة.'),
       ('وصلتني رسالة تطلب رسوم شحن بسيطة عبر رابط، هل هي احتيال؟', 'هذا من أشهر أساليب الاحتيال في مواسم العروض. لا تدفع من الرابط، وادخل على حساب شركة الشحن أو المتجر بنفسك للتحقق من وجود أي رسوم مستحقة فعلاً.'),

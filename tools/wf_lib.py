@@ -127,11 +127,16 @@ _TIPS_ADD = _TIPS_AT + ('<li><a href="/customs-shipping.html">الجمارك و�
                         '<li><a href="/scam-protection.html">الحماية من الاحتيال</a></li>'
                         '<li><a href="/payment-installments.html">الدفع والتقسيط</a></li>')
 
+_STORE_AT = '<li><a href="/payment-installments.html">الدفع والتقسيط</a></li>'
+_STORE_ADD = _STORE_AT + '<li><a href="/aliexpress-saudi-guide.html">دليل علي إكسبرس</a></li>'
+
 def add_hub_links(t):
     if 'href="/tools.html">كل الأدوات' not in t:
         t = t.replace(_TOOLS_AT, _TOOLS_ADD, 1)
     if 'href="/customs-shipping.html">الجمارك والشحن والاسترجاع' not in t:
         t = t.replace(_TIPS_AT, _TIPS_ADD, 1)
+    if 'href="/aliexpress-saudi-guide.html">دليل علي إكسبرس' not in t:  # store hub (Dec 2026), after the topic hubs
+        t = t.replace(_STORE_AT, _STORE_ADD, 1)
     return t
 
 def fmt_price(v):

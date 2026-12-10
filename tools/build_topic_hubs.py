@@ -88,18 +88,18 @@ HUBS = [
     "lead": "أغلب الخسائر في التسوق أونلاين ما تجي من منتج سيئ، بل من متجر غير حقيقي، أو رابط مزيف، أو خصم محسوب من سعر مرفوع. المحتال يعتمد على الاستعجال، فهذا الدليل يعطيك فحوصات قصيرة تسويها في دقائق قبل أي دفع.",
     "steps": [
       "متجر ما تعرفه؟ <a href=\"fake-stores.html\">تحقق منه</a> قبل الدفع، من بياناته الرسمية إلى طرق الدفع اللي يقبلها. أو جاوب على 12 سؤال في <a href=\"store-trust-check.html\">أداة فحص المتجر</a> وتطلع لك النتيجة فوراً.",
-      "أول طلب من تيمو؟ اعرف مين تشتري منه، ومدة التوصيل، والدفع عند الاستلام، ووش ما يرجع لك في الإرجاع من <a href=\"temu-saudi.html\">دليل هل تيمو موثوق في السعودية</a>. ولو بتطلب من ترينديول، اعرف مين البائع ورسوم الدفع عند الاستلام من <a href=\"trendyol-saudi.html\">دليل هل ترينديول موثوق في السعودية</a>.",
+      "أول طلب من تيمو؟ اعرف مين تشتري منه، ومدة التوصيل، والدفع عند الاستلام، ووش ما يرجع لك في الإرجاع من <a href=\"temu-saudi.html\">دليل هل تيمو موثوق في السعودية</a>. ولو بتطلب من ترينديول، اعرف مين البائع ورسوم الدفع عند الاستلام من <a href=\"trendyol-saudi.html\">دليل هل ترينديول موثوق في السعودية</a>. وقبل ما تطلب من شي إن، فرّق موقعها الرسمي عن المقلّد، واعرف وين تكلّم خدمة العملاء بدل أرقام النت، من <a href=\"shein-saudi.html\">دليل هل شي إن موثوق في السعودية</a>.",
       "رسالة فيها رابط وعرض ينتهي اليوم أو رسوم شحن صغيرة؟ لا تضغطها قبل الفحوصات في الفيديوهات تحت.",
       "تقييمات ممتازة بشكل مبالغ فيه؟ اقرأها بالطريقة في <a href=\"fake-reviews.html\">كشف التقييمات المزيفة</a>.",
       "خصم كبير؟ تأكد أنه <a href=\"real-discount.html\">خصم حقيقي</a> بمقارنة السعر قبل العرض.",
     ],
     "groups": [
-      ("الأدلة", ["fake-stores", "store-trust-check", "temu-saudi", "trendyol-saudi", "fake-reviews", "real-discount"]),
+      ("الأدلة", ["fake-stores", "store-trust-check", "temu-saudi", "trendyol-saudi", "shein-saudi", "fake-reviews", "real-discount"]),
       ("فيديوهات: متجر ورابط ورسالة", ["video-trusted-store", "video-new-store-5-checks", "video-fake-link-check", "video-fake-shipping-sms", "video-fake-reviews-amazon"]),
       ("فيديوهات: حيل الأسعار", ["video-price-history", "video-dark-patterns", "video-personalized-pricing", "video-store-tricks", "video-printer-ink-cost"]),
       ("فيديوهات: فخاخ العروض", ["video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
     ],
-    "members": ["fake-stores", "store-trust-check", "temu-saudi", "trendyol-saudi", "fake-reviews", "real-discount"],
+    "members": ["fake-stores", "store-trust-check", "temu-saudi", "trendyol-saudi", "shein-saudi", "fake-reviews", "real-discount"],
     "faq": [
       ('كيف أتأكد أن المتجر الإلكتروني السعودي حقيقي؟', 'تحقق من تسجيله في منصة المركز السعودي للأعمال، وطابق اسمه وبياناته مع ما هو مكتوب في الموقع، وتأكد من وجود عنوان ووسيلة تواصل حقيقية وطريقة دفع موثوقة.'),
       ('وصلتني رسالة تطلب رسوم شحن بسيطة عبر رابط، هل هي احتيال؟', 'هذا من أشهر أساليب الاحتيال في مواسم العروض. لا تدفع من الرابط، وادخل على حساب شركة الشحن أو المتجر بنفسك للتحقق من وجود أي رسوم مستحقة فعلاً.'),
@@ -138,6 +138,40 @@ HUBS = [
       ('هل تتحول التجربة المجانية إلى اشتراك مدفوع تلقائياً؟', 'نعم في كثير من الخدمات، إذا لم تُلغِ قبل انتهاء مدة التجربة. سجّل موعد الإلغاء في تقويمك يوم تسجيل البطاقة لا بعده.'),
     ],
     "note": "شروط التقسيط والرسوم المتأخرة تحددها كل شركة وتتغير. ارجع دائماً لشروط الشركة قبل الموافقة.",
+  },
+  {
+    "slug": "aliexpress-saudi-guide", "name": "دليل علي إكسبرس في السعودية", "side": "دليل علي إكسبرس",
+    "title": "علي اكسبرس في السعودية: الطلب والتتبع والجمارك | Wafferna",
+    "h1": "علي إكسبرس في السعودية: من الطلب إلى الاستلام",
+    "desc": "كل اللي تحتاجه للطلب من علي إكسبرس في السعودية: الدفع بالريال ولا الدولار، والجمارك وحد 1000 ريال، والتتبع ومعنى الحالات، والإلغاء، والنزاع لاسترجاع المبلغ.",
+    "cover": "aliexpress-saudi-guide",
+    "lead": "الطلب من علي إكسبرس يمر بخمس محطات: الدفع، ثم الشحن والتتبع، ثم الجمارك لما توصل الشحنة المملكة، ثم الاستلام، وأحياناً نزاع إذا تأخر الطلب أو وصل غلط. هذا الدليل يرتب أدلة وفّرنا حسب المحطة، فتبدأ من المكان اللي أنت فيه.",
+    "steps": [
+      "قبل ما تطلب: قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>، واعرف تدفع بالريال ولا بالدولار من <a href=\"aliexpress-order-payment-saudi.html\">دليل الطلب والدفع</a>.",
+      "طلبك قريب من 1000 ريال أو فوقها؟ احسب الجمارك والضريبة في <a href=\"customs-calculator.html\">حاسبة الجمارك والضريبة</a> قبل الدفع، والتفاصيل في <a href=\"aliexpress-customs-guide.html\">دليل جمارك علي إكسبرس</a>.",
+      "غيّرت رأيك؟ <a href=\"aliexpress-cancel-order.html\">ألغِ الطلب</a> قبل ما يشحنه البائع.",
+      "انشحن الطلب؟ تابعه في <a href=\"shipment-tracking.html\">تتبع شحنة علي اكسبرس</a>، واعرف معنى أي حالة من <a href=\"aliexpress-tracking-status.html\">قاموس حالات التتبع</a>.",
+      "تأخر الطلب أو وصل تالف أو ناقص؟ <a href=\"aliexpress-dispute-refund.html\">افتح نزاع</a> قبل ما تنتهي مدة حماية المشتري.",
+    ],
+    "groups": [
+      ("قبل الطلب", ["aliexpress-order-payment-saudi", "amazon-aliexpress-comparison", "aliexpress-12-12"]),
+      ("الجمارك", ["aliexpress-customs-guide", "customs-exemption-limit", "customs-calculator"]),
+      ("بعد الطلب: التتبع والإلغاء والنزاع", ["shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-dispute-refund"]),
+      ("فيديوهات: طلبك الخارجي", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-late-order-refund", "video-damaged-product-return"]),
+    ],
+    # the guides stay in their topic hubs (breadcrumb + "ضمن" in the byline); this store hub only adds a byline link
+    "members": [],
+    "store_members": ["aliexpress-order-payment-saudi", "aliexpress-customs-guide", "aliexpress-cancel-order", "aliexpress-dispute-refund",
+                      "aliexpress-tracking-status", "shipment-tracking", "aliexpress-12-12"],
+    "store_label": "كل أدلة علي إكسبرس",
+    "faq": [
+      ('هل علي إكسبرس يوصل للسعودية؟', 'نعم. طريقة الشحن ومدة التوصيل المتوقعة تظهر في صفحة المنتج قبل الدفع وتختلف حسب البائع. وبعد الشحن تتابع الطلب برقم التتبع، ولما يوصل المملكة قد يظهر في موقع البريد السعودي سبل أو شركة التوصيل المحلية.'),
+      ('أدفع بالريال ولا بالدولار في علي إكسبرس؟', 'يعتمد على بطاقتك. بعض البطاقات تاخذ رسم العمليات الدولية حتى لو دفعت بالريال، لأن المتجر خارج المملكة. قارن مجموع السلة بالريال مع مجموعها بالدولار مضروباً في 3.75 بعد رسوم بطاقتك، واختر الأقل.'),
+      ('هل أدفع جمارك على طلب علي إكسبرس؟', 'الشحنة الشخصية اللي ما تتجاوز قيمتها 1000 ريال شاملة البضاعة والشحن والتأمين معفاة من الرسوم الجمركية حسب هيئة الزكاة والضريبة والجمارك، لكن ضريبة القيمة المضافة 15% ورسم المعالجة يبقون. وفوق 1000 ريال قد ينضاف رسم جمركي حسب نوع المنتج.'),
+      ('أقدر ألغي طلب علي إكسبرس بعد الدفع؟', 'قبل الشحن نعم: ترسل طلب الإلغاء من صفحة الطلب، وإذا ما رد البائع خلال 48 ساعة ينقفل الطلب تلقائياً. بعد الشحن ما تقدر تلغي، فتستلم الطرد ثم تطلب الإرجاع والاسترداد.'),
+      ('الطلب ما وصل أو وصل تالف، كيف أسترجع فلوسي؟', 'إذا وصل تالفاً أو ناقصاً أو غير مطابق للوصف تطلب الاسترداد خلال 15 يوماً من استلامه، وإذا ما وصل أصلاً تفتح النزاع قبل انتهاء مدة حماية المشتري المكتوبة في صفحة الطلب. البائع عنده 48 ساعة يرد، وبعدها تتدخل علي إكسبرس.'),
+    ],
+    "note": "مدد الإلغاء وحماية المشتري وطرق الدفع تحددها علي إكسبرس وقد تتغير، والجمارك تحددها هيئة الزكاة والضريبة والجمارك. راجع المصدر الرسمي في كل دليل قبل القرار.",
   },
 ]
 
@@ -271,6 +305,16 @@ def link_member(slug, hub):
     if t != o:
         p.write_text(t, "utf-8", newline=LF); print("  linked", slug, "->", hub["slug"])
 
+def link_store(slug, hub):
+    """A store hub link at the end of the guide's byline (the guide keeps its topic hub). Idempotent."""
+    p = ROOT / f"{slug}.html"; t = o = p.read_text("utf-8")
+    href = f'{hub["slug"]}.html'
+    m = re.search(r'<p class="meta">(.*?)</p>', t)
+    if m and href not in m.group(1):
+        t = t[:m.end(1)] + f' · <a href="{href}">{E(hub["store_label"])}</a>' + t[m.end(1):]
+    if t != o:
+        p.write_text(t, "utf-8", newline=LF); print("  store link", slug, "->", hub["slug"])
+
 def patch_menus():
     """Hub links in the side menu of every page this repo owns. Offer pages, offers/index.html and the
     under-*/big-discounts lists are written by the offers bot on the server, so they are not touched here
@@ -292,10 +336,18 @@ HOME_ADD = ("<hr>\n<h2>أدلة حسب الموضوع</h2>\n" + "".join(
 
 def patch_home():
     """A "أدلة حسب الموضوع" group in the homepage sidebar, above "عن وفّرنا". Idempotent."""
-    p = ROOT / "index.html"; t = p.read_text("utf-8")
-    if "<h2>أدلة حسب الموضوع</h2>" in t or HOME_AT not in t:
+    p = ROOT / "index.html"; t = o = p.read_text("utf-8")
+    if HOME_AT not in t:
         return
-    p.write_text(t.replace(HOME_AT, HOME_ADD + HOME_AT, 1), "utf-8", newline=LF); print("home: hub group added")
+    if "<h2>أدلة حسب الموضوع</h2>" not in t:
+        t = t.replace(HOME_AT, HOME_ADD + HOME_AT, 1)
+    else:  # group already there: add the hubs it lacks at its end (the side menu links don't count)
+        for h in HUBS:
+            group = t[t.index("<h2>أدلة حسب الموضوع</h2>"):t.index(HOME_AT)]
+            if f'href="/{h["slug"]}.html"' not in group:
+                t = t.replace(HOME_AT, f'<a class="side-link" href="/{h["slug"]}.html">{E(h["side"])} <span>←</span></a>\n' + HOME_AT, 1)
+    if t != o:
+        p.write_text(t, "utf-8", newline=LF); print("home: hub links updated")
 
 if __name__ == "__main__":
     patch_menus()  # first, so the hubs built from tips.html carry the new menu too
@@ -305,4 +357,6 @@ if __name__ == "__main__":
     for h in HUBS:
         for s in h["members"]:
             link_member(s, h)
+        for s in h.get("store_members", []):
+            link_store(s, h)
     patch_home()

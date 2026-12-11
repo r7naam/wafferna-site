@@ -43,6 +43,16 @@ def main():
         if new != t:
             f.write_text(new, "utf-8", newline=LF)
             changed.append(f.name)
+    # an amazon-*.html that is no longer a product page (a guide) loses the old list
+    pages = {p["page"] for p in picks}
+    for f in sorted(ROOT.glob("amazon-*.html")):
+        if "/" + f.name in pages:
+            continue
+        t = f.read_text("utf-8")
+        new = BLOCK_RX.sub("", t)
+        if new != t:
+            f.write_text(new, "utf-8", newline=LF)
+            changed.append(f.name)
     if changed:
         today = datetime.date.today().isoformat()
         sm = ROOT / "sitemap.xml"

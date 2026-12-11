@@ -5,7 +5,7 @@
    ("أمازون"), which used to hide the offer from /offers/amazon.html and give it the
    wrong badge/button colour on the homepage.
 2. load_picks(): every explained Amazon product page (amazon-*.html in the repo root,
-   except amazon-picks*.html) as a small dict, newest first. Upload a new amazon-*.html
+   except amazon-picks*.html and guides with Article markup) as a small dict, newest first. Upload a new amazon-*.html
    page and it joins the latest offers on the homepage and on /offers/amazon.html after the next rebuild.
 3. fix_drawer(): side menu without the "منتجات أمازون" link and with the two store shortcuts,
    plus the topic hub links (add_hub_links()).
@@ -82,6 +82,11 @@ def load_picks():
         if p.name.startswith("amazon-picks"):
             continue
         t = p.read_text("utf-8")
+        # guides (Article markup, e.g. amazon-return-policy-saudi) are not product pages, even with an
+        # amazon- name and links to Amazon help pages: the owner keeps the homepage feed for products (Dec 2026)
+        if re.search(r'"@type"\s*:\s*"Article"', t):
+            print(f"picks: skipped {p.name} (guide, not a product page)")
+            continue
         a, b = t.find("<main"), t.find("</main>")
         if a < 0 or b < 0:
             continue

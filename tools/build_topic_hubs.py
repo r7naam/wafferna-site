@@ -33,12 +33,13 @@ HUBS = [
       "تشوف سعراً بدون ضريبة أو تبي تعرف كم الضريبة داخل سعر شامل؟ استخدم <a href=\"vat-calculator.html\">حاسبة ضريبة 15%</a>.",
       "العرض يقول خصم كبير؟ أدخل السعرين في <a href=\"discount-calculator.html\">حاسبة الخصم الحقيقي</a> بعد إضافة الشحن.",
       "نفس المنتج في أكثر من متجر؟ قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>.",
+      "عندك متجر أو مدونة؟ <a href=\"vat-calculator-widget.html\">أضف حاسبة الضريبة 15% لموقعك</a> بنسخ سطرين ولصقهم، مجاناً.",
     ],
     "groups": [
-      ("الحاسبات", ["customs-calculator", "vat-calculator", "discount-calculator", "amazon-aliexpress-comparison"]),
+      ("الحاسبات", ["customs-calculator", "vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "vat-calculator-widget"]),
       ("أدوات قبل الشراء وبعده", ["store-trust-check", "running-shoes-size-guide", "aliexpress-tracking-status"]),
     ],
-    "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator"],
+    "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator", "vat-calculator-widget"],
     "faq": [
       ('هل أرقام الحاسبات دقيقة ونهائية؟', 'الحاسبات تعطي تقديراً مبنياً على القواعد المنشورة من هيئة الزكاة والضريبة والجمارك. الرقم الملزم هو ما يظهر في صفحة الدفع لدى المتجر أو في فاتورة شركة الشحن، فاستخدم التقدير للمقارنة قبل الشراء لا كإقرار جمركي.'),
       ('كم نسبة ضريبة القيمة المضافة في السعودية؟', '15% على قيمة الشحنة شاملة الشحن، ويُضاف إليها الرسم الجمركي إن وُجد ورسم المعالجة قبل حساب الضريبة.'),
@@ -61,7 +62,7 @@ HUBS = [
       "بعد الشحن: تابع طلبك بـ<a href=\"shipment-tracking.html\">دليل تتبع الشحنات</a>، وترجم أي رسالة غريبة في <a href=\"aliexpress-tracking-status.html\">قاموس حالات التتبع</a>.",
       "عند الاستلام: افتح الطرد قبل إعطاء رمز الاستلام، واعرف مدة الاسترجاع وحقك إذا تأخر الطلب. وإذا وصلك طلب علي إكسبرس تالفاً أو ما وصل، اتبع <a href=\"aliexpress-dispute-refund.html\">دليل فتح النزاع واسترجاع المبلغ</a>.",
       "طلبت من أمازون وما عجبك؟ أغلب المنتجات تنرجع خلال 15 يوماً من الاستلام، واعرف متى تنخصم رسوم الشحن ومتى يرجع مبلغك في <a href=\"amazon-return-policy-saudi.html\">دليل الاسترجاع في أمازون السعودية</a>.",
-      "طلبك من أمازون وتنتظره؟ اعرف <a href=\"amazon-delivery-time-saudi.html\">كم يوم يوصل حسب مدينتك</a> مع برايم وبدونه، ووش تسوي لو عدّا الموعد.",
+      "طلبك من أمازون وتنتظره؟ اعرف <a href=\"amazon-delivery-time-saudi.html\">كم يوم يوصل حسب مدينتك</a> مع برايم وبدونه، ووش تسوي لو عدّى الموعد.",
       "طلبك من علي إكسبرس؟ المنتج اللي يُشحن من مستودع داخل السعودية يوصل خلال 3 أيام وبدون جمارك، ومنتجات Choice خلال 12 يوماً. التفاصيل وكيف تلقى المنتج المحلي في <a href=\"aliexpress-delivery-time-saudi.html\">كم يوم يوصل طلب علي إكسبرس</a>.",
     ],
     "groups": [

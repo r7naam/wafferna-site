@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
-UPDATED, UPDATED_AR = "2026-12-10", "10 ديسمبر 2026"
+UPDATED, UPDATED_AR = "2026-12-11", "11 ديسمبر 2026"
 E = lambda s: html.escape(s, quote=True)
 LF = chr(10)  # write LF line endings on Windows too (the repo is LF)
 
@@ -62,14 +62,15 @@ HUBS = [
       "عند الاستلام: افتح الطرد قبل إعطاء رمز الاستلام، واعرف مدة الاسترجاع وحقك إذا تأخر الطلب. وإذا وصلك طلب علي إكسبرس تالفاً أو ما وصل، اتبع <a href=\"aliexpress-dispute-refund.html\">دليل فتح النزاع واسترجاع المبلغ</a>.",
       "طلبت من أمازون وما عجبك؟ أغلب المنتجات تنرجع خلال 15 يوماً من الاستلام، واعرف متى تنخصم رسوم الشحن ومتى يرجع مبلغك في <a href=\"amazon-return-policy-saudi.html\">دليل الاسترجاع في أمازون السعودية</a>.",
       "طلبك من أمازون وتنتظره؟ اعرف <a href=\"amazon-delivery-time-saudi.html\">كم يوم يوصل حسب مدينتك</a> مع برايم وبدونه، ووش تسوي لو عدّا الموعد.",
+      "طلبك من علي إكسبرس؟ المنتج اللي يُشحن من مستودع داخل السعودية يوصل خلال 3 أيام وبدون جمارك، ومنتجات Choice خلال 12 يوماً. التفاصيل وكيف تلقى المنتج المحلي في <a href=\"aliexpress-delivery-time-saudi.html\">كم يوم يوصل طلب علي إكسبرس</a>.",
     ],
     "groups": [
       ("الجمارك والرسوم", ["customs-exemption-limit", "aliexpress-customs-guide", "customs-calculator"]),
-      ("تتبع الشحنة والإلغاء والاسترجاع", ["shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"]),
+      ("تتبع الشحنة والإلغاء والاسترجاع", ["shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-delivery-time-saudi", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"]),
       ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-price-dropped-after-purchase", "video-customs-1000-limit"]),
       ("فيديوهات: الضمان والاستدعاء في نظام حماية المستهلك", ["video-warranty-2-years", "video-extended-warranty", "video-product-recall"]),
     ],
-    "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"],
+    "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-delivery-time-saudi", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"],
     "faq": [
       ('كم الحد المعفى من الرسوم الجمركية للشحنات الشخصية؟', '1000 ريال شاملة الشحن، حسب توضيح هيئة الزكاة والضريبة والجمارك. القيمة تُحسب مع الشحن لا على سعر المنتج وحده.'),
       ('هل تبقى الضريبة إذا كان طلبي أقل من الحد؟', 'نعم. الإعفاء يخص الرسم الجمركي فقط، وتبقى ضريبة القيمة المضافة 15% ورسم المعالجة البالغ 15 ريالاً على شحنات الأفراد من المتاجر الإلكترونية.'),
@@ -149,6 +150,7 @@ HUBS = [
     "steps": [
       "قبل ما تطلب: قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>، واعرف تدفع بالريال ولا بالدولار من <a href=\"aliexpress-order-payment-saudi.html\">دليل الطلب والدفع</a>.",
       "طلبك قريب من 1000 ريال أو فوقها؟ احسب الجمارك والضريبة في <a href=\"customs-calculator.html\">حاسبة الجمارك والضريبة</a> قبل الدفع، والتفاصيل في <a href=\"aliexpress-customs-guide.html\">دليل جمارك علي إكسبرس</a>.",
+      "تبي الطلب يوصل أسرع؟ اختر منتجاً <a href=\"aliexpress-delivery-time-saudi.html\">يُشحن من مستودع داخل السعودية</a>: يوصل خلال 3 أيام وبدون جمارك.",
       "غيّرت رأيك؟ <a href=\"aliexpress-cancel-order.html\">ألغِ الطلب</a> قبل ما يشحنه البائع.",
       "انشحن الطلب؟ تابعه في <a href=\"shipment-tracking.html\">تتبع شحنة علي اكسبرس</a>، واعرف معنى أي حالة من <a href=\"aliexpress-tracking-status.html\">قاموس حالات التتبع</a>.",
       "تأخر الطلب أو وصل تالف أو ناقص؟ <a href=\"aliexpress-dispute-refund.html\">افتح نزاع</a> قبل ما تنتهي مدة حماية المشتري.",
@@ -156,16 +158,16 @@ HUBS = [
     "groups": [
       ("قبل الطلب", ["aliexpress-order-payment-saudi", "amazon-aliexpress-comparison", "aliexpress-12-12"]),
       ("الجمارك", ["aliexpress-customs-guide", "customs-exemption-limit", "customs-calculator"]),
-      ("بعد الطلب: التتبع والإلغاء والنزاع", ["shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-dispute-refund"]),
+      ("بعد الطلب: مدة التوصيل والتتبع والإلغاء والنزاع", ["aliexpress-delivery-time-saudi", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-dispute-refund"]),
       ("فيديوهات: طلبك الخارجي", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-late-order-refund", "video-damaged-product-return"]),
     ],
     # the guides stay in their topic hubs (breadcrumb + "ضمن" in the byline); this store hub only adds a byline link
     "members": [],
-    "store_members": ["aliexpress-order-payment-saudi", "aliexpress-customs-guide", "aliexpress-cancel-order", "aliexpress-dispute-refund",
+    "store_members": ["aliexpress-order-payment-saudi", "aliexpress-customs-guide", "aliexpress-cancel-order", "aliexpress-dispute-refund", "aliexpress-delivery-time-saudi",
                       "aliexpress-tracking-status", "shipment-tracking", "aliexpress-12-12"],
     "store_label": "كل أدلة علي إكسبرس",
     "faq": [
-      ('هل علي إكسبرس يوصل للسعودية؟', 'نعم. طريقة الشحن ومدة التوصيل المتوقعة تظهر في صفحة المنتج قبل الدفع وتختلف حسب البائع. وبعد الشحن تتابع الطلب برقم التتبع، ولما يوصل المملكة قد يظهر في موقع البريد السعودي سبل أو شركة التوصيل المحلية.'),
+      ('هل علي إكسبرس يوصل للسعودية؟', 'نعم. طريقة الشحن ومدة التوصيل المتوقعة تظهر في صفحة المنتج قبل الدفع وتختلف حسب البائع، والمنتج اللي يُشحن من مستودع داخل السعودية تقول علي إكسبرس إنه يوصل خلال 3 أيام. وبعد الشحن تتابع الطلب برقم التتبع، ولما يوصل المملكة قد يظهر في موقع البريد السعودي سبل أو شركة التوصيل المحلية.'),
       ('أدفع بالريال ولا بالدولار في علي إكسبرس؟', 'يعتمد على بطاقتك. بعض البطاقات تاخذ رسم العمليات الدولية حتى لو دفعت بالريال، لأن المتجر خارج المملكة. قارن مجموع السلة بالريال مع مجموعها بالدولار مضروباً في 3.75 بعد رسوم بطاقتك، واختر الأقل.'),
       ('هل أدفع جمارك على طلب علي إكسبرس؟', 'الشحنة الشخصية اللي ما تتجاوز قيمتها 1000 ريال شاملة البضاعة والشحن والتأمين معفاة من الرسوم الجمركية حسب هيئة الزكاة والضريبة والجمارك، لكن ضريبة القيمة المضافة 15% ورسم المعالجة يبقون. وفوق 1000 ريال قد ينضاف رسم جمركي حسب نوع المنتج.'),
       ('أقدر ألغي طلب علي إكسبرس بعد الدفع؟', 'قبل الشحن نعم: ترسل طلب الإلغاء من صفحة الطلب، وإذا ما رد البائع خلال 48 ساعة ينقفل الطلب تلقائياً. بعد الشحن ما تقدر تلغي، فتستلم الطرد ثم تطلب الإرجاع والاسترداد.'),

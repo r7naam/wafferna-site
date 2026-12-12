@@ -5,6 +5,8 @@ Errors (exit 1):
   - a URL in sitemap.xml whose local page carries noindex (Search Console then reports "submitted but noindex")
   - an active offer whose page is missing, has noindex, or has no canonical
   - an active non-Amazon offer without a price (the site shows it as an announcement, not a deal)
+  - a page in the site root that loads style.css as a file, or carries an older copy of it
+    (the root pages keep style.css inside the page; fix with: python3 tools/inline_css.py)
 Warnings (printed, exit 0):
   - offer pages that are not in data/offers.json and are indexable (the bot wrote them without a record)
   - archived offers without an archive_reason (so nobody can tell later why an offer was taken down)
@@ -14,6 +16,7 @@ Run from the repo root:  python3 tools/check_guards.py
 import json, re, sys
 from pathlib import Path
 from wf_lib import norm_store, clean_title
+from inline_css import stale_pages
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
@@ -69,6 +72,10 @@ def main():
             continue
         if 'name="robots" content="noindex' not in p.read_text("utf-8", "ignore"):
             warnings.append(f"indexable offer page not in offers.json: {p.stem}")
+
+    # 5) root pages carry style.css inside the page (a <link> holds the first paint back on mobile)
+    for name, why in stale_pages():
+        errors.append(f"{name} {why} (run python3 tools/inline_css.py)")
 
     for w in warnings:
         print("WARN", w)

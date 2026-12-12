@@ -10,7 +10,7 @@ Video pages that have a matching article are left out on purpose (the article em
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from wf_lib import ORG, ORG_REF, WEBSITE_REF
+from wf_lib import ORG, ORG_REF, WEBSITE_REF, inline_site_css
 import html, json, re
 from pathlib import Path
 
@@ -276,6 +276,7 @@ def build(hub, tpl, all_hubs):
                                      for b in blocks) + "</head>", 1)
     t, n = re.subn(r"<main .*?</main>", lambda m: main, t, count=1, flags=re.S)
     assert n == 1
+    t = inline_site_css(t)  # style.css inside the page, current even if tips.html still carries an older copy
     (ROOT / f"{hub['slug']}.html").write_text(t, "utf-8", newline=LF)
     print("built", hub["slug"], len(items), "items")
 

@@ -17,3 +17,5 @@ python3 tools/fix_product_schema.py
 python3 tools/fix_orphan_offers.py
 # noindex offer pages listed outside the bot's OFFERS block (e.g. re-added by hand, then archived by the bot again)
 python3 tools/prune_sitemap_noindex.py
+# root pages carry style.css inside the page (owner's decision 10 Dec 2026); last, so it covers every page rebuilt above
+python3 tools/inline_css.py

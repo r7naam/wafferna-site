@@ -4,7 +4,7 @@ Run from the repo root:  python3 tools/build_video_pages.py
 Uses offers/under-100.html as the shell (head, header, drawer, footer)."""
 import json, html, re
 from pathlib import Path
-from wf_lib import add_hub_links
+from wf_lib import add_hub_links, inline_site_css
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
@@ -19,6 +19,7 @@ for pat in (r'<title>.*?</title>\n?', r'<meta name="description"[^>]*>\n?', r'<l
             r'<meta property="og:(title|description|url|image|image:width|image:height|type)"[^>]*>\n?',
             r'<script type="application/ld\+json">.*?</script>\n?'):
     head = re.sub(pat, '', head, flags=re.S)
+head = inline_site_css(head)  # the bot's shell loads /style.css as a file; the video pages carry it inside
 
 E = lambda s: html.escape(str(s), quote=True)
 absu = lambda u: u if u.startswith(("/", "http")) else "/" + u

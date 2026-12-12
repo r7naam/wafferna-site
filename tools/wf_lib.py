@@ -217,3 +217,25 @@ def set_site(node):
     elif node.get("@type") == "WebSite":
         node.update({k: v for k, v in WEBSITE.items() if k != "@type"})
     return json.dumps(node, sort_keys=True, ensure_ascii=False) != before
+
+# ---- style.css inside the page --------------------------------------------------------------
+# <link rel="stylesheet" href="style.css"> held the first paint back 150-440 ms on mobile (PageSpeed, Nov-Dec 2026),
+# so the pages in the site root carry style.css's rules in a <style id="site-css"> block instead (owner's decision,
+# 10 Dec 2026). style.css stays the one place to edit: tools/inline_css.py (run by rebuild_all.sh, so by the
+# rebuild workflow too) copies it into every root page again. The bot's pages under offers/ still load the file,
+# so it must stay on the site.
+CSS_LINK_RX = re.compile(r'<link rel="stylesheet" href="/?style\.css(?:\?v=\d+)?"\s*/?>')
+CSS_BLOCK_RX = re.compile(r'<style id="site-css">.*?</style>', re.S)
+
+def site_css():
+    """style.css without comments and indentation, font URLs made absolute (the same files the pages preload)."""
+    css = (ROOT / "style.css").read_text("utf-8")
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = "\n".join(line.strip() for line in css.splitlines() if line.strip())
+    return css.replace("url('fonts/", "url('/fonts/")
+
+def inline_site_css(t, css=None):
+    """Swap a style.css <link> for the inline block, and refresh a block that is already there."""
+    block = '<style id="site-css">' + (site_css() if css is None else css) + "</style>"
+    t = CSS_LINK_RX.sub(lambda m: block, t)
+    return CSS_BLOCK_RX.sub(lambda m: block, t)

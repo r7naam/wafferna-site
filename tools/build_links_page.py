@@ -246,23 +246,23 @@ page = f'''<!doctype html>
 <nav class="socials" aria-label="حساباتنا">{social_row}</nav>
 </section>
 
+<h2>أدوات تهمك قبل ما تدفع</h2>
+<ul class="tools">{tools}</ul>
+
+<h2>آخر فيديو</h2>
+<a class="video" href="/{v["slug"]}.html"><span class="th"><img src="/{v["img"]}" alt="" width="{vw}" height="{vh}" loading="lazy" decoding="async"><span class="play">{PLAY}</span><span class="dur">{e(v["duration"])}</span></span><span class="vt"><b>{e(v["title"])}</b></span></a>
+<a class="more" href="/videos.html">كل الفيديوهات ({len(videos)})</a>
+
 <h2>الأهم الحين</h2>
-<a class="season" href="{SEASON["href"]}"><img src="/{SEASON["img"]}" alt="" width="{SEASON["w"]}" height="{SEASON["h"]}" fetchpriority="high"><span class="ov"><span><span class="badge"><span class="dot"></span>{SEASON["badge"]}</span><b>{SEASON["title"]}</b><small>{SEASON["desc"]}</small></span>{CHEV}</span></a>
+<a class="season" href="{SEASON["href"]}"><img src="/{SEASON["img"]}" alt="" width="{SEASON["w"]}" height="{SEASON["h"]}" loading="lazy" decoding="async"><span class="ov"><span><span class="badge"><span class="dot"></span>{SEASON["badge"]}</span><b>{SEASON["title"]}</b><small>{SEASON["desc"]}</small></span>{CHEV}</span></a>
 <div class="offers"><a class="main" href="{OFFERS["href"]}"><span class="oi">{TAG}</span><span><b>{OFFERS["title"]}</b><small>{OFFERS["desc"]}</small></span>{CHEV}</a><div class="pills">{pills}</div></div>
 <div class="join">
 <a class="jn" href="{tg[0]}"{EXT} style="--c:{tg[3]}"><span class="sgi">{SVG[tg[0]]}</span><span><b>قناة تيليجرام</b><small>العروض أول بأول</small></span></a>
 <a class="jn" href="{wa[0]}"{EXT} style="--c:{wa[3]}"><span class="sgi">{SVG[wa[0]]}</span><span><b>قناة واتساب</b><small>توصلك على جوالك</small></span></a>
 </div>
 
-<h2>آخر فيديو</h2>
-<a class="video" href="/{v["slug"]}.html"><span class="th"><img src="/{v["img"]}" alt="" width="{vw}" height="{vh}" loading="lazy" decoding="async"><span class="play">{PLAY}</span><span class="dur">{e(v["duration"])}</span></span><span class="vt"><b>{e(v["title"])}</b></span></a>
-<a class="more" href="/videos.html">كل الفيديوهات ({len(videos)})</a>
-
 <h2>أدلة الشراء</h2>
 <ul class="rail">{guides}</ul>
-
-<h2>أدوات تهمك قبل ما تدفع</h2>
-<ul class="tools">{tools}</ul>
 
 <h2>تابعنا في كل مكان</h2>
 <nav class="sgrid" aria-label="كل حساباتنا">{social_grid}</nav>

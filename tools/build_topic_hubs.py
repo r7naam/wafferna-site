@@ -68,7 +68,7 @@ HUBS = [
     "groups": [
       ("الجمارك والرسوم", ["customs-exemption-limit", "aliexpress-customs-guide", "customs-calculator", "aliexpress-real-cost-report"]),
       ("تتبع الشحنة والإلغاء والاسترجاع", ["shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-delivery-time-saudi", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"]),
-      ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-price-dropped-after-purchase", "video-customs-1000-limit"]),
+      ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-no-return-sign", "video-price-dropped-after-purchase", "video-customs-1000-limit"]),
       ("فيديوهات: الضمان والاستدعاء في نظام حماية المستهلك", ["video-warranty-2-years", "video-extended-warranty", "video-product-recall"]),
     ],
     "members": ["customs-exemption-limit", "aliexpress-customs-guide", "aliexpress-real-cost-report", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-delivery-time-saudi", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"],

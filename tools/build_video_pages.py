@@ -20,6 +20,8 @@ for pat in (r'<title>.*?</title>\n?', r'<meta name="description"[^>]*>\n?', r'<l
             r'<script type="application/ld\+json">.*?</script>\n?'):
     head = re.sub(pat, '', head, flags=re.S)
 head = inline_site_css(head)  # the bot's shell loads /style.css as a file; the video pages carry it inside
+# the bot's shell may still carry an old brand theme-color until its next publish; the video pages always use the v3 cream
+head = re.sub(r'(<meta name="theme-color" content=")[^"]*(")', r'\g<1>#F4F3EE\2', head)
 
 E = lambda s: html.escape(str(s), quote=True)
 absu = lambda u: u if u.startswith(("/", "http")) else "/" + u

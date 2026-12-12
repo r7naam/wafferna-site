@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
-UPDATED, UPDATED_AR = "2026-12-11", "11 ديسمبر 2026"
+UPDATED, UPDATED_AR = "2026-12-12", "12 ديسمبر 2026"
 E = lambda s: html.escape(s, quote=True)
 LF = chr(10)  # write LF line endings on Windows too (the repo is LF)
 
@@ -66,12 +66,12 @@ HUBS = [
       "طلبك من علي إكسبرس؟ المنتج اللي يُشحن من مستودع داخل السعودية يوصل خلال 3 أيام وبدون جمارك، ومنتجات Choice خلال 12 يوماً. التفاصيل وكيف تلقى المنتج المحلي في <a href=\"aliexpress-delivery-time-saudi.html\">كم يوم يوصل طلب علي إكسبرس</a>.",
     ],
     "groups": [
-      ("الجمارك والرسوم", ["customs-exemption-limit", "aliexpress-customs-guide", "customs-calculator"]),
+      ("الجمارك والرسوم", ["customs-exemption-limit", "aliexpress-customs-guide", "customs-calculator", "aliexpress-real-cost-report"]),
       ("تتبع الشحنة والإلغاء والاسترجاع", ["shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-delivery-time-saudi", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"]),
       ("فيديوهات: الاستلام والاسترجاع", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-damaged-product-return", "video-late-order-refund", "video-return-7-days", "video-price-dropped-after-purchase", "video-customs-1000-limit"]),
       ("فيديوهات: الضمان والاستدعاء في نظام حماية المستهلك", ["video-warranty-2-years", "video-extended-warranty", "video-product-recall"]),
     ],
-    "members": ["customs-exemption-limit", "aliexpress-customs-guide", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-delivery-time-saudi", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"],
+    "members": ["customs-exemption-limit", "aliexpress-customs-guide", "aliexpress-real-cost-report", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-delivery-time-saudi", "amazon-delivery-time-saudi", "amazon-return-policy-saudi", "aliexpress-dispute-refund"],
     "faq": [
       ('كم الحد المعفى من الرسوم الجمركية للشحنات الشخصية؟', '1000 ريال شاملة الشحن، حسب توضيح هيئة الزكاة والضريبة والجمارك. القيمة تُحسب مع الشحن لا على سعر المنتج وحده.'),
       ('هل تبقى الضريبة إذا كان طلبي أقل من الحد؟', 'نعم. الإعفاء يخص الرسم الجمركي فقط، وتبقى ضريبة القيمة المضافة 15% ورسم المعالجة البالغ 15 ريالاً على شحنات الأفراد من المتاجر الإلكترونية.'),
@@ -158,7 +158,7 @@ HUBS = [
     ],
     "groups": [
       ("قبل الطلب", ["aliexpress-order-payment-saudi", "amazon-aliexpress-comparison", "aliexpress-12-12"]),
-      ("الجمارك", ["aliexpress-customs-guide", "customs-exemption-limit", "customs-calculator"]),
+      ("الجمارك", ["aliexpress-customs-guide", "customs-exemption-limit", "customs-calculator", "aliexpress-real-cost-report"]),
       ("بعد الطلب: مدة التوصيل والتتبع والإلغاء والنزاع", ["aliexpress-delivery-time-saudi", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-dispute-refund"]),
       ("فيديوهات: طلبك الخارجي", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-late-order-refund", "video-damaged-product-return"]),
     ],

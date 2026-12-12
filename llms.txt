@@ -56,4 +56,5 @@
 
 ## عن الموقع
 - [من نحن](https://wafferna.com/about.html)
+- [روابط وفّرنا](https://wafferna.com/links.html): كل حسابات وفّرنا على تيليجرام وواتساب ويوتيوب وتيك توك وإنستقرام وسناب وX في صفحة وحدة.
 - [سياسة الخصوصية](https://wafferna.com/privacy.html)

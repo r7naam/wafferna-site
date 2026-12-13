@@ -98,7 +98,7 @@ HUBS = [
     "groups": [
       ("الأدلة", ["fake-stores", "store-trust-check", "temu-saudi", "trendyol-saudi", "shein-saudi", "fake-reviews", "real-discount"]),
       ("فيديوهات: متجر ورابط ورسالة", ["video-trusted-store", "video-new-store-5-checks", "video-fake-link-check", "video-fake-shipping-sms", "video-fake-reviews-amazon"]),
-      ("فيديوهات: حيل الأسعار", ["video-price-history", "video-dark-patterns", "video-personalized-pricing", "video-store-tricks", "video-printer-ink-cost"]),
+      ("فيديوهات: حيل الأسعار", ["video-free-delivery-apps", "video-price-history", "video-dark-patterns", "video-personalized-pricing", "video-store-tricks", "video-printer-ink-cost"]),
       ("فيديوهات: فخاخ العروض", ["video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
     ],
     "members": ["fake-stores", "store-trust-check", "temu-saudi", "trendyol-saudi", "shein-saudi", "fake-reviews", "real-discount"],
@@ -127,7 +127,7 @@ HUBS = [
     ],
     "groups": [
       ("الأدلة", ["safe-payment", "aliexpress-order-payment-saudi", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"]),
-      ("فيديوهات: قرار الشراء", ["video-before-you-pay", "video-24h-rule", "video-impulse-buying"]),
+      ("فيديوهات: قرار الشراء", ["video-phone-storage", "video-before-you-pay", "video-24h-rule", "video-impulse-buying"]),
       ("فيديوهات: الراتب والميزانية", ["video-where-salary-went", "video-ramadan-budget"]),
       ("فيديوهات: الخصم من حسابك والاشتراكات", ["video-charged-no-order", "video-amazon-prime-price", "video-bank-card-extra-discount"]),
       ("فيديوهات: رسوم البنك والدفع بالبطاقة", ["video-card-payment-fee", "video-bank-fees-free"]),

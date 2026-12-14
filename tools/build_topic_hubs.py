@@ -194,11 +194,11 @@ HUBS = [
     "groups": [
       ("قبل الشراء", ["amazon-aliexpress-comparison", "video-amazon-prime-price", "amazon-now-saudi"]),
       ("التوصيل والاسترجاع", ["amazon-delivery-time-saudi", "amazon-return-policy-saudi"]),
-      ("أدلة شراء من أمازون السعودية", ["kashta-gear-amazon-saudi", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"]),
+      ("أدلة شراء من أمازون السعودية", ["kashta-gear-amazon-saudi", "best-saudi-coffee-machine", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"]),
     ],
     "members": [],
     "store_members": ["amazon-delivery-time-saudi", "amazon-return-policy-saudi", "amazon-now-saudi",
-                      "kashta-gear-amazon-saudi", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"],
+                      "kashta-gear-amazon-saudi", "best-saudi-coffee-machine", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"],
     "store_label": "كل أدلة أمازون",
     "faq": [
       ('كم يوم يوصل طلب أمازون السعودية؟', 'إذا أمازون هي اللي تشحن الطلب، يوصل في المدن الكبرى مثل الرياض وجدة خلال يوم إلى يومين عمل، وفي المناطق الأبعد يوصل لين 6 أيام. ومشترك برايم يقدر يستلم في اليوم التالي مجاناً في المدن الكبرى. والتاريخ المؤكد لعنوانك يظهر في صفحة الدفع قبل ما تأكد الطلب.'),

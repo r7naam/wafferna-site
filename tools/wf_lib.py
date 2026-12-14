@@ -134,6 +134,8 @@ _TIPS_ADD = _TIPS_AT + ('<li><a href="/customs-shipping.html">الجمارك و�
 
 _STORE_AT = '<li><a href="/payment-installments.html">الدفع والتقسيط</a></li>'
 _STORE_ADD = _STORE_AT + '<li><a href="/aliexpress-saudi-guide.html">دليل علي إكسبرس</a></li>'
+_AMZ_AT = '<li><a href="/aliexpress-saudi-guide.html">دليل علي إكسبرس</a></li>'
+_AMZ_ADD = _AMZ_AT + '<li><a href="/amazon-saudi-guide.html">دليل أمازون</a></li>'
 
 def add_hub_links(t):
     if 'href="/tools.html">كل الأدوات' not in t:
@@ -142,6 +144,8 @@ def add_hub_links(t):
         t = t.replace(_TIPS_AT, _TIPS_ADD, 1)
     if 'href="/aliexpress-saudi-guide.html">دليل علي إكسبرس' not in t:  # store hub (Dec 2026), after the topic hubs
         t = t.replace(_STORE_AT, _STORE_ADD, 1)
+    if 'href="/amazon-saudi-guide.html">دليل أمازون' not in t:  # Amazon store hub (Dec 2026), after the AliExpress one
+        t = t.replace(_AMZ_AT, _AMZ_ADD, 1)
     return t
 
 def fmt_price(v):

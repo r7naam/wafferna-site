@@ -176,6 +176,39 @@ HUBS = [
     ],
     "note": "مدد الإلغاء وحماية المشتري وطرق الدفع تحددها علي إكسبرس وقد تتغير، والجمارك تحددها هيئة الزكاة والضريبة والجمارك. راجع المصدر الرسمي في كل دليل قبل القرار.",
   },
+  {
+    # store hub for Amazon (Dec 2026): the Amazon guides had 7-8 internal links each and no place in the side menu
+    "slug": "amazon-saudi-guide", "name": "دليل أمازون السعودية", "side": "دليل أمازون",
+    "title": "أمازون السعودية: التوصيل والاسترجاع وبرايم | Wafferna",
+    "h1": "أمازون السعودية: من الطلب إلى الاسترجاع",
+    "desc": "كل أدلة أمازون السعودية في مكان واحد: كم يوم يوصل طلبك ومتى يكون التوصيل مجانياً، وبرايم وأمازون ناو، والاسترجاع ومتى يرجع مبلغك، وأدلة شراء مختارة.",
+    "cover": "amazon-saudi-guide", "updated": ("2026-12-14", "14 ديسمبر 2026"),
+    "lead": "الطلب من أمازون السعودية يمر بأربع محطات: تقارن السعر وتتأكد من الخصم، ثم تختار التوصيل وهل تحتاج برايم، ثم تستلم الطلب، وأحياناً ترجّعه. هذا الدليل يرتب أدلة وفّرنا حسب المحطة، فتبدأ من المكان اللي أنت فيه.",
+    "steps": [
+      "قبل ما تشتري: قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>، وتأكد أن الخصم حقيقي من <a href=\"real-discount.html\">دليل الخصم الحقيقي</a>.",
+      "تبي تعرف متى يوصل طلبك؟ شوف <a href=\"amazon-delivery-time-saudi.html\">كم يوم يوصل طلب أمازون السعودية</a> حسب مدينتك ونوع التوصيل، ومتى يكون التوصيل مجانياً.",
+      "تفكر تشترك في برايم؟ اعرف <a href=\"video-amazon-prime-price.html\">سعر برايم بعد العرض</a>، وهل يستاهل عشان <a href=\"amazon-now-saudi.html\">أمازون ناو</a>.",
+      "المنتج ما ناسبك أو وصل تالف؟ اقرأ <a href=\"amazon-return-policy-saudi.html\">الاسترجاع في أمازون السعودية</a>: المدة، ومين يدفع الشحن، ومتى يرجع مبلغك.",
+      "تدور منتج معيّن؟ ابدأ من أدلة الشراء تحت، أو من <a href=\"/offers/amazon.html\">عروض أمازون اليوم</a>.",
+    ],
+    "groups": [
+      ("قبل الشراء", ["amazon-aliexpress-comparison", "video-amazon-prime-price", "amazon-now-saudi"]),
+      ("التوصيل والاسترجاع", ["amazon-delivery-time-saudi", "amazon-return-policy-saudi"]),
+      ("أدلة شراء من أمازون السعودية", ["kashta-gear-amazon-saudi", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"]),
+    ],
+    "members": [],
+    "store_members": ["amazon-delivery-time-saudi", "amazon-return-policy-saudi", "amazon-now-saudi",
+                      "kashta-gear-amazon-saudi", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"],
+    "store_label": "كل أدلة أمازون",
+    "faq": [
+      ('كم يوم يوصل طلب أمازون السعودية؟', 'إذا أمازون هي اللي تشحن الطلب، يوصل في المدن الكبرى مثل الرياض وجدة خلال يوم إلى يومين عمل، وفي المناطق الأبعد يوصل لين 6 أيام. ومشترك برايم يقدر يستلم في اليوم التالي مجاناً في المدن الكبرى. والتاريخ المؤكد لعنوانك يظهر في صفحة الدفع قبل ما تأكد الطلب.'),
+      ('متى يكون التوصيل مجانياً في أمازون السعودية؟', 'التوصيل مجاني إذا طلبك 100 ريال أو أكثر من منتجات تشحنها أمازون، وتحته يبدأ من 12 ريالاً. ومشترك برايم يستلم في اليوم التالي مجاناً في المدن الكبرى بدون حد أدنى.'),
+      ('كم يوم الاسترجاع في أمازون السعودية؟', 'أغلب المنتجات اللي تشحنها أمازون السعودية تنرجع خلال 15 يوماً من يوم الاستلام، وبعض الفئات مدتها 30 يوماً. المدة الصحيحة لمنتجك تظهر في صفحته وفي خيارات الإرجاع داخل طلبك.'),
+      ('متى يرجع المبلغ بعد الإرجاع في أمازون؟', 'بعد ما يستلم المندوب المنتج، تحتاج أمازون لين أسبوعين عشان يوصلها وتعالج الإرجاع. بعدها يظهر المبلغ في بطاقتك خلال 3 إلى 5 أيام عمل، أو في رصيد أمازون خلال نحو 4 ساعات.'),
+      ('هل أشترك في برايم عشان أمازون ناو بس؟', 'غالباً لا. برايم يوفر لك في أمازون ناو 6 ريالات فقط في الطلبات اللي بين 30 و40 ريالاً، فتحتاج عدة طلبات في الشهر بهذا المبلغ عشان يغطي الاشتراك نفسه. وإذا طلباتك عادة أكثر من 40 ريالاً، التوصيل مجاني لك بدون برايم.'),
+    ],
+    "note": "مدد التوصيل والاسترجاع ورسوم برايم وأمازون ناو تحددها أمازون السعودية وقد تتغير. راجع صفحات المساعدة الرسمية المذكورة في كل دليل قبل القرار.",
+  },
 ]
 
 def page_info(slug):
@@ -216,6 +249,7 @@ def card(p, first):
 
 def build(hub, tpl, all_hubs):
     url = f"{SITE}/{hub['slug']}.html"
+    upd, upd_ar = hub.get("updated", (UPDATED, UPDATED_AR))  # a hub can carry its own date (added later than the others)
     items, body, first = [], [], True
     for gname, slugs in hub["groups"]:
         body.append(f'  <h2>{E(gname)}</h2>\n  <div class="tips">')
@@ -232,7 +266,7 @@ def build(hub, tpl, all_hubs):
     main = f'''<main class="wrap article tips-page">
   <p class="crumbs"><a href="/">الرئيسية</a> › <a href="tips.html">نصائح</a> › {E(hub["name"])}</p>
   <h1>{E(hub["h1"])}</h1>
-  <p class="meta"><a href="/about.html#editorial">فريق وفّرنا</a> · آخر تحديث: <time datetime="{UPDATED}">{UPDATED_AR}</time></p>
+  <p class="meta"><a href="/about.html#editorial">فريق وفّرنا</a> · آخر تحديث: <time datetime="{upd}">{upd_ar}</time></p>
   <p class="lead">{E(hub["lead"])}</p>
   <h2>ابدأ من هنا</h2>
   <ol>
@@ -245,7 +279,7 @@ def build(hub, tpl, all_hubs):
 </main>'''
     cover_src = f"{SITE}/covers/{hub['cover']}.jpg"
     ld_page = {"@context": "https://schema.org", "@type": "CollectionPage", "name": hub["name"], "url": url, "inLanguage": "ar",
-               "description": hub["desc"], "dateModified": UPDATED, "image": cover_src,
+               "description": hub["desc"], "dateModified": upd, "image": cover_src,
                "isPartOf": WEBSITE_REF,
                "publisher": ORG, "author": ORG_REF,
                "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}

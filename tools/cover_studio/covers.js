@@ -128,29 +128,29 @@ module.exports = [
   },
 
   {
-    id: 'tabby-tamara-installments', file: 'tabby-tamara-installments', bg: 'lines',
-    chip: 'تابي وتمارا', title: ['100 ريال بس؟', 'اجمعها أول'], accent: [1],
+    id: 'tabby-tamara-installments', file: 'tabby-tamara-installments', bg: 'sun',
+    chip: 'تابي وتمارا', title: ['القسط 100…', 'والمجموع 350!'], accent: [1],
     sub: 'احسب مجموع أقساطك قبل ما تقسّط',
-    alt: 'غلاف: تقويم شهري فيه ثلاث أقساط 100 و50 و200 ومجموعها 350 ريال كل شهر، وعنوان: 100 ريال بس؟ اجمعها أول',
+    alt: 'غلاف: بطاقة سعر صغيرة مكتوب عليها 100 بس خلفها ظل كبير مكتوب فيه 350 ريال كل شهر، وتحتها كيبورد 100 وماوس 50 وشاشة 200، وعنوان: القسط 100… والمجموع 350!',
     note: 'مثال توضيحي',
     svg: S(`
-      ${shadow(270, 585, 200)}
-      <rect class="k" fill="${C}" x="70" y="95" width="400" height="470" rx="24"/>
-      <path class="k" fill="${T}" d="M70,175 V119 Q70,95 94,95 H446 Q470,95 470,119 V175 Z"/>
-      <text x="250" y="150" text-anchor="middle" font-size="38" fill="#fff">أقساط الشهر</text>
-      ${[130, 220, 320, 410].map(x => `<rect class="k4" fill="${D}" x="${x - 9}" y="66" width="18" height="56" rx="9"/>`).join('')}
-      ${[['كيبورد', '100', 225], ['ماوس', '50', 300], ['شاشة', '200', 375]].map(([n, v, y]) => `
-        <rect class="k4" fill="#fff" x="105" y="${y - 30}" width="330" height="60" rx="14"/>
-        <text x="350" y="${y + 11}" text-anchor="middle" font-size="30">${n}</text>
-        <text x="170" y="${y + 13}" text-anchor="middle" font-size="36" fill="${T}">${v}</text>`).join('')}
-      <rect class="k" fill="${D}" x="105" y="430" width="330" height="108" rx="18"/>
-      <text x="270" y="470" text-anchor="middle" font-size="26" fill="${M}">المجموع كل شهر</text>
-      <text x="270" y="522" text-anchor="middle" font-size="50" fill="#fff">350 ريال</text>
-      <g transform="translate(500,140) rotate(9)">
-        <rect class="k" fill="${M}" x="-82" y="-62" width="164" height="124" rx="10"/>
-        <text y="-6" text-anchor="middle" font-size="44">100</text>
-        <text y="38" text-anchor="middle" font-size="28">بس؟</text>
+      <g transform="rotate(-7 330 260)">
+        <path fill="${D}" d="M190,70 H540 Q568,70 568,98 V402 Q568,430 540,430 H190 L80,250 Z"/>
+        <circle fill="#efebe1" cx="160" cy="250" r="24"/>
+        <text x="365" y="265" text-anchor="middle" font-size="160" fill="#fff">350</text>
+        <text x="380" y="345" text-anchor="middle" font-size="42" fill="${M}">ريال كل شهر</text>
       </g>
+      <path fill="none" stroke="${D}" stroke-width="5" d="M40,300 C60,330 80,350 108,372"/>
+      <g transform="rotate(12 190 430)">
+        <path class="k" fill="${T}" d="M150,360 H300 Q316,360 316,376 V484 Q316,500 300,500 H150 L100,430 Z"/>
+        <circle class="k4" fill="#f5f3ec" cx="132" cy="430" r="11"/>
+        <text x="215" y="440" text-anchor="middle" font-size="58" fill="#fff">100</text>
+        <text x="215" y="482" text-anchor="middle" font-size="26" fill="#fff">بس؟</text>
+      </g>
+      ${[['كيبورد 100', 505], ['ماوس 50', 340], ['شاشة 200', 175]].map(([t, x], i) => `
+        <rect class="k4" fill="#fff" x="${x - 68}" y="524" width="136" height="54" rx="27"/>
+        <text x="${x}" y="560" text-anchor="middle" font-size="24">${t}</text>
+        ${i < 2 ? `<text x="${x - 82}" y="563" text-anchor="middle" font-size="34" fill="${T}">+</text>` : ''}`).join('')}
     `),
   },
   {
@@ -381,28 +381,39 @@ module.exports = [
   {
     id: 'safe-payment', file: 'safe-payment', bg: 'dots',
     chip: 'الدفع الآمن', title: ['رمز التحقق', 'لا تعطيه أحد'], accent: [1],
-    sub: 'قواعد تحمي بطاقتك عند الشراء أونلاين',
-    alt: 'غلاف: صنارة صيد تحاول تسحب رسالة رمز التحقق من جوال وقفل يحميه، وعنوان: رمز التحقق لا تعطيه أحد',
+    sub: 'حتى لو قال إنه من البنك',
+    alt: 'غلاف: صنارة صيد تسحب رمز التحقق 4821 من شاشة جوال وصلته رسالة «أنا من البنك، أرسل الرمز»، وعنوان: رمز التحقق لا تعطيه أحد',
     svg: S(`
-      ${shadow(300, 592, 180)}
-      <rect class="k" fill="${D}" x="170" y="150" width="270" height="440" rx="40"/>
-      <rect fill="${C}" x="186" y="170" width="238" height="400" rx="26"/>
-      <rect fill="${D}" x="265" y="180" width="80" height="14" rx="7"/>
-      <rect class="k4" fill="#fff" x="205" y="260" width="200" height="110" rx="18"/>
-      <text x="305" y="300" text-anchor="middle" font-size="24" fill="#8a8373">رمز التحقق</text>
-      <text x="305" y="350" text-anchor="middle" font-size="46" style="direction:ltr;letter-spacing:6px">4821</text>
-      <rect fill="${G}" x="215" y="400" width="180" height="14" rx="7"/><rect fill="${G}" x="245" y="426" width="150" height="14" rx="7"/>
-      <path fill="none" stroke="${D}" stroke-width="5" d="M560,0 C560,120 520,180 470,200 S420,250 445,280"/>
-      <path fill="none" stroke="${G2}" stroke-width="10" stroke-linecap="round" d="M445,250 V290 a26,26 0 0 1 -52,0 v-14"/>
-      <path fill="${G2}" d="M384,280 l9,-18 9,18 z"/>
-      <g transform="translate(130,470) rotate(-8)">
-        <path fill="none" stroke="${D}" stroke-width="14" d="M-40,-30 V-62 a40,40 0 0 1 80,0 V-30"/>
-        <rect class="k" fill="${M}" x="-64" y="-34" width="128" height="104" rx="16"/>
-        <circle fill="${D}" cx="0" cy="10" r="12"/><rect fill="${D}" x="-5" y="10" width="10" height="30" rx="4"/>
+      ${shadow(230, 600, 170)}
+      <g transform="rotate(-6 230 400)">
+        <rect class="k" fill="${D}" x="90" y="190" width="280" height="430" rx="42"/>
+        <rect fill="${C}" x="107" y="210" width="246" height="390" rx="28"/>
+        <rect fill="${D}" x="190" y="221" width="80" height="14" rx="7"/>
+        <circle fill="${G}" cx="148" cy="282" r="20"/>
+        <text x="245" y="290" text-anchor="middle" font-size="22" fill="#8a8373">رقم غير معروف</text>
+        <path class="k4" fill="#e9e5da" d="M128,318 H332 Q344,318 344,330 V390 Q344,402 332,402 H150 L128,420 Z"/>
+        <text x="236" y="352" text-anchor="middle" font-size="23">أنا من البنك…</text>
+        <text x="236" y="386" text-anchor="middle" font-size="23" fill="${T}">أرسل لي الرمز</text>
+        <rect fill="none" stroke="${G2}" stroke-width="4" stroke-dasharray="10 8" x="128" y="440" width="216" height="80" rx="16"/>
+        <text x="236" y="490" text-anchor="middle" font-size="22" fill="#a39c8c">رمز التحقق</text>
       </g>
-      <g transform="translate(500,500) rotate(8)">
-        <rect class="k" fill="${T}" x="-80" y="-34" width="160" height="68" rx="34"/>
-        <text y="12" text-anchor="middle" font-size="28" fill="#fff">لا تشاركه</text>
+      <path fill="none" stroke="${G2}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16" d="M300,430 C340,380 370,330 390,300"/>
+      <path fill="none" stroke="${D}" stroke-width="5" d="M500,-10 C505,60 490,110 470,150"/>
+      <g transform="rotate(-10 440 260)">
+        <rect class="k" fill="${M}" x="345" y="225" width="190" height="88" rx="18"/>
+        <circle class="k4" fill="#f4f2ec" cx="440" cy="243" r="11"/>
+        <text x="440" y="298" text-anchor="middle" font-size="44" style="direction:ltr;letter-spacing:4px">4821</text>
+      </g>
+      <path fill="none" stroke="${D}" stroke-width="20" stroke-linecap="round" d="M470,150 V215 a32,32 0 0 1 -64,0 v-12"/>
+      <path fill="none" stroke="#c9c5bb" stroke-width="9" stroke-linecap="round" d="M470,150 V215 a32,32 0 0 1 -64,0 v-12"/>
+      <path class="k4" fill="#c9c5bb" d="M394,214 l12,-34 12,30 z"/>
+      <g transform="translate(470,450) rotate(8)">
+        <circle class="k" fill="${T}" r="58"/>
+        <path stroke="#fff" stroke-width="13" stroke-linecap="round" d="M-22,-22 L22,22 M22,-22 L-22,22"/>
+      </g>
+      <g transform="translate(470,545) rotate(4)">
+        <rect class="k4" fill="#fff" x="-82" y="-27" width="164" height="54" rx="27"/>
+        <text y="10" text-anchor="middle" font-size="27">لا تشاركه</text>
       </g>
     `),
   },

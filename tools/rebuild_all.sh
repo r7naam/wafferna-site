@@ -11,6 +11,8 @@ python3 tools/build_store_pages.py
 python3 tools/link_amazon_picks.py
 pip install --quiet pillow
 python3 tools/seo_postprocess.py
+# ended Amazon offers stay in Google as product guides, without the old price (before fix_product_schema)
+python3 tools/amazon_evergreen.py
 # offer pages without a price must not carry Product markup (Search Console needs offers/review/aggregateRating)
 python3 tools/fix_product_schema.py
 # offer pages the bot wrote but never added to data/offers.json: noindex them like expired offers

@@ -146,7 +146,7 @@ HUBS = [
     "title": "علي اكسبرس في السعودية: الطلب والتتبع والجمارك | Wafferna",
     "h1": "علي إكسبرس في السعودية: من الطلب إلى الاستلام",
     "desc": "كل اللي تحتاجه للطلب من علي إكسبرس في السعودية: الدفع بالريال ولا الدولار، والجمارك وحد 1000 ريال، والتتبع ومعنى الحالات، والإلغاء، والنزاع لاسترجاع المبلغ.",
-    "cover": "aliexpress-saudi-guide",
+    "cover": "aliexpress-saudi-guide", "updated": ("2026-12-14", "14 ديسمبر 2026"),
     "lead": "الطلب من علي إكسبرس يمر بخمس محطات: الدفع، ثم الشحن والتتبع، ثم الجمارك لما توصل الشحنة المملكة، ثم الاستلام، وأحياناً نزاع إذا تأخر الطلب أو وصل غلط. هذا الدليل يرتب أدلة وفّرنا حسب المحطة، فتبدأ من المكان اللي أنت فيه.",
     "steps": [
       "قبل ما تطلب: قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>، واعرف تدفع بالريال ولا بالدولار من <a href=\"aliexpress-order-payment-saudi.html\">دليل الطلب والدفع</a>.",
@@ -155,11 +155,14 @@ HUBS = [
       "غيّرت رأيك؟ <a href=\"aliexpress-cancel-order.html\">ألغِ الطلب</a> قبل ما يشحنه البائع.",
       "انشحن الطلب؟ تابعه في <a href=\"shipment-tracking.html\">تتبع شحنة علي اكسبرس</a>، واعرف معنى أي حالة من <a href=\"aliexpress-tracking-status.html\">قاموس حالات التتبع</a>.",
       "تأخر الطلب أو وصل تالف أو ناقص؟ <a href=\"aliexpress-dispute-refund.html\">افتح نزاع</a> قبل ما تنتهي مدة حماية المشتري.",
+      "وصلك رابط علي إكسبرس من إعلان أو رسالة؟ تأكد أنه يفتح موقع علي إكسبرس الرسمي أو تطبيقه، وافحص أي متجر ثاني في <a href=\"store-trust-check.html\">أداة فحص المتجر</a> قبل ما تدخل بيانات بطاقتك.",
+      "تدور منتج معيّن؟ شوف <a href=\"/offers/aliexpress.html\">عروض علي إكسبرس اليوم</a>: كل عرض له صفحة بالسعر وقت النشر ورابط المنتج.",
     ],
     "groups": [
       ("قبل الطلب", ["aliexpress-order-payment-saudi", "amazon-aliexpress-comparison", "aliexpress-12-12"]),
       ("الجمارك", ["aliexpress-customs-guide", "customs-exemption-limit", "customs-calculator", "aliexpress-real-cost-report"]),
       ("بعد الطلب: مدة التوصيل والتتبع والإلغاء والنزاع", ["aliexpress-delivery-time-saudi", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-dispute-refund"]),
+      ("الأمان قبل الدفع", ["store-trust-check", "fake-stores", "safe-payment"]),
       ("فيديوهات: طلبك الخارجي", ["video-1111-hidden-costs", "video-open-parcel-before-code", "video-late-order-refund", "video-damaged-product-return"]),
     ],
     # the guides stay in their topic hubs (breadcrumb + "ضمن" in the byline); this store hub only adds a byline link
@@ -172,6 +175,7 @@ HUBS = [
       ('أدفع بالريال ولا بالدولار في علي إكسبرس؟', 'يعتمد على بطاقتك. بعض البطاقات تاخذ رسم العمليات الدولية حتى لو دفعت بالريال، لأن المتجر خارج المملكة. قارن مجموع السلة بالريال مع مجموعها بالدولار مضروباً في 3.75 بعد رسوم بطاقتك، واختر الأقل.'),
       ('هل أدفع جمارك على طلب علي إكسبرس؟', 'الشحنة الشخصية اللي ما تتجاوز قيمتها 1000 ريال شاملة البضاعة والشحن والتأمين معفاة من الرسوم الجمركية حسب هيئة الزكاة والضريبة والجمارك، لكن ضريبة القيمة المضافة 15% ورسم المعالجة يبقون. وفوق 1000 ريال قد ينضاف رسم جمركي حسب نوع المنتج.'),
       ('أقدر ألغي طلب علي إكسبرس بعد الدفع؟', 'قبل الشحن نعم: ترسل طلب الإلغاء من صفحة الطلب، وإذا ما رد البائع خلال 48 ساعة ينقفل الطلب تلقائياً. بعد الشحن ما تقدر تلغي، فتستلم الطرد ثم تطلب الإرجاع والاسترداد.'),
+      ('هل الشراء من علي إكسبرس آمن؟', 'الشراء من موقع علي إكسبرس الرسمي أو تطبيقه تحميه حماية المشتري: إذا ما وصل الطلب أو وصل مختلفاً تفتح نزاعاً وتسترجع مبلغك. الخطر يجي من صفحات تقلد علي إكسبرس في الإعلانات والرسائل، ومن بائع تقييمه ضعيف. اشترِ من داخل الموقع أو التطبيق فقط، وشوف تقييم البائع وعدد الطلبات قبل الدفع.'),
       ('الطلب ما وصل أو وصل تالف، كيف أسترجع فلوسي؟', 'إذا وصل تالفاً أو ناقصاً أو غير مطابق للوصف تطلب الاسترداد خلال 15 يوماً من استلامه، وإذا ما وصل أصلاً تفتح النزاع قبل انتهاء مدة حماية المشتري المكتوبة في صفحة الطلب. البائع عنده 48 ساعة يرد، وبعدها تتدخل علي إكسبرس.'),
     ],
     "note": "مدد الإلغاء وحماية المشتري وطرق الدفع تحددها علي إكسبرس وقد تتغير، والجمارك تحددها هيئة الزكاة والضريبة والجمارك. راجع المصدر الرسمي في كل دليل قبل القرار.",
@@ -194,11 +198,11 @@ HUBS = [
     "groups": [
       ("قبل الشراء", ["amazon-aliexpress-comparison", "video-amazon-prime-price", "amazon-now-saudi"]),
       ("التوصيل والاسترجاع", ["amazon-delivery-time-saudi", "amazon-return-policy-saudi"]),
-      ("أدلة شراء من أمازون السعودية", ["kashta-gear-amazon-saudi", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"]),
+      ("أدلة شراء من أمازون السعودية", ["kashta-gear-amazon-saudi", "best-saudi-coffee-machine", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"]),
     ],
     "members": [],
     "store_members": ["amazon-delivery-time-saudi", "amazon-return-policy-saudi", "amazon-now-saudi",
-                      "kashta-gear-amazon-saudi", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"],
+                      "kashta-gear-amazon-saudi", "best-saudi-coffee-machine", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"],
     "store_label": "كل أدلة أمازون",
     "faq": [
       ('كم يوم يوصل طلب أمازون السعودية؟', 'إذا أمازون هي اللي تشحن الطلب، يوصل في المدن الكبرى مثل الرياض وجدة خلال يوم إلى يومين عمل، وفي المناطق الأبعد يوصل لين 6 أيام. ومشترك برايم يقدر يستلم في اليوم التالي مجاناً في المدن الكبرى. والتاريخ المؤكد لعنوانك يظهر في صفحة الدفع قبل ما تأكد الطلب.'),

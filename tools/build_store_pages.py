@@ -4,13 +4,16 @@ from data/offers.json. Run from the repo root:  python3 tools/build_store_pages.
 Uses offers/under-100.html as the shell (head, header, drawer, footer)."""
 import json, html, re, sys
 from pathlib import Path
-from wf_lib import norm_store, store_key, load_picks, fix_drawer, fmt_price, is_deal, is_dropped, ORG, ORG_REF, WEBSITE_REF
+from wf_lib import norm_store, store_key, load_picks, fix_drawer, fmt_price, is_deal, is_dropped, is_evergreen, ORG, ORG_REF, WEBSITE_REF
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
 offers = [o for o in json.loads((ROOT / "data/offers.json").read_text("utf-8")) if not o.get("archived") and is_deal(o) and not is_dropped(o)]
 for o in offers:
     o["store"] = norm_store(o["store"])  # أمازون -> Amazon, so the offer lands on its store page
+# ended Amazon offers that stay in Google (tools/amazon_evergreen.py): linked from the Amazon page, without the old price
+EVERGREEN = sorted([o for o in json.loads((ROOT / "data/offers.json").read_text("utf-8")) if is_evergreen(o)
+                    and (ROOT / "offers" / f'{o["slug"]}.html').exists()], key=lambda o: o.get("created", ""), reverse=True)
 PICKS = load_picks()
 shell = (ROOT / "offers/under-100.html").read_text("utf-8")
 
@@ -36,7 +39,8 @@ STORES = {
    tips=["الشحن الدولي قد يضيف ضريبة القيمة المضافة ورسوماً على الطلب، فاحسب الإجمالي بـ<a href=\"/customs-calculator.html\">حاسبة الجمارك والضريبة</a> قبل الدفع.",
          "راجع تقييم المنتج وعدد الطلبات وسمعة البائع، ولا تكتفِ بالسعر.",
          "تأكد من الموديل والتوافق مع جهازك، خصوصاً الكابلات والشواحن وقطع الغيار.",
-         "اقرأ <a href=\"/aliexpress-customs-guide.html\">دليل جمارك علي اكسبرس</a> و<a href=\"/aliexpress-tracking-status.html\">معاني حالات تتبع الشحنة</a>."],
+         "اقرأ <a href=\"/aliexpress-customs-guide.html\">دليل جمارك علي اكسبرس</a> و<a href=\"/aliexpress-tracking-status.html\">معاني حالات تتبع الشحنة</a>.",
+         "أول مرة تطلب من علي اكسبرس؟ كل الخطوات من الدفع إلى الاستلام والنزاع في <a href=\"/aliexpress-saudi-guide.html\">دليل علي إكسبرس في السعودية</a>."],
    faq=[("هل أسعار علي اكسبرس هنا نهائية؟","لا، هي سعر وقت النشر. السعر النهائي هو المكتوب في صفحة المتجر عند الدفع، وقد يختلف الشحن والضريبة."),
         ("هل تُحسب جمارك على الطلبية؟","تختلف الرسوم حسب قيمة الطلب ونوع المنتج وطريقة الشحن. استخدم حاسبة الجمارك والضريبة في وفّرنا لتقدير التكلفة قبل الطلب."),
         ("هل تحصلون على عمولة؟","بعض الروابط تسويقية، وقد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك. راجع صفحة من نحن.")]),
@@ -61,11 +65,13 @@ DR_CSS = ('.drawer .dr-list>li.dr-stores{display:grid;grid-template-columns:repe
           '.sdot{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;flex:none}.sdot svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
           '.sdot.st-amazon{background:#131921;color:#fff}.sdot.st-aliexpress{background:#DC2A00;color:#fff}')
 
-def card(o):
+def card(o, show_price=True):
     seo = o.get("seo") or {}
     alt = seo.get("alt") or clean(o["title"])
     old = o.get("old_price")
     price = o.get("price")
+    if not show_price:
+        old = price = None
     sale = bool(old and price and old > price)
     pct = f'<span class="pill">خصم {round((1-price/old)*100)}%</span>' if sale else ""
     oldh = f' <s class="old">{fmt_price(old)} ر.س</s>' if sale else ""
@@ -90,8 +96,12 @@ def build(key, s):
     rows = ([(o.get("created", ""), card(o), {"url": f'{SITE}/offers/{o["slug"]}.html', "name": (o.get("seo") or {}).get("title") or clean(o["title"])}) for o in items]
             + [(k["date"], pick_card(k), {"url": SITE + k["page"], "name": k["title"]}) for k in picks])
     rows.sort(key=lambda r: r[0], reverse=True)
-    listed = [r[2] for r in rows]
+    ever = EVERGREEN if key == "amazon" else []
+    listed = [r[2] for r in rows] + [{"url": f'{SITE}/offers/{o["slug"]}.html', "name": (o.get("seo") or {}).get("title") or clean(o["title"])} for o in ever]
     grid = chr(10).join("    " + r[1] for r in rows).strip()
+    ever_html = ('\n  <h2>منتجات من أمازون شرحناها قبل</h2>\n  <p>انتهت مدة العرض على هذه المنتجات، وبقيت صفحاتها بالمواصفات والأسئلة الشائعة. '
+                 'السعر يتغير في أمازون، فتأكد منه من صفحة المنتج.</p>\n  <div class="ogrid">\n    '
+                 + chr(10).join("    " + card(o, show_price=False) for o in ever).strip() + '\n  </div>') if ever else ""
     others = "".join(f'<a href="/offers/{v["page"]}">{v["ar"]}</a> · ' for k, v in STORES.items() if k != key)
     ld = [
       {"@context":"https://schema.org","@type":"CollectionPage","name":s["h1"],"url":url,"inLanguage":"ar","description":s["desc"],"publisher":ORG,"author":ORG_REF,"isPartOf":WEBSITE_REF,
@@ -114,7 +124,7 @@ def build(key, s):
   <div class="storenav" role="group" aria-label="تصفح العروض حسب المتجر">{"".join(f'<a class="stab {v["cls"]}{" on" if k==key else ""}" href="/offers/{v["page"]}"{" aria-current=\"page\"" if k==key else ""}>{v["db"]}</a>' for k,v in STORES.items())}</div>
   <div class="ogrid">
     {grid}
-  </div>
+  </div>{ever_html}
   <h2>قبل ما تشتري من {E(s["ar"])}</h2>
   <ul>{"".join(f"<li>{t}</li>" for t in s["tips"])}</ul>
   <h2>أسئلة شائعة</h2>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Daily availability check for the active offers (run by .github/workflows/daily-link-check.yml).
 
-For every active offer it opens the buy link and classifies it:
+For every active offer, and every ended Amazon offer kept in Google (wf_lib.is_evergreen), it opens the buy link and classifies it:
   dead     HTTP 404/410, or a 200 page that says the product is gone / not found
   ok       HTTP 200 without those signs
   unknown  anything else (403/429/5xx, captcha, timeout): never counts against the offer
@@ -17,7 +17,7 @@ import json, re, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from wf_lib import norm_store
+from wf_lib import norm_store, is_evergreen
 
 ROOT = Path(__file__).resolve().parent.parent
 DEAD_LIMIT, MAX_ARCHIVE, MAX_DEAD_SHARE, TIMEOUT = 3, 5, 0.3, 20
@@ -80,7 +80,8 @@ def archive_page(o):
 def main(dry):
     path = ROOT / "data/offers.json"
     offers = json.loads(path.read_text("utf-8"))
-    active = [o for o in offers if not o.get("archived") and o.get("link")]
+    # ended Amazon offers that stay in Google (tools/amazon_evergreen.py) are checked too: a gone product goes noindex
+    active = [o for o in offers if (not o.get("archived") or is_evergreen(o)) and o.get("link")]
     with ThreadPoolExecutor(6) as ex:
         res = list(ex.map(lambda o: classify(norm_store(o["store"]), o["link"]), active))
     stat = {k: res.count(k) for k in ("ok", "dead", "unknown")}

@@ -8,6 +8,8 @@ Errors (exit 1):
   - a page in the site root that loads style.css as a file, or carries an older copy of it
     (the root pages keep style.css inside the page; fix with: python3 tools/inline_css.py)
 Warnings (printed, exit 0):
+  - an ended Amazon offer kept in Google (wf_lib.is_evergreen) that the bot wrote back with noindex
+    (tools/amazon_evergreen.py fixes it on the next rebuild)
   - offer pages that are not in data/offers.json and are indexable (the bot wrote them without a record)
   - archived offers without an archive_reason (so nobody can tell later why an offer was taken down)
   - offer titles that start with a leaked writing instruction (tools/fix_leaked_titles.py removes them on rebuild)
@@ -15,7 +17,7 @@ Run from the repo root:  python3 tools/check_guards.py
 """
 import json, re, sys
 from pathlib import Path
-from wf_lib import norm_store, clean_title
+from wf_lib import norm_store, clean_title, is_evergreen
 from inline_css import stale_pages
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,12 +39,16 @@ def main():
         if clean_title(o.get("title", "")) != o.get("title", ""):
             warnings.append(f"leaked instruction in title of {o.get('slug')}: {o['title'][:40]}")
 
-    # 1) sitemap must not list noindex pages
+    # 1) sitemap must not list noindex pages. Ended Amazon offers kept in Google are the one short exception:
+    #    the bot writes them back with noindex on each run and the rebuild workflow fixes them minutes later,
+    #    so on the bot's own push that is a warning, not an error.
     sm = (ROOT / "sitemap.xml").read_text("utf-8")
+    ever = {f'{SITE}/offers/{o["slug"]}.html' for o in offers if is_evergreen(o)}
     for url in re.findall(r"<loc>([^<]+)</loc>", sm):
         p = local_path(url)
         if p.exists() and 'name="robots" content="noindex' in p.read_text("utf-8", "ignore"):
-            errors.append(f"sitemap lists a noindex page: {url}")
+            (warnings if url in ever else errors).append(f"sitemap lists a noindex page: {url}"
+                                                         + (" (waits for tools/amazon_evergreen.py)" if url in ever else ""))
 
     # 2) active offers: page exists, indexable, canonical; non-Amazon offers need a price
     for o in offers:

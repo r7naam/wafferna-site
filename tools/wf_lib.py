@@ -156,6 +156,32 @@ def fmt_price(v):
         return str(v)
     return str(int(f)) if f == int(f) else f"{f:.2f}"
 
+# ---- Amazon product pages that stay in Google after the offer ends -----------------------------
+# The offers bot archives every offer after 14 days (noindex + "old offer" note), but an Amazon page is a
+# product guide with 170-290 words of its own text, and the product usually stays on sale at Amazon. These pages
+# were dropped from Google before it ever showed them (Dec 2026: 62 of 89 Amazon pages noindex, all with full text).
+# tools/amazon_evergreen.py keeps the eligible ones indexable without the stale price; the rest stay noindex.
+EVERGREEN_MIN_WORDS = 150
+# archive reasons that mean the product itself is gone or the page is wrong: never index these again
+EVERGREEN_SKIP_REASONS = {"dead", "unavailable", "price_suspicious"}
+
+def seo_words(o):
+    """Words of the page's own SEO text (intro + sections + FAQ), counted like the offers bot does."""
+    seo = o.get("seo") or {}
+    parts = [str(seo.get("intro") or "")]
+    for sec in seo.get("sections") or []:
+        parts += [str(sec.get("h2") or "")] + [str(x) for x in (sec.get("paras") or [])] + [str(x) for x in (sec.get("items") or [])]
+    for f in seo.get("faq") or []:
+        parts += [str(f.get("q") or ""), str(f.get("a") or "")]
+    return len(" ".join(parts).split())
+
+def is_evergreen(o):
+    """An archived Amazon offer whose page should stay in Google as a product guide (no price shown)."""
+    return (bool(o.get("archived")) and norm_store(o.get("store")) == "Amazon"
+            and o.get("archive_reason") not in EVERGREEN_SKIP_REASONS
+            and bool(o.get("link")) and bool(o.get("img_path") or o.get("img_remote"))
+            and seo_words(o) >= EVERGREEN_MIN_WORDS and not is_dropped(o))
+
 def is_deal(o):
     """Announcements (no price, non-Amazon) are not deals: keep them off the deal grids. Amazon offers may omit prices on purpose."""
     return not (o.get("price") is None and store_key(norm_store(o.get("store"))) != "amazon")

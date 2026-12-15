@@ -9,6 +9,8 @@ python3 tools/build_home_cards.py 21
 python3 tools/build_store_pages.py
 # explained Amazon product pages link to each other (they had 1-2 internal links, Search Console Dec 2026)
 python3 tools/link_amazon_picks.py
+# every offer page (and Amazon product page) links its store's guide hub; side menu gets the two hubs (Dec 2026)
+python3 tools/link_offer_guides.py
 pip install --quiet pillow
 python3 tools/seo_postprocess.py
 # ended Amazon offers stay in Google as product guides, without the old price (before fix_product_schema)

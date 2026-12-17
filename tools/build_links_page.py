@@ -9,16 +9,28 @@ import json, re, sys, html as H
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 URL = "https://wafferna.com/links.html"
-TODAY = "2026-12-12"
+TODAY = "2026-12-17"
 
 # ── الأولوية ١: الموسم الحالي (بطاقة كبيرة بصورة) ──
 SEASON = {
-    "href": "/aliexpress-12-12.html",
-    "badge": "الحين: 12.12",
-    "title": "تخفيضات 12.12 علي إكسبرس",
-    "desc": "الموعد، وكيف تحسب الجمارك قبل ما تطلب",
-    "img": "covers/aliexpress-12-12-600.webp", "w": 600, "h": 315,
+    "href": "/ramadan-offers-2027.html",
+    "badge": "الموسم الجاي: رمضان",
+    "title": "عروض رمضان 2027",
+    "desc": "متى تبدأ تخفيضات أمازون وعلي إكسبرس والمحلات",
+    "img": "covers/ramadan-offers-2027-600.webp", "w": 600, "h": 315,
 }
+# ── شفت المقطع في إنستقرام؟ (أول شي تحت البطاقة العلوية: أغلب زوار هذي الصفحة جايين من رابط البايو) ──
+# رتّبها حسب الوصول في إنستقرام. أضف المقطع الجديد فوق، واحذف الأضعف إذا زادت عن 7.
+REELS = [
+    ("/restaurant-service-fee-saudi.html", "رسوم الخدمة في المطاعم", "ممنوعة، وهذا اللي تسويه لو انضافت"),
+    ("/video-card-payment-fee.html", "كاش بسعر وبالشبكة بسعر؟", "الزيادة على الدفع بالبطاقة ممنوعة"),
+    ("/video-printer-ink-cost.html", "طابعة حبرها رخيص", "احسب كم تكلفك الصفحة الوحدة"),
+    ("/video-product-recall.html", "استدعاء المنتجات المعيبة", "الإصلاح مجاني وما يحتاج ضمان"),
+    ("/video-no-return-sign.html", "«البضاعة المباعة لا ترد»", "اللوحة نفسها ممنوعة"),
+    ("/video-customs-1000-limit.html", "جمارك تيمو وشي إن", "وش يعني حد الـ1000 ريال"),
+    ("/car-insurance-deductible-saudi.html", "مبلغ التحمل في التأمين", "متى ما تدفع ولا ريال"),
+]
+REELS_MORE = ("/consumer-rights-saudi.html", "كل حقوقك في دليل واحد")
 # ── الأولوية ٢: العروض ──
 OFFERS = {
     "href": "/offers/",
@@ -40,6 +52,7 @@ ICONS = {
     "truck": '<path d="M2 6a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v2h3.4a1 1 0 0 1 .8.4l2.6 3.4a1 1 0 0 1 .2.6V16a1 1 0 0 1-1 1h-1.2a3 3 0 0 1-5.6 0H9.8a3 3 0 0 1-5.6 0H3a1 1 0 0 1-1-1zm13 4v3h4.6l-2.3-3zM7 15.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm10 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
     "tag": '<path d="M3 4a1 1 0 0 1 1-1h7.2a2 2 0 0 1 1.4.6l8.2 8.2a2 2 0 0 1 0 2.8l-6.4 6.4a2 2 0 0 1-2.8 0L3.6 12.6A2 2 0 0 1 3 11.2zm5 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
     "shield": '<path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1.2 13.2 5.7-5.7-1.4-1.4-4.3 4.3-2-2-1.4 1.4z"/>',
+    "reel": '<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm5 5v8l6-4z"/>',
     "doc": '<path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13v2h8v-2zm0 4v2h5v-2z"/>',
 }
 TOOLS = [
@@ -83,6 +96,9 @@ pills = "".join(f'<a class="pill" href="{h}">{t}</a>' for h, t in OFFERS["pills"
 guides = "".join(
     f'<li><a class="gd" href="{h}"><img src="/{img}" alt="" width="600" height="315" loading="lazy" decoding="async"><span><b>{t}</b><small>{d}</small></span></a></li>'
     for h, t, d, img in GUIDES)
+reels = "".join(
+    f'<li><a class="tl" href="{h}"><span class="tli">{icon("reel")}</span><span class="tx"><b>{t}</b><small>{d}</small></span>{CHEV}</a></li>'
+    for h, t, d in REELS)
 tools = "".join(
     f'<li><a class="tl" href="{h}"><span class="tli">{icon(k)}</span><span class="tx"><b>{t}</b><small>{d}</small></span>{CHEV}</a></li>'
     for h, t, d, k in TOOLS)
@@ -245,6 +261,10 @@ page = f'''<!doctype html>
 <div class="chips"><span>عروض مختارة</span><span>حاسبات مجانية</span><span>{len(videos)} فيديو</span></div>
 <nav class="socials" aria-label="حساباتنا">{social_row}</nav>
 </section>
+
+<h2>شفت المقطع في إنستقرام؟ تفاصيله هنا</h2>
+<ul class="tools">{reels}</ul>
+<a class="more" href="{REELS_MORE[0]}">{REELS_MORE[1]}</a>
 
 <h2>أدوات تهمك قبل ما تدفع</h2>
 <ul class="tools">{tools}</ul>

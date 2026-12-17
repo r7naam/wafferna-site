@@ -201,7 +201,7 @@ HUBS = [
     "groups": [
       ("قبل الشراء", ["amazon-aliexpress-comparison", "amazon-prime-saudi", "video-amazon-prime-price", "amazon-now-saudi"]),
       ("التوصيل والإلغاء والاسترجاع", ["amazon-delivery-time-saudi", "amazon-cancel-order-saudi", "amazon-return-policy-saudi"]),
-      ("أدلة شراء من أمازون السعودية", ["kashta-gear-amazon-saudi", "best-saudi-coffee-machine", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-heater-saudi"]),
+      ("أدلة شراء من أمازون السعودية", ["kashta-gear-amazon-saudi", "best-saudi-coffee-machine", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-air-fryer-saudi", "best-heater-saudi"]),
     ],
     "members": [],
     "store_members": ["amazon-prime-saudi", "amazon-delivery-time-saudi", "amazon-cancel-order-saudi", "amazon-return-policy-saudi", "amazon-now-saudi",
@@ -217,6 +217,36 @@ HUBS = [
       ('هل أشترك في برايم عشان أمازون ناو بس؟', 'غالباً لا. برايم يوفر لك في أمازون ناو 6 ريالات فقط في الطلبات اللي بين 30 و40 ريالاً، فتحتاج عدة طلبات في الشهر بهذا المبلغ عشان يغطي الاشتراك نفسه. وإذا طلباتك عادة أكثر من 40 ريالاً، التوصيل مجاني لك بدون برايم.'),
     ],
     "note": "مدد التوصيل والاسترجاع ورسوم برايم وأمازون ناو تحددها أمازون السعودية وقد تتغير. راجع صفحات المساعدة الرسمية المذكورة في كل دليل قبل القرار.",
+  },
+  {
+    "slug": "consumer-rights-saudi", "name": "دليل حقوق المستهلك", "side": "حقوق المستهلك",
+    "title": "حقوق المستهلك في السعودية: دليل الرسوم والضمان | Wafferna",
+    "h1": "دليل حقوق المستهلك في السعودية: اعرف حقك قبل ما تدفع وبعده",
+    "desc": "رسوم ممنوعة مثل رسوم الخدمة في المطاعم وزيادة الدفع بالشبكة، وحقك في الضمان والاسترجاع والاستدعاء، وكيف تبلّغ على 1900. كل أدلة وفّرنا في صفحة وحدة.",
+    "cover": "consumer-rights-saudi", "updated": ("2026-12-17", "17 ديسمبر 2026"),
+    "lead": "كثير من المبالغ اللي تدفعها زيادة ما لها أساس: رسوم خدمة في فاتورة مطعم، أو سعر أغلى لأنك دفعت بالشبكة، أو لوحة تقول ما فيه استرجاع. هذا الدليل يجمع لك حقوقك اللي شرحناها في مقاطعنا وأدلتنا، بالمصدر الرسمي، عشان تعرف متى ترفض ومتى تبلّغ.",
+    "steps": [
+      "في المطعم أو المقهى: <a href=\"restaurant-service-fee-saudi.html\">رسوم الخدمة ممنوعة</a>، والمسموح حد أدنى للطلب معلن من البداية.",
+      "عند الدفع: المحل اللي يرفع السعر إذا دفعت بالبطاقة يخالف، والتفاصيل في <a href=\"video-card-payment-fee.html\">رسوم الدفع بالشبكة</a>.",
+      "بعد الشراء: لوحة «لا ترد ولا تستبدل» <a href=\"video-no-return-sign.html\">ممنوعة</a>، وللشراء أونلاين <a href=\"video-return-7-days.html\">7 أيام للإرجاع</a> من يوم الاستلام بشرط ما تستخدم المنتج.",
+      "عندك جهاز؟ شيّك إذا موديله عليه <a href=\"video-product-recall.html\">استدعاء</a>، لأن الإصلاح فيه مجاني.",
+      "قبل تجديد تأمين سيارتك: اعرف <a href=\"car-insurance-deductible-saudi.html\">مبلغ التحمل</a> ومتى ما تدفعه أبداً.",
+      "صار عليك مخالفة؟ بلّغ وزارة التجارة في تطبيق «بلاغ تجاري» أو على 1900، وارفق الفاتورة والصور.",
+    ],
+    "groups": [
+      ("الرسوم الممنوعة والمخفية", ["restaurant-service-fee-saudi", "video-card-payment-fee", "video-bank-fees-free"]),
+      ("العيوب والضمان والاسترجاع", ["video-no-return-sign", "video-product-recall", "video-warranty-2-years", "video-extended-warranty", "video-return-7-days", "video-damaged-product-return"]),
+      ("العروض والأسعار", ["video-price-dropped-after-purchase", "video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
+      ("قبل ما تشتري أو تجدد", ["car-insurance-deductible-saudi", "video-printer-ink-cost", "video-customs-1000-limit", "video-electricity-bill-2027"]),
+    ],
+    "members": ["restaurant-service-fee-saudi", "car-insurance-deductible-saudi"],
+    "faq": [
+      ('وين أبلّغ عن مخالفة لحقوق المستهلك في السعودية؟', 'في تطبيق «بلاغ تجاري» من وزارة التجارة أو على الرقم 1900. اكتب اسم المحل وفرعه والتاريخ، وارفق الفاتورة والصور.'),
+      ('هل رسوم الخدمة في المطاعم مسموحة؟', 'لا. وزارة التجارة تمنع المطاعم والمقاهي من فرض أي رسوم على خدمة طلبات المشترين، والمسموح حد أدنى للطلب بشرط يكون معلناً.'),
+      ('هل يحق للمحل يرفع السعر إذا دفعت بالبطاقة؟', 'لا. البنك المركزي يمنع الرسوم الزيادة على الدفع بالبطاقة الائتمانية، ونظام حماية المستهلك الجديد يمنعها على وسائل الدفع.'),
+      ('كم مدة الإرجاع إذا اشتريت أونلاين؟', 'نظام التجارة الإلكترونية يعطيك 7 أيام من يوم الاستلام لإلغاء الشراء، بشرط ألا تكون استخدمت المنتج، مع استثناءات مثل المنتجات المصنوعة حسب الطلب.'),
+    ],
+    "note": "نلخّص الأنظمة والقرارات من مصادرها الرسمية المذكورة في كل صفحة، والمرجع النهائي الجهة الرسمية. الصفحة معلوماتية وليست استشارة نظامية.",
   },
 ]
 

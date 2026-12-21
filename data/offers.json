@@ -2720,8 +2720,8 @@
    ]
   },
   "created": "2026-12-15T10:00:17+00:00",
-  "archived": false,
-  "updated": "2026-12-15T10:00:17+00:00",
+  "archived": true,
+  "updated": "2026-12-21T09:38:24+00:00",
   "img_path": true,
   "img_w": 720,
   "img_h": 480,
@@ -2731,7 +2731,8 @@
     "p": 194.99
    }
   ],
-  "lc_miss": 2
+  "lc_miss": 3,
+  "archive_reason": "dead"
  },
  {
   "id": "1005006295930624",
@@ -19594,7 +19595,7 @@
   },
   "created": "2026-11-26T03:30:09+00:00",
   "archived": true,
-  "updated": "2026-12-07T12:00:00+00:00",
+  "updated": "2026-12-21T09:38:24+00:00",
   "img_path": true,
   "img_w": 720,
   "img_h": 720,
@@ -19608,7 +19609,8 @@
     "p": 26.9
    }
   ],
-  "lc_miss": 2
+  "lc_miss": 3,
+  "archive_reason": "dead"
  },
  {
   "id": "1005009177512062",

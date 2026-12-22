@@ -26,20 +26,22 @@ HUBS = [
     "title": "حاسبات التسوق: الجمارك والضريبة والخصم | Wafferna",
     "h1": "أدوات التسوق الذكي: احسب قبل ما تدفع",
     "desc": "حاسبات مجانية تحسب لك قبل الشراء: الجمارك والضريبة على طلبك الخارجي، ضريبة 15%، الخصم الحقيقي، ومقارنة السعر النهائي بين أمازون وعلي إكسبرس.",
-    "cover": "og-customs-calculator",
+    "cover": "og-customs-calculator", "updated": ("2026-12-22", "22 ديسمبر 2026"),
     "lead": "السعر المكتوب على المنتج نادراً ما يكون اللي تدفعه فعلاً. الشحن وضريبة القيمة المضافة والجمارك ورسوم المعالجة تنضاف في آخر خطوة، والخصم المعلن قد يكون محسوباً من سعر مرفوع. هذي الأدوات تعطيك الرقم الحقيقي قبل ما تضغط «ادفع».",
     "steps": [
       "طلبك من متجر خارج السعودية؟ ابدأ بـ<a href=\"customs-calculator.html\">حاسبة الجمارك والضريبة</a> لتعرف الإجمالي بعد وصوله.",
       "تشوف سعراً بدون ضريبة أو تبي تعرف كم الضريبة داخل سعر شامل؟ استخدم <a href=\"vat-calculator.html\">حاسبة ضريبة 15%</a>.",
       "العرض يقول خصم كبير؟ أدخل السعرين في <a href=\"discount-calculator.html\">حاسبة الخصم الحقيقي</a> بعد إضافة الشحن.",
       "نفس المنتج في أكثر من متجر؟ قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>.",
+      "تبي تعرف كم تصير فاتورة المويّة من يناير 2027؟ احسبها بالشرائح الجديدة في <a href=\"water-bill-2027-saudi.html\">حاسبة فاتورة المياه 2027</a>.",
       "عندك متجر أو مدونة؟ <a href=\"vat-calculator-widget.html\">أضف حاسبة الضريبة 15% لموقعك</a> بنسخ سطرين ولصقهم، مجاناً.",
     ],
     "groups": [
       ("الحاسبات", ["customs-calculator", "vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "vat-calculator-widget"]),
       ("أدوات قبل الشراء وبعده", ["store-trust-check", "running-shoes-size-guide", "aliexpress-tracking-status"]),
+      ("فواتير البيت", ["water-bill-2027-saudi"]),
     ],
-    "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator", "vat-calculator-widget"],
+    "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator", "vat-calculator-widget", "water-bill-2027-saudi"],
     "faq": [
       ('هل أرقام الحاسبات دقيقة ونهائية؟', 'الحاسبات تعطي تقديراً مبنياً على القواعد المنشورة من هيئة الزكاة والضريبة والجمارك. الرقم الملزم هو ما يظهر في صفحة الدفع لدى المتجر أو في فاتورة شركة الشحن، فاستخدم التقدير للمقارنة قبل الشراء لا كإقرار جمركي.'),
       ('كم نسبة ضريبة القيمة المضافة في السعودية؟', '15% على قيمة الشحنة شاملة الشحن، ويُضاف إليها الرسم الجمركي إن وُجد ورسم المعالجة قبل حساب الضريبة.'),
@@ -122,7 +124,7 @@ HUBS = [
     "lead": "لحظة الدفع هي آخر فرصة توقف فيها الخطأ: بطاقة تنحفظ في موقع غير آمن، أو قسط صغير ينضاف لأقساط ثانية، أو تجربة مجانية تتحول لاشتراك. هذا الدليل يجمع الفحوصات اللي تسويها في هذي اللحظة.",
     "steps": [
       "قبل إدخال البطاقة: راجع قواعد <a href=\"safe-payment.html\">الدفع الآمن</a>، ولا تعطِ رمز التحقق (OTP) لأي أحد.",
-      "تطلب من متجر خارجي؟ قارن الدفع بالريال والدولار مع رسوم بطاقتك في <a href=\"aliexpress-order-payment-saudi.html\">دليل الطلب من علي إكسبرس</a>.",
+      "تطلب من متجر خارجي؟ قارن الدفع بالريال والدولار مع رسوم بطاقتك في <a href=\"aliexpress-order-payment-saudi.html\">طريقة الطلب من علي اكسبرس</a>.",
       "تفكر تقسّط؟ اجمع أقساطك الحالية والجديدة في <a href=\"tabby-tamara-installments.html\">حاسبة أقساط تابي وتمارا</a>.",
       "تسجّل في تجربة مجانية؟ اتبع خطوات <a href=\"free-trial-auto-charge.html\">تجنّب الخصم التلقائي</a> وسجّل موعد الإلغاء.",
       "قبل التأكيد: راجع <a href=\"shopping-mistakes.html\">أخطاء تخليك تدفع أكثر</a>.",
@@ -148,10 +150,10 @@ HUBS = [
     "title": "علي اكسبرس في السعودية: الطلب والتتبع والجمارك | Wafferna",
     "h1": "علي إكسبرس في السعودية: من الطلب إلى الاستلام",
     "desc": "كل اللي تحتاجه للطلب من علي إكسبرس في السعودية: الدفع بالريال ولا الدولار، والجمارك وحد 1000 ريال، والتتبع ومعنى الحالات، والإلغاء، والنزاع لاسترجاع المبلغ.",
-    "cover": "aliexpress-saudi-guide", "updated": ("2026-12-15", "15 ديسمبر 2026"),
+    "cover": "aliexpress-saudi-guide", "updated": ("2026-12-22", "22 ديسمبر 2026"),
     "lead": "الطلب من علي إكسبرس يمر بخمس محطات: الدفع، ثم الشحن والتتبع، ثم الجمارك لما توصل الشحنة المملكة، ثم الاستلام، وأحياناً نزاع إذا تأخر الطلب أو وصل غلط. هذا الدليل يرتب أدلة وفّرنا حسب المحطة، فتبدأ من المكان اللي أنت فيه.",
     "steps": [
-      "قبل ما تطلب: قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>، واعرف تدفع بالريال ولا بالدولار من <a href=\"aliexpress-order-payment-saudi.html\">دليل الطلب والدفع</a>.",
+      "قبل ما تطلب: قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>، وإذا هذا أول طلب لك، امشِ مع <a href=\"aliexpress-order-payment-saudi.html\">طريقة الطلب من علي اكسبرس خطوة بخطوة</a>، وفيها تدفع بالريال ولا بالدولار.",
       "طلبك قريب من 1000 ريال أو فوقها؟ احسب الجمارك والضريبة في <a href=\"customs-calculator.html\">حاسبة الجمارك والضريبة</a> قبل الدفع، والتفاصيل في <a href=\"aliexpress-customs-guide.html\">دليل جمارك علي إكسبرس</a>.",
       "تبي الطلب يوصل أسرع؟ اختر منتجاً <a href=\"aliexpress-delivery-time-saudi.html\">يُشحن من مستودع داخل السعودية</a>: يوصل خلال 3 أيام وبدون جمارك.",
       "غيّرت رأيك؟ <a href=\"aliexpress-cancel-order.html\">ألغِ الطلب</a> قبل ما يشحنه البائع.",
@@ -161,7 +163,7 @@ HUBS = [
       "تدور منتج معيّن؟ شوف <a href=\"/offers/aliexpress.html\">عروض علي إكسبرس اليوم</a>: كل عرض له صفحة بالسعر وقت النشر ورابط المنتج.",
     ],
     "groups": [
-      ("قبل الطلب", ["aliexpress-order-payment-saudi", "amazon-aliexpress-comparison", "aliexpress-12-12"]),
+      ("قبل الطلب", ["aliexpress-order-payment-saudi", "amazon-aliexpress-comparison", "ramadan-offers-2027", "aliexpress-12-12"]),
       ("الجمارك", ["aliexpress-customs-guide", "customs-exemption-limit", "customs-calculator", "aliexpress-real-cost-report"]),
       ("بعد الطلب: مدة التوصيل والتتبع والإلغاء والنزاع", ["aliexpress-delivery-time-saudi", "shipment-tracking", "aliexpress-tracking-status", "aliexpress-cancel-order", "aliexpress-dispute-refund"]),
       ("الأمان قبل الدفع", ["aliexpress-trusted-saudi", "store-trust-check", "fake-stores", "safe-payment"]),
@@ -188,10 +190,11 @@ HUBS = [
     "title": "أمازون السعودية: التوصيل والاسترجاع وبرايم | Wafferna",
     "h1": "أمازون السعودية: من الطلب إلى الاسترجاع",
     "desc": "كل أدلة أمازون السعودية في مكان واحد: كم يوم يوصل طلبك ومتى يكون التوصيل مجانياً، وبرايم وأمازون ناو، والاسترجاع ومتى يرجع مبلغك، وأدلة شراء مختارة.",
-    "cover": "amazon-saudi-guide", "updated": ("2026-12-19", "19 ديسمبر 2026"),
+    "cover": "amazon-saudi-guide", "updated": ("2026-12-22", "22 ديسمبر 2026"),
     "lead": "الطلب من أمازون السعودية يمر بأربع محطات: تقارن السعر وتتأكد من الخصم، ثم تختار التوصيل وهل تحتاج برايم، ثم تستلم الطلب، وأحياناً ترجّعه. هذا الدليل يرتب أدلة وفّرنا حسب المحطة، فتبدأ من المكان اللي أنت فيه.",
     "steps": [
       "قبل ما تشتري: قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>، وتأكد أن الخصم حقيقي من <a href=\"real-discount.html\">دليل الخصم الحقيقي</a>.",
+      "تنتظر التخفيضات؟ شوف <a href=\"ramadan-offers-2027.html\">متى تبدأ عروض رمضان 2027 في أمازون</a>، وجهّز قائمتك قبلها.",
       "تبي تعرف متى يوصل طلبك؟ شوف <a href=\"amazon-delivery-time-saudi.html\">كم يوم يوصل طلب أمازون السعودية</a> حسب مدينتك ونوع التوصيل، ومتى يكون التوصيل مجانياً.",
       "تفكر تشترك في برايم؟ اقرأ <a href=\"amazon-prime-saudi.html\">دليل اشتراك أمازون برايم</a>: السعر الشهري والسنوي، والمزايا، وطريقة الإلغاء، وهل يستاهل عشان <a href=\"amazon-now-saudi.html\">أمازون ناو</a>.",
       "غيّرت رأيك بعد الطلب؟ <a href=\"amazon-cancel-order-saudi.html\">ألغِ طلب أمازون قبل ما ينشحن</a> من صفحة طلباتك، واعرف وش تسوي إذا انشحن.",
@@ -199,7 +202,7 @@ HUBS = [
       "تدور منتج معيّن؟ ابدأ من أدلة الشراء تحت، أو من <a href=\"/offers/amazon.html\">عروض أمازون اليوم</a>.",
     ],
     "groups": [
-      ("قبل الشراء", ["amazon-aliexpress-comparison", "amazon-prime-saudi", "video-amazon-prime-price", "amazon-now-saudi"]),
+      ("قبل الشراء", ["amazon-aliexpress-comparison", "ramadan-offers-2027", "amazon-prime-saudi", "video-amazon-prime-price", "amazon-now-saudi"]),
       ("التوصيل والإلغاء والاسترجاع", ["amazon-delivery-time-saudi", "amazon-cancel-order-saudi", "amazon-return-policy-saudi"]),
       ("أدلة شراء من أمازون السعودية", ["kashta-gear-amazon-saudi", "best-saudi-coffee-machine", "best-coffee-machine-saudi", "best-dash-cam-saudi", "best-air-fryer-saudi", "best-thermos-saudi", "best-food-processor-saudi", "best-heater-saudi"]),
     ],
@@ -281,7 +284,7 @@ def webp_set(cover):
 def card(p, first):
     src, srcset, w, h = webp_set(p["cover"])
     load = 'fetchpriority="high"' if first else 'loading="lazy"'
-    tag = "فيديو قصير" if p["video"] else ("أداة" if "calculator" in p["slug"] or p["slug"] in ("aliexpress-tracking-status", "running-shoes-size-guide", "amazon-aliexpress-comparison", "store-trust-check") else "دليل")
+    tag = "فيديو قصير" if p["video"] else ("أداة" if "calculator" in p["slug"] or p["slug"] in ("aliexpress-tracking-status", "running-shoes-size-guide", "amazon-aliexpress-comparison", "store-trust-check", "water-bill-2027-saudi") else "دليل")
     return (f'    <a class="tip" href="{p["slug"]}.html"><img src="{src}" srcset="{srcset}" sizes="(max-width:600px) 90vw, 360px" '
             f'width="{w}" height="{h}" alt="{E(p["alt"])}" {load} decoding="async"><span class="tag">{tag}</span>'
             f'<b>{E(p["h1"])}</b><span>{E(short(p["desc"]))}</span></a>')

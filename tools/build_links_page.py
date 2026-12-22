@@ -40,10 +40,10 @@ OFFERS = {
 }
 # ── الأولوية ٤: أدلة الشراء (شريط يتمرر) ──
 GUIDES = [
-    ("/best-heater-saudi.html", "أفضل دفاية", "حسب مساحة الغرفة", "covers/best-heater-600.webp"),
-    ("/kashta-gear-amazon-saudi.html", "أغراض الكشتة", "قائمة تجهيز كاملة", "covers/kashta-gear-600.webp"),
-    ("/best-coffee-machine-saudi.html", "أفضل مكينة قهوة", "4 مكائن لـ4 طرق تحضير", "covers/best-coffee-machine-600.webp"),
-    ("/best-dash-cam-saudi.html", "أفضل داش كام", "تتحمل حر الصيف", "covers/best-dash-cam-600.webp"),
+    ("/best-heater-saudi.html", "أفضل دفاية", "حسب مساحة الغرفة", "covers/best-heater-2027-600.webp"),
+    ("/kashta-gear-amazon-saudi.html", "أغراض الكشتة", "قائمة تجهيز كاملة", "covers/kashta-gear-2027-600.webp"),
+    ("/best-coffee-machine-saudi.html", "أفضل مكينة قهوة", "4 مكائن لـ4 طرق تحضير", "covers/best-coffee-machine-2027-600.webp"),
+    ("/best-dash-cam-saudi.html", "أفضل داش كام", "تتحمل حر الصيف", "covers/best-dash-cam-2027-600.webp"),
     ("/amazon-picks.html", "مختارات أمازون", "منتجات اخترناها لك", "covers/og-amazon-picks-600.webp"),
 ]
 # ── الأولوية ٥: أدوات ──

@@ -121,7 +121,7 @@ html.lock{overflow:hidden}
 .t-old{font-size:15px;color:var(--muted);white-space:nowrap}
 
 /* tools strip */
-.tools{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;margin:8px 0 34px}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;margin:8px 0 34px}
 .tool{display:block;padding:18px 22px;font-size:15px;position:relative}
 .tool+.tool{border-inline-start:2px dashed var(--line)}
 .tool b{display:block;font-size:18px;font-weight:800}
@@ -131,11 +131,11 @@ html.lock{overflow:hidden}
 /* 11.11 band */
 /* affiliate banner under the season box (the homepage does not load style.css, so its rules live here) */
 .aff-banner{margin:18px auto 6px;max-width:725px;text-align:center}.aff-banner a{display:block}.aff-banner img{display:block;width:100%;max-width:725px;height:auto;margin:0 auto;border-radius:12px}
-.e11{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;background:var(--ink);color:#f3efe3;border-radius:20px;padding:28px 30px;margin:0 0 34px}
-.e11 .eyebrow{color:var(--gold);font-weight:800;font-size:15px}
+.e11{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;background:#D9EEF2;color:var(--ink);border-radius:20px;padding:28px 30px;margin:0 0 34px}
+.e11 .eyebrow{color:var(--rust);font-weight:800;font-size:15px}
 .e11 h2{font-size:32px;line-height:1.3;margin:4px 0 8px;font-weight:800}
-.e11 p{color:#e3dfd0;font-size:16px}
-.e11 p a{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.e11 p{color:var(--ink);font-size:16px}
+.e11 p a{color:var(--rust);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .e11-btns{display:grid;gap:10px}
 .e11 .obtn{margin-top:0;height:50px;font-size:16px}
 .e11 .obtn.st-amazon{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
@@ -226,7 +226,8 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;m
   .sidebar{display:none}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tools{grid-template-columns:repeat(2,1fr)}
-  .tool:nth-child(3){border-inline-start:0}
+  .tool:nth-child(3),.tool:nth-child(5){border-inline-start:0}
+  .tool:nth-child(5){grid-column:1/-1}
   .tool:nth-child(n+3){border-top:2px dashed var(--line)}
   .tips-grid{grid-template-columns:1fr 1fr}
   .e11{grid-template-columns:1fr;padding:24px}
@@ -431,9 +432,10 @@ body{background:radial-gradient(circle at 12% 8%,#e9dcc0 0,transparent 42%),radi
 <a class="tool" href="/vat-calculator.html"><b>ضريبة 15%</b><span>احسب السعر شامل الضريبة</span></a>
 <a class="tool" href="/shipment-tracking.html"><b>تتبع شحنتك</b><span>من أي متجر</span></a>
 <a class="tool" href="/discount-calculator.html"><b>حاسبة الخصم</b><span>اعرف السعر بعد الخصم</span></a>
+<a class="tool" href="/water-bill-2027-saudi.html"><b>فاتورة المياه</b><span>احسبها بتعرفة 2027</span></a>
 </div>
 <section class="e11" aria-labelledby="e11-t">
-<div class="e11-txt"><span class="eyebrow">موسم التخفيضات</span><h2 id="e11-t">تخفيضات 12.12</h2><p>آخر موسم في السنة، ويومه الرئيسي السبت 12 ديسمبر. الأسعار والتوفر تتغير من المتجر، فتأكد منها قبل الدفع. واعرف <a href="/aliexpress-12-12.html">موعد 12.12 وكيف تحسب السعر النهائي مع الجمارك</a>.</p></div>
+<div class="e11-txt"><span class="eyebrow">الموسم الجاي</span><h2 id="e11-t">عروض رمضان 2027</h2><p>رمضان متوقع فلكياً الاثنين 8 فبراير، وتخفيضاته بدأت السنة الماضية قبله. اعرف <a href="/ramadan-offers-2027.html">متى تبدأ عروض رمضان في أمازون وعلي إكسبرس</a>، وجهّز قائمتك من الحين. الأسعار والتوفر تتغير من المتجر، فتأكد منها قبل الدفع.</p></div>
 <div class="e11-btns"><a class="obtn st-amazon" href="https://www.amazon.sa/deals?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>عروض Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c3ajOrOP" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>عروض AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div>
 </section>
 

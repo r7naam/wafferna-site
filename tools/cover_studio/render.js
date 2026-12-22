@@ -14,7 +14,8 @@ const fs = require('fs');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(__dirname, '..', '..').replace(/\\/g, '/');
+const FILE = ROOT.startsWith('/') ? 'file://' : 'file:///';  // Windows: file:///C:/...
 const covers = require('./covers.js');
 
 const BG = {
@@ -25,12 +26,20 @@ const BG = {
   plain: 'background:#f4f2ec',
 };
 
+// v3 brand colours (Dec 2026): dark brown #423A33 is for text only, so outlines and dark fills become a deeper warm grey.
+// Set v3: true on a cover to use it; the older covers keep the colours they were published with.
+const V3_LINE = '#857F74';
+const v3svg = (s) => s.replace(/<text(?![^>]*fill=)/g, '<text fill="#423A33"').replace(/#3d3929/gi, V3_LINE)
+  .replace(/#c4623d/gi, '#C15F3C').replace(/#e3a92b/gi, '#D6A62D').replace(/#cfe7ee|#bfe0ea/gi, '#D9EEF2').replace(/#b9b2a3/gi, '#B1ADA1');
+const V3_CSS = `body,h1,.sub,.brand span{color:#423A33}.chip.dark{background:#C15F3C;color:#fff}h1 .a{color:#C15F3C}
+svg .k,svg .k4{stroke:${V3_LINE}}svg text:not([fill]){fill:#423A33}svg .sh{fill:rgba(133,127,116,.18)}`;
+
 function page(c) {
   const title = c.title.map((l, i) => `<span class="l${(c.accent || [1]).includes(i) ? ' a' : ''}">${l}</span>`).join('');
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
-@font-face{font-family:T;font-weight:500;src:url('file://${ROOT}/fonts/tajawal-500.woff2')}
-@font-face{font-family:T;font-weight:700;src:url('file://${ROOT}/fonts/tajawal-700.woff2')}
-@font-face{font-family:T;font-weight:800;src:url('file://${ROOT}/fonts/tajawal-800.woff2')}
+@font-face{font-family:T;font-weight:500;src:url('${FILE}${ROOT}/fonts/tajawal-500.woff2')}
+@font-face{font-family:T;font-weight:700;src:url('${FILE}${ROOT}/fonts/tajawal-700.woff2')}
+@font-face{font-family:T;font-weight:800;src:url('${FILE}${ROOT}/fonts/tajawal-800.woff2')}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1200px;height:630px;overflow:hidden}
 body{font-family:T,sans-serif;color:#3d3929;position:relative;${BG[c.bg || 'sun']}}
@@ -56,12 +65,13 @@ svg .k4{stroke:#3d3929;stroke-width:4;stroke-linejoin:round;stroke-linecap:round
 svg text{font-family:T;font-weight:800;direction:rtl;unicode-bidi:embed}
 svg text:not([fill]){fill:#3d3929}
 svg .sh{fill:rgba(61,57,41,.13)}
+${c.v3 ? V3_CSS : ''}
 ${c.css || ''}
 </style></head><body>
-<div class="hero">${c.svg}</div>
+<div class="hero">${c.v3 ? v3svg(c.svg) : c.svg}</div>
 ${c.html || ''}
 <div class="txt"><span class="chip ${c.chipStyle || 'dark'}">${c.chip}</span><h1>${title}</h1>${c.sub ? `<p class="sub">${c.sub}</p>` : ''}</div>
-<div class="brand"><img class="m" src="file://${ROOT}/logo.png" alt=""><img class="w" src="file://${ROOT}/wordmark-dark.png" alt=""><span>وفّر أكثر، وادفع أقل</span></div>
+<div class="brand"><img class="m" src="${FILE}${ROOT}/logo.png" alt=""><img class="w" src="${FILE}${ROOT}/wordmark-dark.png" alt=""><span>وفّر أكثر، وادفع أقل</span></div>
 ${c.note ? `<div class="note">${c.note}</div>` : ''}
 </body></html>`;
 }
@@ -80,7 +90,7 @@ ${c.note ? `<div class="note">${c.note}</div>` : ''}
   for (const c of todo) {
     const f = path.join(tmp, c.id + '.html');
     fs.writeFileSync(f, page(c));
-    await pg.goto('file://' + f);
+    await pg.goto(FILE + f.replace(/\\/g, '/'));
     await pg.evaluate(() => document.fonts.ready);
     // shrink the title until no line runs into the illustration (lines are right-aligned, so check their left edge)
     const over = await pg.evaluate(() => {
@@ -99,5 +109,5 @@ ${c.note ? `<div class="note">${c.note}</div>` : ''}
     console.log('rendered', c.id, '->', c.file);
   }
   await browser.close();
-  execFileSync('python3', [path.join(__dirname, 'export.py'), path.join(ROOT, 'covers'), ...pngs, ...(sheet ? ['--sheet'] : [])], { stdio: 'inherit' });
+  execFileSync(process.platform === 'win32' ? 'python' : 'python3', [path.join(__dirname, 'export.py'), path.join(ROOT, 'covers'), ...pngs, ...(sheet ? ['--sheet'] : [])], { stdio: 'inherit' });
 })();

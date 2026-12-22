@@ -7,6 +7,8 @@ python3 tools/fix_leaked_titles.py
 python3 tools/drop_stores.py
 python3 tools/build_home_cards.py 21
 python3 tools/build_store_pages.py
+# "offers under the customs limit" box of the customs calculator (was a server job that stopped in Nov 2026)
+python3 tools/build_customs_deals.py
 # explained Amazon product pages link to each other (they had 1-2 internal links, Search Console Dec 2026)
 python3 tools/link_amazon_picks.py
 # every offer page (and Amazon product page) links its store's guide hub; side menu gets the two hubs (Dec 2026)

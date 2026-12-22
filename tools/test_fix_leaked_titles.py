@@ -11,6 +11,10 @@ class CleanTitleTest(unittest.TestCase):
         self.assertEqual(clean_title("الفائدة الرئيسية هنا راحة القدم في الاستخدام اليومي"), "راحة القدم في الاستخدام اليومي")
         self.assertEqual(clean_title("ابدأ بالمنظم الشفاف متعدد الطبقات"), "المنظم الشفاف متعدد الطبقات")
 
+    def test_leaked_prefixes_seen_later(self):  # 2026-12-22
+        self.assertEqual(clean_title("ابدأ بأهم ميزة في المنتج حسب عنوانه: بتات حفر أظافر"), "بتات حفر أظافر")
+        self.assertEqual(clean_title("يبدأ المنتج من مشكلة تعطل مجفف الشعر"), "مشكلة تعطل مجفف الشعر")
+
     def test_normal_titles_unchanged(self):
         for t in ("تبي حقيبة كتف يومية تحمل كل شي بدون تعقيد؟", "🔥 جالكسي S25 الترا بخصم يستاهل",
                   "BYINTEK P70 Smart Wi-Fi Projector", "المشكلة إنك تبي تسوي رغوة حليب", "ابدأ يومك بقهوة", ""):

@@ -12,6 +12,7 @@ Warnings (printed, exit 0):
     (tools/amazon_evergreen.py fixes it on the next rebuild)
   - offer pages that are not in data/offers.json and are indexable (the bot wrote them without a record)
   - archived offers without an archive_reason (so nobody can tell later why an offer was taken down)
+  - an ended offer still shown in the offers box of customs-calculator.html (tools/build_customs_deals.py)
   - offer titles that start with a leaked writing instruction (tools/fix_leaked_titles.py removes them on rebuild)
 Run from the repo root:  python3 tools/check_guards.py
 """
@@ -82,6 +83,13 @@ def main():
     # 5) root pages carry style.css inside the page (a <link> holds the first paint back on mobile)
     for name, why in stale_pages():
         errors.append(f"{name} {why} (run python3 tools/inline_css.py)")
+
+    # 6) the customs calculator's offers box must not show ended offers (a warning: the bot's own push archives
+    #    offers first, and the rebuild workflow refreshes the box minutes later)
+    ended = {o["slug"] for o in offers if o.get("archived")}
+    box = (ROOT / "customs-calculator.html").read_text("utf-8").partition("<!--EXDEALS-->")[2].partition("<!--/EXDEALS-->")[0]
+    for slug in sorted(set(re.findall(r'class="xd-t" href="/offers/([^"]+)\.html"', box)) & ended):
+        warnings.append(f"customs-calculator.html shows an ended offer: {slug} (run python3 tools/build_customs_deals.py)")
 
     for w in warnings:
         print("WARN", w)

@@ -9,7 +9,7 @@ import json, re, sys, html as H
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 URL = "https://wafferna.com/links.html"
-TODAY = "2026-12-17"
+TODAY = "2026-12-23"
 
 # ── الأولوية ١: الموسم الحالي (بطاقة كبيرة بصورة) ──
 SEASON = {
@@ -19,7 +19,14 @@ SEASON = {
     "desc": "متى تبدأ تخفيضات أمازون وعلي إكسبرس والمحلات",
     "img": "covers/ramadan-offers-2027-600.webp", "w": 600, "h": 315,
 }
-# ── شفت المقطع في إنستقرام؟ (أول شي تحت البطاقة العلوية: أغلب زوار هذي الصفحة جايين من رابط البايو) ──
+# ── حاسبات الفواتير (أول شي تحت البطاقة العلوية) ──
+# ريل فاتورة المويّة هو اللي جاب أغلب المتابعين (ديسمبر 2026)، وزواره يدورون الحاسبة. بدّلها لما يبرد الموضوع.
+BILLS_TITLE = "فاتورتك من يناير 2027، احسبها الحين"
+BILLS = [
+    ("/water-bill-2027-saudi.html", "فاتورة المويّة", "بيت أو عمارة، بالشرائح الجديدة", "drop"),
+    ("/electricity-bill-2027-saudi.html", "فاتورة الكهرباء", "بالتعرفة والرسم الثابت", "bolt"),
+]
+# ── شفت المقطع في إنستقرام؟ (أغلب زوار هذي الصفحة جايين من رابط البايو) ──
 # رتّبها حسب الوصول في إنستقرام. أضف المقطع الجديد فوق، واحذف الأضعف إذا زادت عن 7.
 REELS = [
     ("/restaurant-service-fee-saudi.html", "رسوم الخدمة في المطاعم", "ممنوعة، وهذا اللي تسويه لو انضافت"),
@@ -53,10 +60,11 @@ ICONS = {
     "tag": '<path d="M3 4a1 1 0 0 1 1-1h7.2a2 2 0 0 1 1.4.6l8.2 8.2a2 2 0 0 1 0 2.8l-6.4 6.4a2 2 0 0 1-2.8 0L3.6 12.6A2 2 0 0 1 3 11.2zm5 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
     "shield": '<path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5zm-1.2 13.2 5.7-5.7-1.4-1.4-4.3 4.3-2-2-1.4 1.4z"/>',
     "reel": '<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm5 5v8l6-4z"/>',
+    "drop": '<path d="M12 2.2c.3 0 .6.1.8.4 2.6 3.2 6.2 8 6.2 11.9a7 7 0 0 1-14 0c0-3.9 3.6-8.7 6.2-11.9.2-.3.5-.4.8-.4zM8.5 13.5a1 1 0 0 0-1 1 4.5 4.5 0 0 0 4.5 4.5 1 1 0 0 0 0-2 2.5 2.5 0 0 1-2.5-2.5 1 1 0 0 0-1-1z"/>',
+    "bolt": '<path d="M13.6 2.3a.8.8 0 0 1 .5.9L13 9.5h5.200a.8.8 0 0 1 .6 1.3l-8.200 10.7a.8.8 0 0 1-1.4-.7l1.200-6.8H5.800a.8.8 0 0 1-.6-1.3l7.5-10.1a.8.8 0 0 1 .9-.3z"/>',
     "doc": '<path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13v2h8v-2zm0 4v2h5v-2z"/>',
 }
 TOOLS = [
-    ("/electricity-bill-2027-saudi.html", "حاسبة فاتورة الكهرباء 2027", "بالتعرفة الجديدة والرسم الثابت", "calc"),
     ("/customs-calculator.html", "حاسبة الجمارك والضريبة", "اعرف كم بتدفع قبل ما تطلب", "calc"),
     ("/shipment-tracking.html", "تتبع شحنة علي إكسبرس", "برقم التتبع أو رقم الطلب", "truck"),
     ("/discount-calculator.html", "حاسبة الخصم الحقيقي", "هل العرض يستاهل فعلاً؟", "tag"),
@@ -70,7 +78,7 @@ SOCIAL = [
     ("https://www.youtube.com/@wafferna", "يوتيوب", "@wafferna", "#D11F1F"),
     ("https://www.tiktok.com/@waffernaa", "تيك توك", "@waffernaa", "#111111"),
     ("https://www.instagram.com/wafferna", "إنستقرام", "@wafferna", "#C1356F"),
-    ("https://www.snapchat.com/add/wafferna", "سناب شات", "wafferna", "#3d3929"),
+    ("https://www.snapchat.com/add/wafferna", "سناب شات", "wafferna", "#D6A62D;--f:#423A33"),
     ("https://x.com/Waffernaa", "X", "@Waffernaa", "#111111"),
 ]
 
@@ -100,12 +108,15 @@ guides = "".join(
 reels = "".join(
     f'<li><a class="tl" href="{h}"><span class="tli">{icon("reel")}</span><span class="tx"><b>{t}</b><small>{d}</small></span>{CHEV}</a></li>'
     for h, t, d in REELS)
+bills = "".join(
+    f'<li><a class="bl{" g" if k == "bolt" else ""}" href="{h}"><span class="bi">{icon(k)}</span><b>{t}</b><small>{d}</small><span class="go">احسبها{CHEV}</span></a></li>'
+    for h, t, d, k in BILLS)
 tools = "".join(
     f'<li><a class="tl" href="{h}"><span class="tli">{icon(k)}</span><span class="tx"><b>{t}</b><small>{d}</small></span>{CHEV}</a></li>'
     for h, t, d, k in TOOLS)
 
 title = "روابط وفّرنا: العروض والأدوات وكل حساباتنا | Wafferna"
-desc = "كل روابط وفّرنا (Wafferna) في صفحة وحدة: أحدث عروض أمازون وعلي إكسبرس، وحاسبة الجمارك، وأدلة الشراء، وحساباتنا على تيليجرام وواتساب ويوتيوب وتيك توك وإنستقرام."
+desc = "كل روابط وفّرنا (Wafferna) في صفحة وحدة: حاسبات فاتورة المياه والكهرباء 2027 والجمارك، وحقوقك كمستهلك، وأحدث العروض، وحساباتنا في إنستقرام وتيليجرام ويوتيوب."
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "ProfilePage", "@id": URL + "#webpage", "url": URL, "name": "روابط وفّرنا", "description": desc,
      "inLanguage": "ar-SA", "isPartOf": {"@id": "https://wafferna.com/#website"},
@@ -128,22 +139,22 @@ body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);line-height:1.6
 a{color:inherit;text-decoration:none}
 .page{max-width:480px;margin:0 auto;padding:12px 14px 8px}
 /* البطاقة العلوية */
-.hero{position:relative;background:var(--card);border-radius:28px;box-shadow:var(--sh);overflow:hidden;text-align:center;padding-bottom:20px}
-.cover{height:128px;background:linear-gradient(135deg,#C15F3C 0%,#A44E30 45%,#423A33 100%);position:relative}
-.cover svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.12}
-.share{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.hero{position:relative;background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden;padding-bottom:12px}
+.cover{position:relative;background:linear-gradient(135deg,var(--accent-d) 0%,var(--deep) 100%);color:#fff;display:flex;align-items:center;gap:12px;padding:14px}
+.cover svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.1}
+.cover>:not(.pat){position:relative}
+.av{flex:0 0 60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--gold)}
+.av img{width:44px;height:auto}
+.who{flex:1;min-width:0}
+h1{font-size:21px;font-weight:800;line-height:1.3}
+h1 span{font-weight:400;font-size:16px;margin-inline-start:4px}
+.bio{font-size:15px;line-height:1.5}
+.share{flex:0 0 48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer}
 .share svg{width:20px;height:20px}
 .share:hover{background:rgba(255,255,255,.3)}
-.av{width:108px;height:108px;margin:-56px auto 10px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--gold),0 10px 24px rgba(66,58,51,.2)}
-.av img{width:74px;height:auto}
-h1{font-size:25px;font-weight:800;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:8px}
-h1 span{font-weight:400;color:var(--muted);font-size:18px}
-.bio{color:var(--muted);font-size:15.5px;max-width:360px;margin:6px auto 12px;padding:0 14px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px;padding:0 10px}
-.chips span{font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:#F4EDE4;color:var(--deep)}
-.socials{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:0 10px}
+.socials{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:12px 8px 0}
 .so{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--c);transition:transform .18s}
-.so svg{width:20px;height:20px;fill:#fff}
+.so svg{width:20px;height:20px;fill:var(--f,#fff)}
 .so:hover{transform:translateY(-3px) scale(1.06)}
 /* الأقسام */
 h2{font-size:15px;font-weight:800;color:var(--muted);margin:24px 6px 10px;display:flex;align-items:center;gap:8px}
@@ -190,6 +201,15 @@ ul{list-style:none}
 .gd span{display:block;padding:10px 12px 12px}
 .gd b{display:block;font-size:16px;font-weight:800}
 .gd small{font-size:13.5px;color:var(--muted)}
+.bills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bl{display:block;height:100%;padding:14px;border-radius:var(--r);background:#D9EEF2;box-shadow:var(--sh);transition:transform .18s}
+.bl.g{background:#F6E7BF}
+.bl .bi{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;margin-bottom:8px}
+.bl .bi svg{width:26px;height:26px;fill:var(--accent-d)}
+.bl b{display:block;font-size:18px;font-weight:800;line-height:1.35}
+.bl small{display:block;font-size:14px;line-height:1.5}
+.bl .go{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-weight:800;font-size:15px;color:var(--deep)}
+.bl .go .chev{color:var(--deep)}
 .tools{display:grid;gap:9px}
 .tl{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:var(--sh);transition:transform .18s}
 .tli{flex:0 0 44px;height:44px;border-radius:12px;background:#F4EDE4;display:grid;place-items:center}
@@ -201,16 +221,16 @@ ul{list-style:none}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .sg{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 10px;border-radius:16px;background:var(--card);box-shadow:var(--sh);transition:transform .18s}
 .sgi{flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:var(--c);display:grid;place-items:center}
-.sgi svg{width:19px;height:19px;fill:#fff}
+.sgi svg{width:19px;height:19px;fill:var(--f,#fff)}
 .sg b{display:block;font-size:14.5px;font-weight:800;line-height:1.3}
 .sg small{display:block;font-size:12px;color:var(--muted)}
 .sg:last-child{grid-column:1/-1}
-.season:hover,.video:hover,.gd:hover,.tl:hover,.sg:hover,.jn:hover{transform:translateY(-3px)}
+.bl:hover,.season:hover,.video:hover,.gd:hover,.tl:hover,.sg:hover,.jn:hover{transform:translateY(-3px)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
 footer{text-align:center;font-size:14px;color:var(--muted);padding:26px 16px 30px}
 footer a{color:var(--accent-d);font-weight:800;display:inline-block;padding:12px 6px}
 footer .wm{display:block;margin:0 auto 6px;width:120px;height:auto;opacity:.85}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;transition:.25s;pointer-events:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--deep);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 """
@@ -255,13 +275,12 @@ page = f'''<!doctype html>
 <body>
 <main class="page">
 <section class="hero" aria-label="عن وفّرنا">
-<div class="cover">{PATTERN}<button class="share" type="button" aria-label="شارك صفحة الروابط">{SHARE}</button></div>
-<a class="av" href="/" aria-label="موقع وفّرنا"><img src="/logo-116.png" alt="" width="116" height="67"></a>
-<h1>وفّرنا <span lang="en">Wafferna</span></h1>
-<p class="bio">نكشف لك الخصم الحقيقي من الوهمي، ونجمع أفضل عروض أمازون وعلي إكسبرس في السعودية.</p>
-<div class="chips"><span>عروض مختارة</span><span>حاسبات مجانية</span><span>{len(videos)} فيديو</span></div>
+<div class="cover">{PATTERN}<a class="av" href="/" aria-label="موقع وفّرنا"><img src="/logo-116.png" alt="" width="116" height="67"></a><div class="who"><h1>وفّرنا <span lang="en">Wafferna</span></h1><p class="bio">حقك والتكلفة الخفية قبل ما تدفع، وحاسبات مجانية.</p></div><button class="share" type="button" aria-label="شارك صفحة الروابط">{SHARE}</button></div>
 <nav class="socials" aria-label="حساباتنا">{social_row}</nav>
 </section>
+
+<h2>{BILLS_TITLE}</h2>
+<ul class="bills">{bills}</ul>
 
 <h2>شفت المقطع في إنستقرام؟ تفاصيله هنا</h2>
 <ul class="tools">{reels}</ul>

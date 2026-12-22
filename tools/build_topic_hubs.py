@@ -33,15 +33,16 @@ HUBS = [
       "تشوف سعراً بدون ضريبة أو تبي تعرف كم الضريبة داخل سعر شامل؟ استخدم <a href=\"vat-calculator.html\">حاسبة ضريبة 15%</a>.",
       "العرض يقول خصم كبير؟ أدخل السعرين في <a href=\"discount-calculator.html\">حاسبة الخصم الحقيقي</a> بعد إضافة الشحن.",
       "نفس المنتج في أكثر من متجر؟ قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>.",
+      "كم بتصير فاتورة الكهرباء من يناير 2027؟ اكتب استهلاكك وسعة القاطع في <a href=\"electricity-bill-2027-saudi.html\">حاسبة فاتورة الكهرباء 2027</a>.",
       "تبي تعرف كم تصير فاتورة المويّة من يناير 2027؟ احسبها بالشرائح الجديدة في <a href=\"water-bill-2027-saudi.html\">حاسبة فاتورة المياه 2027</a>.",
       "عندك متجر أو مدونة؟ <a href=\"vat-calculator-widget.html\">أضف حاسبة الضريبة 15% لموقعك</a> بنسخ سطرين ولصقهم، مجاناً.",
     ],
     "groups": [
       ("الحاسبات", ["customs-calculator", "vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "vat-calculator-widget"]),
       ("أدوات قبل الشراء وبعده", ["store-trust-check", "running-shoes-size-guide", "aliexpress-tracking-status"]),
-      ("فواتير البيت", ["water-bill-2027-saudi"]),
+      ("فواتير البيت", ["electricity-bill-2027-saudi", "water-bill-2027-saudi"]),
     ],
-    "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator", "vat-calculator-widget", "water-bill-2027-saudi"],
+    "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator", "vat-calculator-widget", "water-bill-2027-saudi", "electricity-bill-2027-saudi"],
     "faq": [
       ('هل أرقام الحاسبات دقيقة ونهائية؟', 'الحاسبات تعطي تقديراً مبنياً على القواعد المنشورة من هيئة الزكاة والضريبة والجمارك. الرقم الملزم هو ما يظهر في صفحة الدفع لدى المتجر أو في فاتورة شركة الشحن، فاستخدم التقدير للمقارنة قبل الشراء لا كإقرار جمركي.'),
       ('كم نسبة ضريبة القيمة المضافة في السعودية؟', '15% على قيمة الشحنة شاملة الشحن، ويُضاف إليها الرسم الجمركي إن وُجد ورسم المعالجة قبل حساب الضريبة.'),
@@ -226,7 +227,7 @@ HUBS = [
     "title": "حقوق المستهلك في السعودية: دليل الرسوم والضمان | Wafferna",
     "h1": "دليل حقوق المستهلك في السعودية: اعرف حقك قبل ما تدفع وبعده",
     "desc": "رسوم ممنوعة مثل رسوم الخدمة في المطاعم وزيادة الدفع بالشبكة، وحقك في الضمان والاسترجاع والاستدعاء، وكيف تبلّغ على 1900. كل أدلة وفّرنا في صفحة وحدة.",
-    "cover": "consumer-rights-saudi", "updated": ("2026-12-20", "20 ديسمبر 2026"),
+    "cover": "consumer-rights-saudi", "updated": ("2026-12-22", "22 ديسمبر 2026"),
     "lead": "كثير من المبالغ اللي تدفعها زيادة ما لها أساس: رسوم خدمة في فاتورة مطعم، أو سعر أغلى لأنك دفعت بالشبكة، أو لوحة تقول ما فيه استرجاع. هذا الدليل يجمع لك حقوقك اللي شرحناها في مقاطعنا وأدلتنا، بالمصدر الرسمي، عشان تعرف متى ترفض ومتى تبلّغ.",
     "steps": [
       "في المطعم أو المقهى: <a href=\"restaurant-service-fee-saudi.html\">رسوم الخدمة ممنوعة</a>، والمسموح حد أدنى للطلب معلن من البداية.",
@@ -240,7 +241,7 @@ HUBS = [
       ("الرسوم الممنوعة والمخفية", ["restaurant-service-fee-saudi", "video-restaurant-service-fee", "video-card-payment-fee", "video-bank-fees-free"]),
       ("العيوب والضمان والاسترجاع", ["video-no-return-sign", "video-product-recall", "video-warranty-2-years", "video-extended-warranty", "video-return-7-days", "video-damaged-product-return"]),
       ("العروض والأسعار", ["video-price-dropped-after-purchase", "video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
-      ("قبل ما تشتري أو تجدد", ["car-insurance-deductible-saudi", "video-car-insurance-deductible", "video-rent-deposit", "video-printer-ink-cost", "video-customs-1000-limit", "video-electricity-bill-2027"]),
+      ("قبل ما تشتري أو تجدد", ["car-insurance-deductible-saudi", "video-car-insurance-deductible", "video-rent-deposit", "video-printer-ink-cost", "video-customs-1000-limit", "electricity-bill-2027-saudi", "video-electricity-bill-2027"]),
     ],
     "members": ["restaurant-service-fee-saudi", "car-insurance-deductible-saudi"],
     "faq": [
@@ -284,7 +285,7 @@ def webp_set(cover):
 def card(p, first):
     src, srcset, w, h = webp_set(p["cover"])
     load = 'fetchpriority="high"' if first else 'loading="lazy"'
-    tag = "فيديو قصير" if p["video"] else ("أداة" if "calculator" in p["slug"] or p["slug"] in ("aliexpress-tracking-status", "running-shoes-size-guide", "amazon-aliexpress-comparison", "store-trust-check", "water-bill-2027-saudi") else "دليل")
+    tag = "فيديو قصير" if p["video"] else ("أداة" if "calculator" in p["slug"] or p["slug"] in ("aliexpress-tracking-status", "running-shoes-size-guide", "amazon-aliexpress-comparison", "store-trust-check", "water-bill-2027-saudi", "electricity-bill-2027-saudi") else "دليل")
     return (f'    <a class="tip" href="{p["slug"]}.html"><img src="{src}" srcset="{srcset}" sizes="(max-width:600px) 90vw, 360px" '
             f'width="{w}" height="{h}" alt="{E(p["alt"])}" {load} decoding="async"><span class="tag">{tag}</span>'
             f'<b>{E(p["h1"])}</b><span>{E(short(p["desc"]))}</span></a>')

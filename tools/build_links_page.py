@@ -40,10 +40,10 @@ OFFERS = {
 }
 # ── الأولوية ٤: أدلة الشراء (شريط يتمرر) ──
 GUIDES = [
-    ("/best-heater-saudi.html", "أفضل دفاية", "حسب مساحة الغرفة", "covers/best-heater-600.webp"),
-    ("/kashta-gear-amazon-saudi.html", "أغراض الكشتة", "قائمة تجهيز كاملة", "covers/kashta-gear-600.webp"),
-    ("/best-coffee-machine-saudi.html", "أفضل مكينة قهوة", "4 مكائن لـ4 طرق تحضير", "covers/best-coffee-machine-600.webp"),
-    ("/best-dash-cam-saudi.html", "أفضل داش كام", "تتحمل حر الصيف", "covers/best-dash-cam-600.webp"),
+    ("/best-heater-saudi.html", "أفضل دفاية", "حسب مساحة الغرفة", "covers/best-heater-2027-600.webp"),
+    ("/kashta-gear-amazon-saudi.html", "أغراض الكشتة", "قائمة تجهيز كاملة", "covers/kashta-gear-2027-600.webp"),
+    ("/best-coffee-machine-saudi.html", "أفضل مكينة قهوة", "4 مكائن لـ4 طرق تحضير", "covers/best-coffee-machine-2027-600.webp"),
+    ("/best-dash-cam-saudi.html", "أفضل داش كام", "تتحمل حر الصيف", "covers/best-dash-cam-2027-600.webp"),
     ("/amazon-picks.html", "مختارات أمازون", "منتجات اخترناها لك", "covers/og-amazon-picks-600.webp"),
 ]
 # ── الأولوية ٥: أدوات ──
@@ -56,6 +56,7 @@ ICONS = {
     "doc": '<path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM8 13v2h8v-2zm0 4v2h5v-2z"/>',
 }
 TOOLS = [
+    ("/electricity-bill-2027-saudi.html", "حاسبة فاتورة الكهرباء 2027", "بالتعرفة الجديدة والرسم الثابت", "calc"),
     ("/customs-calculator.html", "حاسبة الجمارك والضريبة", "اعرف كم بتدفع قبل ما تطلب", "calc"),
     ("/shipment-tracking.html", "تتبع شحنة علي إكسبرس", "برقم التتبع أو رقم الطلب", "truck"),
     ("/discount-calculator.html", "حاسبة الخصم الحقيقي", "هل العرض يستاهل فعلاً؟", "tag"),

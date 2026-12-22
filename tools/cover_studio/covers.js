@@ -200,8 +200,8 @@ module.exports = [
   },
   // ───────────────────────── older covers in the same template ─────────────────────────
   {
-    id: 'best-heater-saudi', file: 'best-heater', bg: 'lines',
-    chip: 'دليل الشراء 2026', title: ['دفاية زيت', 'ولا سيراميك؟'], accent: [1],
+    id: 'best-heater-saudi', file: 'best-heater-2027', bg: 'lines',
+    chip: 'دليل الشراء 2027', v3: true, title: ['دفاية زيت', 'ولا سيراميك؟'], accent: [1],
     sub: '4 دفايات من أمازون وتكلفة الكهرباء',
     alt: 'غلاف: دفاية زيت بزعانف ودفاية سيراميك صغيرة وموجات حرارة وبطاقة 21 هللة لكل كيلوواط، وعنوان: دفاية زيت ولا سيراميك؟',
     svg: S(`
@@ -223,8 +223,8 @@ module.exports = [
     `),
   },
   {
-    id: 'kashta-gear-amazon-saudi', file: 'kashta-gear', bg: 'plain',
-    chip: 'دليل الشراء 2026', title: ['أغراض الكشته', 'من أمازون'], accent: [0],
+    id: 'kashta-gear-amazon-saudi', file: 'kashta-gear-2027', bg: 'plain',
+    chip: 'دليل الشراء 2027', v3: true, title: ['أغراض الكشته', 'من أمازون'], accent: [0],
     sub: '5 أشياء تخلي طلعتك أريح',
     alt: 'غلاف: كرسي رحلات وفانوس مضيء وثلاجة رحلات على كثبان رملية تحت القمر، وعنوان: أغراض الكشته من أمازون',
     svg: S(`
@@ -251,8 +251,8 @@ module.exports = [
     `),
   },
   {
-    id: 'best-coffee-machine-saudi', file: 'best-coffee-machine', bg: 'dots',
-    chip: 'دليل الشراء 2026', title: ['مكينة قهوة', 'وش يناسبك؟'], accent: [1],
+    id: 'best-coffee-machine-saudi', file: 'best-coffee-machine-2027', bg: 'dots',
+    chip: 'دليل الشراء 2027', v3: true, title: ['مكينة قهوة', 'وش يناسبك؟'], accent: [1],
     sub: 'كبسولات · إسبريسو · أوتوماتيك',
     alt: 'غلاف: مكينة إسبريسو تصب في فنجان وكبسولات قهوة وقابس كهرباء، وعنوان: مكينة قهوة وش يناسبك؟',
     svg: S(`
@@ -277,8 +277,8 @@ module.exports = [
     `),
   },
   {
-    id: 'best-dash-cam-saudi', file: 'best-dash-cam', bg: 'plain',
-    chip: 'دليل الشراء 2026', title: ['داش كام', 'يتحمّل الحر؟'], accent: [1],
+    id: 'best-dash-cam-saudi', file: 'best-dash-cam-2027', bg: 'plain',
+    chip: 'دليل الشراء 2027', v3: true, title: ['داش كام', 'يتحمّل الحر؟'], accent: [1],
     sub: '4 كاميرات سيارة من أمازون السعودية',
     alt: 'غلاف: منظر من داخل السيارة لكاميرا داش كام خلف المرآة وشمس حارقة وميزان حرارة، وعنوان: داش كام يتحمّل الحر؟',
     svg: S(`
@@ -302,6 +302,30 @@ module.exports = [
         <circle class="k" fill="${T}" cx="0" cy="80" r="42"/>
         ${[0, 1, 2, 3].map(i => `<line stroke="${D}" stroke-width="4" x1="12" y1="${-100 + i * 30}" x2="26" y2="${-100 + i * 30}"/>`).join('')}
       </g>
+    `),
+  },
+  {
+    id: 'best-saudi-coffee-machine', file: 'best-saudi-coffee-machine-2027', bg: 'dots',
+    chip: 'دليل الشراء 2027', v3: true, title: ['قهوتك السعودية', 'دلة ولا تقطير؟'], accent: [1],
+    sub: 'للبيت · للضيوف · بالتقطير',
+    alt: 'غلاف: دلة قهوة سعودية كهربائية على قاعدتها وفناجيل وحبات هيل، وعنوان: قهوتك السعودية دلة ولا تقطير؟',
+    svg: S(`
+      ${shadow(290, 572, 250)}
+      ${[0, 1, 2].map(i => `<path fill="none" stroke="${G2}" stroke-width="7" stroke-linecap="round" d="M${70 + i * 34},${190 - i * 14} c-15,-18 15,-30 0,-50 c-15,-18 15,-30 0,-50"/>`).join('')}
+      <path fill="none" stroke="${D}" stroke-width="30" stroke-linecap="round" d="M372,270 C470,250 480,430 378,440"/>
+      <path fill="none" stroke="${T}" stroke-width="18" stroke-linecap="round" d="M372,270 C470,250 480,430 378,440"/>
+      <path class="k" fill="${M}" d="M196,262 C150,250 130,222 78,226 C96,262 140,300 190,330 Z"/>
+      <path class="k" fill="${M}" d="M210,232 H360 C352,290 420,330 420,420 C420,480 388,510 360,520 H210 C182,510 150,480 150,420 C150,330 218,290 210,232 Z"/>
+      <path fill="#fff" opacity=".35" d="M196,350 C176,380 172,430 188,470 C176,420 190,380 212,346 Z"/>
+      <path class="k" fill="${T}" d="M198,232 H372 L350,186 H220 Z"/>
+      <path class="k" fill="${M}" d="M232,186 H338 C330,140 300,130 285,100 C270,130 240,140 232,186 Z"/>
+      <circle class="k" fill="${T}" cx="285" cy="88" r="16"/>
+      <path fill="none" stroke="${T}" stroke-width="9" stroke-linecap="round" d="M176,360 H394 M160,470 H410"/>
+      ${[0, 1, 2, 3, 4].map(i => `<path fill="${C}" d="M${205 + i * 40},395 l14,20 -14,20 -14,-20 z"/>`).join('')}
+      <rect class="k" fill="${G}" x="170" y="520" width="230" height="40" rx="12"/>
+      <circle fill="${T}" cx="205" cy="540" r="8"/><rect fill="${C}" x="330" y="533" width="46" height="14" rx="6"/>
+      ${[[470, 505], [560, 520]].map(([x, y]) => `<path class="k4" fill="${C}" d="M${x - 36},${y - 26} H${x + 36} C${x + 34},${y + 18} ${x + 18},${y + 34} ${x + 14},${y + 40} H${x - 14} C${x - 18},${y + 34} ${x - 34},${y + 18} ${x - 36},${y - 26} Z"/><path fill="none" stroke="${T}" stroke-width="6" d="M${x - 31},${y - 6} H${x + 31}"/><ellipse class="k4" fill="${M}" cx="${x}" cy="${y - 26}" rx="36" ry="9"/>`).join('')}
+      ${[[62, 470, -20], [104, 500, 25], [50, 520, 60]].map(([x, y, r]) => `<ellipse class="k4" fill="#8fa36a" transform="rotate(${r} ${x} ${y})" cx="${x}" cy="${y}" rx="20" ry="11"/>`).join('')}
     `),
   },
 

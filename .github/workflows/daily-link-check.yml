@@ -34,4 +34,4 @@ jobs:
         run: bash tools/rebuild_all.sh
       - name: Commit and push
         if: ${{ inputs.dry_run != true }}
-        run: bash tools/push_generated.sh "فحص الروابط اليومي - تحديث العروض المنتهية" data/offers.json sitemap.xml index.html offers
+        run: bash tools/push_generated.sh "فحص الروابط اليومي - تحديث العروض المنتهية" data/offers.json sitemap.xml index.html customs-calculator.html offers

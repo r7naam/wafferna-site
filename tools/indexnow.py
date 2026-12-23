@@ -13,7 +13,7 @@ import json, subprocess, sys, urllib.request, urllib.error
 HOST = "wafferna.com"
 KEY = "f24185cfc22d8279706172234f689ef7"
 SKIP = {"404.html", "amazon-picks.html", "c6d62f788f.html"}  # c6d62f788f.html = Petal Search verification
-HIDDEN = ("boba-bon/",)  # pages opened only by their link: never sent to search engines (see test_hidden_pages.py)
+HIDDEN = ("boba-bon/", "boba-bon.html")  # pages opened only by their link: never sent to search engines (see test_hidden_pages.py)
 LIMIT = 1000
 
 def changed(before, after):

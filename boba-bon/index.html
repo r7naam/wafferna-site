@@ -17,10 +17,10 @@
 <meta property="og:title" content="بوبا بون">
 <meta property="og:description" content="كل حساباتنا في مكان واحد">
 <meta property="og:url" content="https://wafferna.com/boba-bon/">
-<meta property="og:image" content="https://wafferna.com/boba-bon/share.jpg">
+<meta property="og:image" content="https://wafferna.com/boba-bon/share.jpg?v=4f9aa469">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="رول الكراميل ورول التشيز ورول التيراميسو مع شعار بوبا بون">
+<meta property="og:image:alt" content="ست لفّات قرفة بست نكهات مع شعار بوبا بون">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="messiri-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -66,7 +66,7 @@ svg{display:block}
 .hero h1 img{width:min(74vw,400px);height:auto}
 .tag{margin-top:8px;font:700 clamp(20px,5.7vw,30px)/1.5 Messiri,Tahoma,serif}
 .still{display:block;width:min(100%,640px);height:auto;margin:6px auto 0}
-.names{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,640px);margin:0 auto 20px;padding-inline:min(5.4%,34px);list-style:none;text-align:center;font:700 clamp(21px,5.8vw,30px)/1.5 Messiri,Tahoma,serif}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 4px;width:min(100%,640px);margin:4px auto 20px;padding-inline:min(3%,20px);list-style:none;text-align:center;white-space:nowrap;font:700 clamp(14px,4.3vw,28px)/1.6 Messiri,Tahoma,serif}
 .view,.steps,.dots,.cta,.pick,.sign{display:none}
 
 .go .still{display:none}
@@ -84,7 +84,10 @@ svg{display:block}
 .view img,.view canvas{position:absolute;inset:0;width:100%;height:100%}
 .view canvas{visibility:hidden;will-change:transform}
 /* بالنهاية تصطف النكهات جنب بعض فكل صورة تنقص من جنبها عشان ما تغطي اللي جنبها */
-.row .view canvas{clip-path:inset(0 5%)}
+.row .view canvas{clip-path:inset(13% 5% 0)}
+.menu .stage{cursor:pointer}
+.steps .all h2{font-size:calc(.8*var(--fs));white-space:nowrap}
+.all h2 br{display:none}
 .play .view img{visibility:hidden}
 .dust .view canvas{--m:calc((var(--hb) - var(--cy) - 4px)/var(--k,1) + var(--sz)/2);-webkit-mask-image:linear-gradient(transparent var(--m),#000 calc(var(--m) + .13*var(--sz)));mask-image:linear-gradient(transparent var(--m),#000 calc(var(--m) + .13*var(--sz)))}
 
@@ -97,22 +100,23 @@ svg{display:block}
 .go .dots{display:flex}
 .dots i{width:6px;height:6px;border-radius:50%;background:#B58A66;opacity:.55;transition:transform .25s,background .25s,opacity .25s}
 .dots i.now{transform:scale(1.75);background:#9C5D36;opacity:1}
-.fl p{max-width:calc(100vw - 218px)}
-/* النكهات: صورة مصغّرة لكل نكهة تنقل لها، وأسماؤها تحتها بالنهاية */
-.pick{position:absolute;z-index:3;inset-inline-end:16px;bottom:calc(20px + env(safe-area-inset-bottom));gap:4px;opacity:0;visibility:hidden}
+/* النكهات: تحت الكلام صورة مصغّرة لكل نكهة تنقل لها */
+.steps .fl p{bottom:calc(18px + var(--pk) + env(safe-area-inset-bottom));inset-inline:22px;max-width:none;line-height:1.35}
+.steps{--pk:clamp(48px,13.4vw,62px)}
+.pick{--pk:clamp(48px,13.4vw,62px);position:absolute;z-index:3;inset-inline:0;justify-content:center;bottom:calc(10px + env(safe-area-inset-bottom));gap:min(1.5vw,9px);opacity:0;visibility:hidden}
 .go .pick{display:flex}
-.pick button{display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pick img{display:block;width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 2px #FFFAF1,0 4px 9px -1px rgba(110,62,30,.45);transition:transform .25s,box-shadow .25s}
+.pick button{display:grid;place-items:center;width:var(--pk);height:var(--pk);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pick img{display:block;width:80%;height:80%;border-radius:50%;box-shadow:0 0 0 2px #FFFAF1,0 4px 9px -1px rgba(110,62,30,.45);transition:transform .25s,box-shadow .25s}
 .pick .now img{transform:scale(1.14);box-shadow:0 0 0 2px #FFFAF1,0 0 0 4.5px #9C5D36,0 5px 10px rgba(110,62,30,.4)}
 .pick button:focus-visible{outline:3px solid var(--ink);outline-offset:1px;border-radius:50%}
 .go .sign{display:block;position:absolute;z-index:2;top:0;left:50%;width:300px;height:auto;margin-left:-150px;transform-origin:50% 0;opacity:0;visibility:hidden;pointer-events:none;will-change:transform}
-.go .names{display:block;position:absolute;z-index:2;inset:0;width:auto;margin:0;padding:0;opacity:0;pointer-events:none;font-size:clamp(19px,5.2vw,30px);line-height:1.3}
-.go .names li{position:absolute;top:0;left:50%;width:160px;margin-left:-80px;will-change:transform}
+.go .names{display:block;position:absolute;z-index:2;inset:0;width:auto;margin:0;padding:0;opacity:0;pointer-events:none;line-height:1.3}
+.go .names li{position:absolute;top:0;left:50%;width:240px;margin-left:-120px;white-space:nowrap;transform-origin:50% 0;will-change:transform}
 .dark .steps{color:#FBEBD3}
 .dark .steps p{color:#F0D4B0}
 .dark .dots i.now{background:#F0B27A}
 .road{display:none}
-.go .road{display:block;height:840vh;height:840svh}
+.go .road{display:block;height:1185vh;height:1185svh}
 
 /* ---------- الحسابات ---------- */
 .acc{position:relative;z-index:3;background:var(--dough);text-align:center}
@@ -155,19 +159,20 @@ svg{display:block}
 .steps li:nth-child(even):not(.fl){align-items:flex-end}
 .steps h2,.steps p{position:static;width:max-content;max-width:33vw}
 .steps h2{font-size:clamp(34px,min(6.3vw,14vh),118px)}
-.steps p{max-width:27vw;margin-top:1.4vh;font-size:clamp(16px,1.55vw,23px)}
+.steps .all h2{font-size:clamp(34px,min(6.3vw,14vh),118px)}
+.all h2 br{display:inline}
+.steps p,.steps .fl p{max-width:27vw;margin-top:1.4vh;font-size:clamp(16px,1.55vw,23px)}
+.steps .fl p{margin-top:2.8vh}
 .steps b{font-size:clamp(44px,7vw,104px);inset-inline-end:auto;left:5vw;bottom:4vh}
 .steps li:nth-child(even) b{left:auto;right:5vw}
-.pick{inset-inline:6vw auto;bottom:7vh;gap:10px}
-.pick button{width:76px;height:76px}
-.pick img{width:62px;height:62px}
+.pick{--pk:clamp(48px,5vw,78px);inset-inline:6vw auto;bottom:7vh;gap:.45vw}
 .dots{inset-inline-end:1.7vw;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:14px}
 .in{max-width:1080px;padding-inline:4vw}
 .acc ul{grid-template-columns:repeat(3,1fr);gap:18px}
 .fin{margin-top:22px}
 }
 @media (min-aspect-ratio:11/10) and (max-width:980px){.a .sw{display:none}}
-@media (min-aspect-ratio:11/10) and (max-height:480px){.go .names{font-size:15px}.pick{bottom:3vh}.pick button{width:52px;height:52px}.pick img{width:42px;height:42px}}
+@media (min-aspect-ratio:11/10) and (max-height:480px){.pick{--pk:48px;bottom:3vh}}
 </style>
 </head>
 <body>
@@ -185,23 +190,27 @@ svg{display:block}
 <p class="tag">رول القرفة من العجينة لين النكهات</p>
 <div class="cta"><a class="btn" href="#acc">حساباتنا</a><p class="cue">أو انزل وشوف كيف تنعمل<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 10.5l6 6 6-6"/></svg></p></div>
 </div>
-<img class="still" src="end.webp" width="1200" height="508" alt="ثلاث لفّات قرفة وحدة بالكراميل ووحدة بالتشيز ووحدة بالتيراميسو" loading="lazy">
-<ul class="names" aria-label="النكهات"><li>كراميل</li><li>تشيز</li><li>تيراميسو</li></ul>
+<img class="still" src="end.webp?v=92d9a2e6" width="1200" height="750" alt="ست لفّات قرفة كراميل وتوت وليمون وشوكولاتة وتيراميسو وحليب محموس وشوكولاتة دبي" loading="lazy">
+<ul class="names" aria-label="النكهات"><li>كراميل</li><li>توت وليمون</li><li>شوكولاتة</li><li>تيراميسو</li><li>حليب محموس</li><li>شوكولاتة دبي</li></ul>
 <img class="sign" src="logo.webp" width="800" height="422" alt="">
-<div class="view" aria-hidden="true"><img src="start.webp" width="800" height="800" alt=""><canvas width="800" height="800"></canvas><canvas width="800" height="800"></canvas><canvas width="800" height="800"></canvas></div>
+<div class="view" aria-hidden="true"><img src="start.webp?v=76a223bf" width="800" height="800" alt=""><canvas width="800" height="800"></canvas><canvas width="800" height="800"></canvas><canvas width="800" height="800"></canvas><canvas width="800" height="800"></canvas><canvas width="800" height="800"></canvas><canvas width="800" height="800"></canvas></div>
 <ol class="steps">
 <li><h2>عجينة<br>طرية</h2><p>ورشّة طحين عشان ما تلصق</p><b aria-hidden="true">01</b></li>
 <li><h2>تنفرد<br>على راحتها</h2><p>رايح جاي لين تصير رقيقة ومتساوية</p><b aria-hidden="true">02</b></li>
 <li><h2>قرفة<br>وسكر</h2><p>على العجينة كلها ما نخلي زاوية</p><b aria-hidden="true">03</b></li>
 <li><h2>لفّة<br>ورا لفّة</h2><p>تنلف وبعدها تنقطع حبّات</p><b aria-hidden="true">04</b></li>
 <li><h2>الزين<br>ياخذ وقته</h2><p>بالفرن لين تنتفخ وتتحمّر</p><b aria-hidden="true">05</b></li>
-<li><h2>وآخرها<br>النكهات</h2><p>كراميل وتشيز وتيراميسو</p><b aria-hidden="true">06</b></li>
+<li><h2>وآخرها<br>النكهات</h2><p>ست نكهات تنسكب قدامك</p><b aria-hidden="true">06</b></li>
 <li class="fl"><h2>رول<br>الكراميل</h2><p>يسيح على اللفّة ويلمع</p></li>
-<li class="fl"><h2>رول<br>التشيز</h2><p>كريمة تشيز تغطي كل لفّة</p></li>
+<li class="fl"><h2>رول التوت<br>والليمون</h2><p>حلاوة التوت وحموضة الليمون</p></li>
+<li class="fl"><h2>رول<br>الشوكولاتة</h2><p>شوكولاتة فوق شوكولاتة</p></li>
 <li class="fl"><h2>رول<br>التيراميسو</h2><p>كريمة وقهوة وكاكاو</p></li>
+<li class="fl"><h2>رول الحليب<br>المحموس</h2><p>حليب يتحمّص لين يصير ذهبي</p></li>
+<li class="fl"><h2>شوكولاتة<br>دبي</h2><p>فستق وكنافة وشوكولاتة</p></li>
+<li class="all"><h2>نكهاتنا <br>الست</h2></li>
 </ol>
 <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="pick" role="group" aria-label="اختر النكهة"><button type="button" aria-label="كراميل"><img src="t1.webp" width="112" height="112" alt=""></button><button type="button" aria-label="تشيز"><img src="t2.webp" width="112" height="112" alt=""></button><button type="button" aria-label="تيراميسو"><img src="t3.webp" width="112" height="112" alt=""></button></div>
+<div class="pick" role="group" aria-label="اختر النكهة"><button type="button" aria-label="كراميل"><img src="t1.webp?v=0db2eebd" width="112" height="112" alt=""></button><button type="button" aria-label="توت وليمون"><img src="t2.webp?v=59e364e9" width="112" height="112" alt=""></button><button type="button" aria-label="شوكولاتة"><img src="t3.webp?v=ae022f6d" width="112" height="112" alt=""></button><button type="button" aria-label="تيراميسو"><img src="t4.webp?v=4dedfed5" width="112" height="112" alt=""></button><button type="button" aria-label="حليب محموس"><img src="t5.webp?v=13ad5cc2" width="112" height="112" alt=""></button><button type="button" aria-label="شوكولاتة دبي"><img src="t6.webp?v=642415bd" width="112" height="112" alt=""></button></div>
 </section>
 <div class="road"></div>
 <section class="acc" id="acc">
@@ -222,14 +231,14 @@ svg{display:block}
 "use strict";
 var D=document,H=D.documentElement;if(H.className!=="go")return;
 var $=function(s){return D.querySelector(s)},stage=$(".stage"),hero=$(".hero"),view=$(".view"),cvs=[].slice.call(D.querySelectorAll(".view canvas")),acc=$(".acc"),tag=$(".tag"),cta=$(".cta"),steps=[].slice.call(D.querySelectorAll(".steps li")),dots=[].slice.call(D.querySelectorAll(".dots i")),theme=$("meta[name=theme-color]"),names=$(".names"),name=[].slice.call(names.children),sign=$(".sign"),pickEl=$(".pick"),btn=[].slice.call(pickEl.children),dotEl=$(".dots"),cx=cvs.map(function(c){return c.getContext("2d",{alpha:false})});
-/* أول لقطة بكل خانة: الخانة الأولى فيها القصة كلها لين الكراميل، وبعدها خانة لكل نكهة (نكهة جديدة = رقم زيادة هنا وصورة وزر وسطر كلام) */
-var CUT=[0,166,186,212],SL=10,KN=CUT.length-1;
-/* الخط الزمني: اللقطات ورا بعض، وبين كل نكهة والثانية SL خطوات تتحرك فيها الصورتين على الجنب */
-var END=CUT[KN]-1+SL*(KN-1);
+/* أول لقطة بكل خانة: الخانة الأولى فيها القصة كلها لين الكراميل، وبعدها خانة لكل نكهة بترتيبها (نكهة جديدة = رقم زيادة هنا وصورة وزر واسم وسطر كلام) */
+var CUT=[0,166,190,214,240,264,292],SL=10,KN=CUT.length-1;
+/* الخط الزمني: اللقطات ورا بعض، وبين كل نكهة والثانية SL خطوات تتحرك فيها الصورتين على الجنب، وبآخرها ALL خطوة ترجع فيها الصورة ورا لين تبان النكهات كلها */
+var END=CUT[KN]-1+SL*(KN-1),ALL=24;
 /* كم شاشة سكرول توصل لأي خطوة */
-var MAP=[[0,0],[.3,0],[.95,13],[1.95,47],[2.75,67],[3.8,102],[4.95,135],[5.35,141],[6.12,165],[6.46,176],[7.04,195],[7.38,206],[8.1,END],[12,END]];
-/* متى يظهر كلام كل خطوة ومتى يختفي */
-var SAY=[[1.5,10],[17,43],[50,65],[72,100],[114.5,129],[132.6,143.5],[147.5,164.5],[173,194.5],[203,999]],ACT=[0,14,48,68,106,136],STOP=[6.1,7.02,8.2];
+var MAP=[[0,0],[.3,0],[.95,13],[1.95,47],[2.75,67],[3.8,102],[4.95,135],[5.35,141],[6.12,165],[6.42,176],[7.04,199],[7.34,210],[7.96,233],[8.26,244],[8.92,269],[9.22,280],[9.84,303],[10.14,314],[10.86,END],[10.98,END],[11.55,END+ALL],[99,END+ALL]];
+/* متى يظهر كلام كل خطوة ومتى يختفي، ووين يوقف كل زر نكهة */
+var SAY=[[1.5,10],[17,43],[50,65],[72,100],[114.5,129],[132.6,143.5],[147.5,164.5],[173,198.5],[207,232.5],[241,268.5],[277,302.5],[311,END+1],[END+20.5,9e3]],ACT=[0,14,48,68,106,136],STOP=[6.1,7.02,7.94,8.9,9.82,10.92];
 var N=CUT[KN],cur=0,to=0,head=null,buf=null,base=0,got=0,seq=[],q=0,ready=[],maps={},busy={},nbusy=0,shown=-1,key=[],raf=0,last=0,G={},dark=false,act=-1,dead=0,bad=0,bob=0,ph=0;
 var mix=function(a,b,t){return a+(b-a)*t},cl=function(x){return x<0?0:x>1?1:x},ss=function(a,b,x){x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 
@@ -237,27 +246,38 @@ function measure(){
   var s=stage.getBoundingClientRect(),o=view.style.transform,wide=innerWidth/innerHeight>=1.1;view.style.transform="none";
   var v=view.getBoundingClientRect();view.style.transform=o;var ht=hero.style.transform;hero.style.transform="none";
   var a=tag.getBoundingClientRect().bottom-s.top,b=cta.getBoundingClientRect().top-s.top;hero.style.transform=ht;
-  G={h:s.height,w:s.width,z:v.width,cy:v.top-s.top+v.height/2,wide:wide,css:G.css};
+  G={h:s.height,w:s.width,z:v.width,cy:v.top-s.top+v.height/2,wide:wide,css:G.css,all:G.all,end:G.end};
   /* المسافة بين نكهة ونكهة وقت الانتقال */
   G.gap=wide?1.06*v.width:Math.max(v.width,(G.w+v.width)/2);
   /* جوال قصير: المشهد يتصغّر عشان العنوان، فنكبّره بأول ثلاث خطوات لين يعبّي عرض الشاشة */
   G.k=wide?1:Math.max(1,1.04*G.w/G.z);view.style.setProperty("--k",G.k.toFixed(3));
-  /* آخر الصفحة: حجم صف النكهات، والشعار فوقه لو بقى فراغ يكفيه */
-  var lab=name[0].offsetHeight+14,last=innerHeight-acc.offsetHeight,row=(.9*(KN-1)+.875)*G.z,fit=function(l){return Math.min(1,G.w*(wide?.9:.985)/row,(last-l-8)/(.85*G.z))},r=fit(lab),free;
-  /* شاشة قصيرة جداً: الصحون أهم من أسمائها */
-  G.nm=.9*G.z*r>=80;if(!G.nm)r=fit(lab=6);free=last-lab-.85*G.z*r-14;
-  G.lab=lab;G.row=r;G.last=last;G.er=Math.max(1,Math.min(.42*G.h,.92*(G.h-last)));G.sign=free>58&&last<G.h*.62?Math.min(free,190)/160:0;G.signY=14+Math.max(0,(free-Math.min(free,190))/2);
+  /* صف النكهات أو شبكتها: c أعمدة داخل عرض W وارتفاع T، وتحت كل نكهة اسمها لو nm */
+  var grid=function(c,W,T,nm,gp,x){
+    var n=Math.ceil(KN/c),f=0,l=gp,k=0,i,g={x:[],u:[]};
+    for(i=0;i<6;i++){k=Math.max(.02,Math.min(.96,W/((.9*(c-1)+.875)*G.z),(T/n-l)/(.85*G.z)));g.w=Math.max(.9*G.z*k,Math.min(W/c,1.1*G.z*k));if(!nm)break;f=Math.max(13,Math.min(wide?30:27,.148*G.z*k,g.w/7.1));l=f*1.3+gp}
+    g.s=k;g.f=f;g.l=l;g.t=n*(.85*G.z*k+l);
+    for(i=0;i<KN;i++){var q=i/c|0,m=Math.min(c,KN-q*c);g.x[i]=x+((m-1)/2-i%c)*g.w;g.u[i]=(n-1-q)*(.85*G.z*k+l)}
+    return g};
+  /* كل النكهات بشاشة وحدة: نجرّب عمودين وثلاثة وستة وناخذ الأكبر */
+  var hl=steps[steps.length-1].firstElementChild,t0=wide?66:hl.offsetTop+hl.offsetHeight+2,T=G.h-t0-(wide?20:12),M=null;
+  [3,2,6].forEach(function(c){var g=grid(c,G.w*(wide?.56:.97),T,1,wide?8:5,wide?-.19*G.w:0);if(!M||g.s>M.s*1.02)M=g});
+  M.b=t0+(T+M.t)/2;M.y=M.u.map(function(u){return M.b-u-M.l-.487*G.z*M.s});G.menu=M;
+  /* آخر الصفحة: النكهات تصطف صف واحد فوق الحسابات، والشعار فوقها لو بقى فراغ يكفيه، ولو الصف صغير ينشال الاسم */
+  var last=innerHeight-acc.offsetHeight,B=grid(KN,G.w*(wide?.9:.97),last-8,1,wide?12:6,0),free;B.nm=.9*G.z*B.s>=92;
+  if(!B.nm){B=grid(KN,G.w*(wide?.9:.97),last-8,0,6,0);B.nm=false}
+  G.shelf=B;free=last-B.t-14;names.style.fontSize=M.f.toFixed(1)+"px";
+  G.last=last;G.er=Math.max(1,Math.min(.42*G.h,.92*(G.h-last)));G.sign=free>58&&last<G.h*.62?Math.min(free,190)/160:0;G.signY=14+Math.max(0,(free-Math.min(free,190))/2);
   /* أول شاشة: العجينة تاخذ الفراغ بين الشعار والزر */
   if(wide){G.h0={s:1,y:0,x:-.195*G.w}}
   else{var k=Math.min(1,(b-a-6)/(.80*G.z));G.h0={s:k,y:a+4+(b-a-6-.80*G.z*k)/2+(.5-.045)*G.z*k-G.cy,x:0}}
 }
-function frameAt(u){for(var i=1;i<MAP.length;i++)if(u<=MAP[i][0]){var a=MAP[i-1],b=MAP[i];return mix(a[1],b[1],(u-a[0])/(b[0]-a[0]))}return END}
+function frameAt(u){for(var i=1;i<MAP.length;i++)if(u<=MAP[i][0]){var a=MAP[i-1],b=MAP[i];return mix(a[1],b[1],(u-a[0])/(b[0]-a[0]))}return END+ALL}
 /* الخطوة v: أي خانة، وأي لقطة فيها، وكم باقي من الانتقال للخانة اللي بعدها */
 function where(v){for(var i=0,o=0;i<KN-1;i++){var e=CUT[i+1]-1+o;if(v<=e)return[i,Math.max(0,v-o),0];if(v<e+SL+1)return[i,CUT[i+1]-1,(v-e)/(SL+1)];o+=SL}return[i,Math.min(v-o,N-1),0]}
 
 /* ---------- تحميل اللقطات بالتدريج: أول شي لقطات متباعدة، وبعدها اللي بينها ---------- */
 function load(){
-  fetch("story.bin?v=19c4c182").then(function(r){
+  fetch("story.bin?v=7990598d").then(function(r){
     if(!r.ok||!r.body)throw 0;var rd=r.body.getReader(),pre=[],plen=0;
     var add=function(c){
       if(!buf){pre.push(c);plen+=c.length;if(plen<4)return;var t=new Uint8Array(plen),p=0;pre.forEach(function(x){t.set(x,p);p+=x.length});
@@ -273,9 +293,9 @@ function load(){
 function flat(){if(dead)return;dead=1;H.className="";H.style.backgroundColor=hero.style.cssText=names.style.cssText=sign.style.cssText="";name.forEach(function(e){e.style.cssText=""})}
 function decode(){
   if(!head)return;var p=where(cur),c=Math.round(p[1]),n=Math.round(where(to)[1]),dir=n<c?-1:1,near=[],keep={},k;
-  var want=function(i){if(ready[i]&&!maps[i]&&!busy[i]&&near.indexOf(i)<0)near.push(i)},pin=function(i,s){if(key[s]!==i+"/0"){keep[i]=1;want(i)}};
+  var want=function(i){if(ready[i]&&!maps[i]&&!busy[i]&&near.indexOf(i)<0)near.push(i)},pin=function(i,s){if(key[s]!==i+"/0/800"){keep[i]=1;want(i)}};
   if(p[2])pin(CUT[p[0]+1],p[0]+1);
-  if(G.end)for(k=0;k<KN;k++)pin(CUT[k+1]-1,k);
+  if(G.all)for(k=0;k<KN;k++){keep[CUT[k+1]-1]=1;want(CUT[k+1]-1)}
   for(k=0;k<=11&&near.length<4;k++)[c+dir*k,c-dir*Math.min(k,5)].forEach(function(i){if(i>=0&&i<N)want(i)});
   if(c<2)for(var x=N;x<head.f.length;x++)want(x);
   if(!near.length&&!nbusy&&!pick(c,p[0]))for(var j=1;j<N&&!near.length;j++)[c-j,c+j].forEach(function(i){if(i>=CUT[p[0]]&&i<CUT[p[0]+1])want(i)});
@@ -285,51 +305,67 @@ function decode(){
 }
 /* أقرب لقطة جاهزة من نفس الخانة (الجواب زايد واحد، وصفر يعني ما فيه) */
 function pick(i,s){var lo=CUT[s],hi=CUT[s+1]-1;for(var j=0;j<N;j++){if(i-j>=lo&&maps[i-j])return i-j+1;if(i+j<=hi&&maps[i+j])return i+j+1}return 0}
-/* يرسم بالخانة s اللقطة a ممزوجة مع b */
-function put(s,a,b,f,near){
-  if(f<.03&&key[s]===a+"/0")return a;
-  var i=maps[a]?a:pick(near,s)-1;if(i<0)return-1;if(i!==a||!maps[b]||f<.03)f=0;var k=i+"/"+(f*20|0),x=cx[s];
-  if(k!==key[s]){x.globalAlpha=1;x.drawImage(maps[i],0,0,800,800);if(f){x.globalAlpha=f;x.drawImage(maps[b],0,0,800,800)}key[s]=k}
+/* يرسم بالخانة s اللقطة a ممزوجة مع b، بمقاس z (المقاس الصغير للصور الصغيرة عشان تطلع ناعمة) */
+function put(s,a,b,f,near,z){
+  if(f<.03&&key[s]===a+"/0/"+z)return a;
+  if(!maps[a]&&key[s]&&key[s].indexOf(a+"/0/")===0)return a;
+  var i=maps[a]?a:pick(near,s)-1;if(i<0)return-1;if(i!==a||!maps[b]||f<.03)f=0;var k=i+"/"+(f*20|0)+"/"+z,x=cx[s];
+  if(k!==key[s]){if(cvs[s].width!==z){cvs[s].width=cvs[s].height=z;x.imageSmoothingQuality="high"}x.globalAlpha=1;x.drawImage(maps[i],0,0,z,z);if(f){x.globalAlpha=f;x.drawImage(maps[b],0,0,z,z)}key[s]=k}
   return i}
 function draw(){
   if(!head)return;var p=where(cur),s=p[0],a=Math.floor(p[1]),f=p[1]-a,b=Math.min(a+1,CUT[s+1]-1),n=Math.round(p[1]),j;
   if(cur<.02&&bob>.01){j=Math.floor(bob);a=j?N-1+j:0;b=Math.min(N+j,head.f.length-1);f=bob-j;n=0}
-  if(p[2])put(s+1,CUT[s+1],CUT[s+1],0,CUT[s+1]);
-  if(G.end)for(j=0;j<KN;j++)if(j!==s)put(j,CUT[j+1]-1,CUT[j+1]-1,0,CUT[j+1]-1);
-  var i=put(s,a,b,f,n);if(i<0)return;if(i!==a)f=0;
+  if(p[2])put(s+1,CUT[s+1],CUT[s+1],0,CUT[s+1],800);
+  if(G.all)for(j=0;j<KN;j++)if(j!==s)put(j,CUT[j+1]-1,CUT[j+1]-1,0,CUT[j+1]-1,G.q);
+  var i=put(s,a,b,f,n,G.all?G.q:800);if(i<0)return;if(i!==a)f=0;
   if(shown<0)H.classList.add("play");shown=i;
   var q=head.bg[i],r=head.bg[b],col=[0,1,2].map(function(k){return Math.round(f?mix(q[k],r[k],f):q[k])}),css="rgb("+col+")",dk=col[0]*.3+col[1]*.6+col[2]*.1<112;
   if(css!==G.css){G.css=css;H.style.backgroundColor=css;theme.content=css}
   if(dk!==dark){dark=dk;H.classList.toggle("dark",dk)}
 }
 function lay(){
-  var u=scrollY/G.h,at=acc.getBoundingClientRect().top,h=1-ss(.03,.3,u),z=G.z,x=0,y=0,s=1,out=cl((G.h-at)/Math.min(G.h*.16,G.er*.28)),e=ss(0,1,(G.h-at)/G.er),p=where(cur),pos=p[0]+ss(0,1,p[2]),gap=mix(G.gap,.9*z,e),j;
+  var u=scrollY/G.h,at=acc.getBoundingClientRect().top,h=1-ss(.03,.3,u),z=G.z,x=0,y=0,s=1,out=cl((G.h-at)/Math.min(G.h*.16,G.er*.28)),e=cl((G.h-at)/G.er),p=where(cur),pos=p[0]+ss(0,1,p[2]),m=ss(END,END+ALL,cur),A=G.menu,B=G.shelf,j,d,op;
   hero.style.opacity=h;hero.style.visibility=h?"":"hidden";hero.style.transform="translateY("+(-46*(1-h))+"px)";
-  steps.forEach(function(c,i){var a=SAY[i][0],b=SAY[i][1],v=ss(a,a+3.2,cur)*(1-ss(b,b+3.2,cur))*(1-h)*(1-out),m=cur<(a+b)/2?1:-1;
+  steps.forEach(function(c,i){var a=SAY[i][0],b=SAY[i][1],v=ss(a,a+3.2,cur)*(1-ss(b,b+3.2,cur))*(1-h)*(i>KN+5?cl(1-2*out):1-out),m=cur<(a+b)/2?1:-1;
     if(c._v!==v){c._v=v;c.style.opacity=v;c.style.transform="translateY("+(1-v)*26*m+"px)"}});
   if(G.wide){var side=0;ACT.forEach(function(f,i){side=mix(side,(i%2?1:-1)*.145,ss(f-4,f+5,cur))});side=mix(side,-.145,ss(140,149,cur));x=side*G.w}
   s=mix(G.k,1,ss(68,80,cur));x=mix(x,G.h0.x,h);y=mix(0,G.h0.y,h);s=mix(s,G.h0.s,h);
-  /* النهاية: الصورة ترجع ورا لين تبان النكهات كلها جنب بعض فوق الحسابات */
-  if(G.end){s=Math.max(.2,Math.min(mix(1,Math.max(G.row,.2),e),(at-G.lab-8)/(.85*z)));y=Math.min(G.cy,at-G.lab-.487*z*s)-G.cy;x*=1-e;pos=mix(pos,(KN-1)/2,e)}
-  view.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0) scale("+s.toFixed(4)+")";
-  for(j=0;j<KN;j++){var d=(pos-j)*gap,op=mix(1-ss(.4,1,Math.abs(pos-j)),1,e);cvs[j].style.opacity=op;cvs[j].style.transform=d?"translateX("+d.toFixed(1)+"px)":"none";cvs[j].style.visibility=op&&key[j]&&Math.abs(d*s+x)<(G.w+z*s)/2?"visible":"hidden";
-    if(G.end)name[j].style.transform="translate("+(d*s+x).toFixed(1)+"px,"+(G.cy+y+.487*z*s+1).toFixed(1)+"px)"}
-  names.style.opacity=G.nm?ss(.55,1,e):0;
-  var sg=G.sign?ss(.35,0,(at-G.last)/G.h):0;sign.style.opacity=sg;sign.style.visibility=sg?"visible":"hidden";sign.style.transform="translateY("+(G.signY-(1-sg)*24).toFixed(1)+"px) scale("+G.sign.toFixed(3)+")";
+  if(!G.all){
+    view.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0) scale("+s.toFixed(4)+")";
+    for(j=0;j<KN;j++){d=(pos-j)*G.gap;op=1-ss(.4,1,Math.abs(pos-j));show(j,op,Math.abs(d*s+x)<(G.w+z*s)/2,d?"translateX("+d.toFixed(1)+"px)":"none")}
+    names.style.opacity=0
+  }else{
+    /* النهاية: الصورة ترجع ورا من آخر نكهة لين تبان كلها، وإذا طلعت الحسابات تصغر النكهات وتصطف فوقها */
+    var L=KN-1,S1=Math.pow(A.s,m),t=(1-S1)/(1-A.s),q=ss(0,.55,e),ex=ss(.08,.62,e),ey=ss(.5,.96,e),S=mix(S1,B.s,q),l=mix(A.l,B.l,q),k=mix(1,B.nm?B.f/A.f:.6,q),X0=mix(x,A.x[L],t),bt=Math.min(mix(G.cy,A.y[L],t)+.487*z*S1+A.l,at-2);
+    view.style.transform="none";
+    for(j=0;j<KN;j++){
+      var X=mix(X0+(A.x[j]-A.x[L])/A.s*S1,B.x[j],ex),Y=bt-mix(A.u[j]/A.s*S1,B.u[j],ey)-l-.487*z*S;
+      show(j,j===L?1:ss(.3,.82,m),1,"translate3d("+X.toFixed(1)+"px,"+(Y-G.cy).toFixed(1)+"px,0) scale("+S.toFixed(4)+")");
+      name[j].style.transform="translate("+X.toFixed(1)+"px,"+(Y+.487*z*S+1).toFixed(1)+"px) scale("+k.toFixed(3)+")"}
+    names.style.opacity=ss(.72,1,m)*(B.nm?1:1-ss(0,.3,e))
+  }
+  var sg=G.sign?ss(.35,0,(at-G.last)/G.h)*ss(.72,1,e):0;sign.style.opacity=sg;sign.style.visibility=sg?"visible":"hidden";sign.style.transform="translateY("+(G.signY-(1-sg)*24).toFixed(1)+"px) scale("+G.sign.toFixed(3)+")";
   var n=-1;ACT.forEach(function(f,i){if(cur>=f-.5)n=i});if(h>.5)n=-1;if(n!==act){act=n;H.classList.toggle("dust",n===2);dots.forEach(function(d,i){d.className=i===n?"now":""})}
-  var w=ss(146.3,149.8,cur)*(1-out)*(G.wide?1-ss(0,.25,p[2])*ss(1,.75,p[2]):1),on=w>.02?Math.round(pos):-1;pickEl.style.opacity=w;pickEl.style.visibility=on<0?"hidden":"visible";if(on!==G.on){G.on=on;btn.forEach(function(c,i){c.className=i===on?"now":"";if(i===on)c.setAttribute("aria-current","true");else c.removeAttribute("aria-current")})}
-  H.classList.toggle("row",!!G.end);H.classList.toggle("on",h<.4);H.classList.toggle("end",at<G.h*.62);dotEl.style.opacity=(1-h)*(1-out);
+  var w=ss(146.3,149.8,cur)*(1-out)*(1-ss(END+1,END+6,cur))*(G.wide?1-ss(0,.25,p[2])*ss(1,.75,p[2]):1),on=w>.02?Math.round(pos):-1;pickEl.style.opacity=w;pickEl.style.visibility=on<0?"hidden":"visible";if(on!==G.on){G.on=on;btn.forEach(function(c,i){c.className=i===on?"now":"";if(i===on)c.setAttribute("aria-current","true");else c.removeAttribute("aria-current")})}
+  H.classList.toggle("row",!!G.all);H.classList.toggle("menu",G.all&&m>.95&&!e);H.classList.toggle("on",h<.4);H.classList.toggle("end",at<G.h*.62);dotEl.style.opacity=(1-h)*(1-out)*(1-(G.wide?m:ss(143,147,cur)));
 }
+function show(j,op,vis,tr){var c=cvs[j].style;c.opacity=op;c.transform=tr;c.visibility=op&&key[j]&&vis?"visible":"hidden"}
 function tick(now){
   raf=0;if(dead)return;var dt=Math.min(64,now-(last||now-16));last=now;var u=scrollY/G.h,idle=u<.02&&head&&head.f.length>N&&maps[head.f.length-1];
   /* أول شاشة: العجينة تطلع وتنزل بخفة وهي معلّقة */
   ph=idle?ph+dt/950:0;bob+=((idle?3.5-3.5*Math.cos(ph):0)-bob)*(1-Math.exp(-dt/110));if(!idle&&bob<.02)bob=0;
-  to=frameAt(u);if(!where(to)[2])to=Math.round(to);
-  cur+=(to-cur)*(1-Math.exp(-dt/95));if(Math.abs(to-cur)<.02||G.end&&cur<CUT[KN-1]+SL*(KN-1))cur=to;
-  G.end=acc.getBoundingClientRect().top<G.h;decode();draw();lay();if(idle||bob||cur!==to||nbusy)kick();else last=0
+  to=frameAt(u);if(to<=END&&!where(to)[2])to=Math.round(to);
+  cur+=(to-cur)*(1-Math.exp(-dt/95));if(Math.abs(to-cur)<.02)cur=to;
+  var e=(G.h-acc.getBoundingClientRect().top)/G.er;G.end=e>0;if(G.end&&cur<END)cur=to;G.all=cur>END;
+  /* مقاس رسم كل نكهة وقت ما تكون كلها على الشاشة: نفس نقاط الشاشة بالضبط */
+  G.q=cur<END+ALL?800:Math.max(96,Math.min(800,Math.round((e<.55?G.menu.s:G.shelf.s)*G.z*Math.min(devicePixelRatio||1,3))));
+  decode();draw();lay();if(idle||bob||cur!==to||nbusy)kick();else last=0
 }
 function kick(){if(!raf)raf=requestAnimationFrame(tick)}
-btn.forEach(function(e,i){e.onclick=function(){scrollTo({top:STOP[i]*G.h,behavior:"smooth"})}});
+var go=function(i){scrollTo({top:STOP[i]*G.h,behavior:"smooth"})};
+btn.forEach(function(e,i){e.onclick=function(){go(i)}});
+/* وقت ما تكون النكهات كلها على الشاشة: الضغط على أي وحدة يرجّعك لها */
+stage.onclick=function(v){if(!H.classList.contains("menu"))return;var A=G.menu,b=-1,q=.62*A.w;A.x.forEach(function(x,j){var d=Math.hypot(v.clientX-G.w/2-x,v.clientY-A.y[j]);if(d<q){q=d;b=j}});if(b>=0)go(b)};
 measure();cur=to=Math.round(frameAt(scrollY/G.h));lay();load();
 addEventListener("scroll",kick,{passive:true});addEventListener("resize",function(){measure();kick()});addEventListener("load",function(){measure();kick()});
 if(D.fonts)D.fonts.ready.then(function(){measure();kick()});

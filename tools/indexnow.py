@@ -13,6 +13,7 @@ import json, subprocess, sys, urllib.request, urllib.error
 HOST = "wafferna.com"
 KEY = "f24185cfc22d8279706172234f689ef7"
 SKIP = {"404.html", "amazon-picks.html", "c6d62f788f.html"}  # c6d62f788f.html = Petal Search verification
+HIDDEN = ("boba-bon/", "boba-bon.html")  # pages opened only by their link: never sent to search engines (see test_hidden_pages.py)
 LIMIT = 1000
 
 def changed(before, after):
@@ -35,7 +36,7 @@ def pick(files):
         name = path.rsplit("/", 1)[-1]
         if not path.endswith(".html") or name in SKIP or name.startswith(("google", "yandex", "naver")):
             continue
-        if path.startswith(".") or path.startswith("tools/"):
+        if path.startswith(".") or path.startswith("tools/") or path.startswith(HIDDEN):
             continue
         if path.startswith("offers/"):  # sent by the server's indexnow_submit.py
             continue

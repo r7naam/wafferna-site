@@ -139,6 +139,15 @@ _STORE_ADD = _STORE_AT + '<li><a href="/aliexpress-saudi-guide.html">دليل ع
 _AMZ_AT = '<li><a href="/aliexpress-saudi-guide.html">دليل علي إكسبرس</a></li>'
 _AMZ_ADD = _AMZ_AT + '<li><a href="/amazon-saudi-guide.html">دليل أمازون</a></li>'
 
+# Dec 2026: the 2027 electricity and water calculators had 7-9 internal links while the ended White Friday page had 474
+# (Search Console: both calculators went from 0 to about 155 impressions a day in two days). Season link: change it here.
+_BILLS_AT = '<li><a href="/shipment-tracking.html">تتبع الشحنات</a></li></ul>'
+_BILLS_ADD = ('<li><a href="/shipment-tracking.html">تتبع الشحنات</a></li>'
+              '<li><a href="/electricity-bill-2027-saudi.html">حاسبة فاتورة الكهرباء 2027</a></li>'
+              '<li><a href="/water-bill-2027-saudi.html">حاسبة فاتورة المياه 2027</a></li></ul>')
+_SEASON_OLD = '<li><a href="/white-friday-11-11-2026.html">الجمعة البيضاء و11.11</a></li>'
+_SEASON_NEW = '<li><a href="/ramadan-offers-2027.html">عروض رمضان 2027</a></li>'
+
 def add_hub_links(t):
     if 'href="/tools.html">كل الأدوات' not in t:
         t = t.replace(_TOOLS_AT, _TOOLS_ADD, 1)
@@ -148,7 +157,8 @@ def add_hub_links(t):
         t = t.replace(_STORE_AT, _STORE_ADD, 1)
     if 'href="/amazon-saudi-guide.html">دليل أمازون' not in t:  # Amazon store hub (Dec 2026), after the AliExpress one
         t = t.replace(_AMZ_AT, _AMZ_ADD, 1)
-    return t
+    t = t.replace(_BILLS_AT, _BILLS_ADD, 1)  # the closing </ul> keeps it idempotent
+    return t.replace(_SEASON_OLD, _SEASON_NEW, 1)
 
 def fmt_price(v):
     """1899.0 -> '1899', 87.3 -> '87.30', 375.34 -> '375.34' (whole numbers without decimals, fractions with 2)."""

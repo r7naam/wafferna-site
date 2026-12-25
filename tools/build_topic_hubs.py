@@ -90,7 +90,7 @@ HUBS = [
     "title": "الحماية من الاحتيال والخصم الوهمي أونلاين | Wafferna",
     "h1": "الحماية من الاحتيال والخصم الوهمي عند التسوق أونلاين",
     "desc": "اكشف المتجر الوهمي والرابط المزيف ورسائل الشحن الاحتيالية والتقييمات المدفوعة والخصم المضخّم قبل ما تدفع، بأدلة وفيديوهات قصيرة بخطوات عملية.",
-    "cover": "fake-stores-cardboard", "updated": ("2026-12-20", "20 ديسمبر 2026"),
+    "cover": "fake-stores-cardboard", "updated": ("2026-12-26", "26 ديسمبر 2026"),
     "lead": "أغلب الخسائر في التسوق أونلاين ما تجي من منتج سيئ، بل من متجر غير حقيقي، أو رابط مزيف، أو خصم محسوب من سعر مرفوع. المحتال يعتمد على الاستعجال، فهذا الدليل يعطيك فحوصات قصيرة تسويها في دقائق قبل أي دفع.",
     "steps": [
       "متجر ما تعرفه؟ <a href=\"fake-stores.html\">تحقق منه</a> قبل الدفع، من بياناته الرسمية إلى طرق الدفع اللي يقبلها. أو جاوب على 12 سؤال في <a href=\"store-trust-check.html\">أداة فحص المتجر</a> وتطلع لك النتيجة فوراً.",
@@ -102,7 +102,7 @@ HUBS = [
     ],
     "groups": [
       ("الأدلة", ["fake-stores", "store-trust-check", "aliexpress-trusted-saudi", "temu-saudi", "trendyol-saudi", "shein-saudi", "fake-reviews", "real-discount"]),
-      ("فيديوهات: متجر ورابط ورسالة", ["video-trusted-store", "video-new-store-5-checks", "video-fake-link-check", "video-fake-shipping-sms", "video-fake-cleaning-companies", "video-fake-reviews-amazon"]),
+      ("فيديوهات: متجر ورابط ورسالة", ["video-trusted-store", "video-new-store-5-checks", "video-fake-link-check", "video-fake-shipping-sms", "video-fake-complaint-site", "video-fake-cleaning-companies", "video-fake-reviews-amazon"]),
       ("فيديوهات: حيل الأسعار", ["video-free-delivery-apps", "video-price-history", "video-dark-patterns", "video-personalized-pricing", "video-store-tricks", "video-printer-ink-cost"]),
       ("فيديوهات: فخاخ العروض", ["video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
     ],
@@ -121,7 +121,7 @@ HUBS = [
     "title": "الدفع الآمن والتقسيط والاشتراكات أونلاين | Wafferna",
     "h1": "الدفع الآمن والتقسيط: قبل ما تضغط «ادفع»",
     "desc": "احمِ بطاقتك عند الشراء أونلاين، واحسب مجموع أقساط تابي وتمارا قبل ما تقسّط، وتجنّب الخصم التلقائي بعد التجربة المجانية، مع فحوصات سريعة قبل الدفع.",
-    "cover": "safe-payment", "updated": ("2026-12-20", "20 ديسمبر 2026"),
+    "cover": "safe-payment", "updated": ("2026-12-26", "26 ديسمبر 2026"),
     "lead": "لحظة الدفع هي آخر فرصة توقف فيها الخطأ: بطاقة تنحفظ في موقع غير آمن، أو قسط صغير ينضاف لأقساط ثانية، أو تجربة مجانية تتحول لاشتراك. هذا الدليل يجمع الفحوصات اللي تسويها في هذي اللحظة.",
     "steps": [
       "قبل إدخال البطاقة: راجع قواعد <a href=\"safe-payment.html\">الدفع الآمن</a>، ولا تعطِ رمز التحقق (OTP) لأي أحد.",
@@ -132,10 +132,10 @@ HUBS = [
     ],
     "groups": [
       ("الأدلة", ["safe-payment", "aliexpress-order-payment-saudi", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"]),
-      ("فيديوهات: قرار الشراء", ["video-midyear-break-flights", "video-phone-storage", "video-before-you-pay", "video-24h-rule", "video-impulse-buying"]),
+      ("فيديوهات: قرار الشراء", ["video-big-size-unit-price", "video-oil-change-interval", "video-midyear-break-flights", "video-phone-storage", "video-before-you-pay", "video-24h-rule", "video-impulse-buying"]),
       ("فيديوهات: الراتب والميزانية", ["video-where-salary-went", "video-ramadan-budget"]),
-      ("فيديوهات: الخصم من حسابك والاشتراكات", ["video-subscription-rotation", "video-gym-annual-vs-monthly", "video-charged-no-order", "video-amazon-prime-price", "video-bank-card-extra-discount"]),
-      ("فيديوهات: رسوم البنك والدفع بالبطاقة", ["video-card-payment-fee", "video-bank-fees-free"]),
+      ("فيديوهات: الخصم من حسابك والاشتراكات", ["video-music-double-pay", "video-app-deleted-still-charging", "video-subscription-rotation", "video-gym-annual-vs-monthly", "video-charged-no-order", "video-amazon-prime-price", "video-bank-card-extra-discount"]),
+      ("فيديوهات: رسوم البنك والدفع بالبطاقة", ["video-bank-app-abroad", "video-card-payment-fee", "video-bank-fees-free"]),
     ],
     "members": ["safe-payment", "aliexpress-order-payment-saudi", "tabby-tamara-installments", "free-trial-auto-charge", "shopping-mistakes"],
     "faq": [
@@ -227,7 +227,7 @@ HUBS = [
     "title": "حقوق المستهلك في السعودية: دليل الرسوم والضمان | Wafferna",
     "h1": "دليل حقوق المستهلك في السعودية: اعرف حقك قبل ما تدفع وبعده",
     "desc": "رسوم ممنوعة مثل رسوم الخدمة في المطاعم وزيادة الدفع بالشبكة، وحقك في الضمان والاسترجاع والاستدعاء، وكيف تبلّغ على 1900. كل أدلة وفّرنا في صفحة وحدة.",
-    "cover": "consumer-rights-saudi", "updated": ("2026-12-22", "22 ديسمبر 2026"),
+    "cover": "consumer-rights-saudi", "updated": ("2026-12-26", "26 ديسمبر 2026"),
     "lead": "كثير من المبالغ اللي تدفعها زيادة ما لها أساس: رسوم خدمة في فاتورة مطعم، أو سعر أغلى لأنك دفعت بالشبكة، أو لوحة تقول ما فيه استرجاع. هذا الدليل يجمع لك حقوقك اللي شرحناها في مقاطعنا وأدلتنا، بالمصدر الرسمي، عشان تعرف متى ترفض ومتى تبلّغ.",
     "steps": [
       "في المطعم أو المقهى: <a href=\"restaurant-service-fee-saudi.html\">رسوم الخدمة ممنوعة</a>، والمسموح حد أدنى للطلب معلن من البداية.",
@@ -240,7 +240,8 @@ HUBS = [
     "groups": [
       ("الرسوم الممنوعة والمخفية", ["restaurant-service-fee-saudi", "video-restaurant-service-fee", "video-card-payment-fee", "video-bank-fees-free"]),
       ("العيوب والضمان والاسترجاع", ["video-no-return-sign", "video-product-recall", "video-warranty-2-years", "video-extended-warranty", "video-return-7-days", "video-damaged-product-return"]),
-      ("العروض والأسعار", ["video-price-dropped-after-purchase", "video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
+      ("السفر والفواتير", ["video-flight-delay-compensation", "video-hotel-tax-total-price", "video-mobile-bill-dispute"]),
+      ("العروض والأسعار", ["video-shelf-price-vs-cashier", "video-price-dropped-after-purchase", "video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
       ("قبل ما تشتري أو تجدد", ["car-insurance-deductible-saudi", "video-car-insurance-deductible", "video-rent-deposit", "video-printer-ink-cost", "video-customs-1000-limit", "electricity-bill-2027-saudi", "video-electricity-bill-2027"]),
     ],
     "members": ["restaurant-service-fee-saudi", "car-insurance-deductible-saudi"],

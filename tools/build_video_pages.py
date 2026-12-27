@@ -21,7 +21,7 @@ for pat in (r'<title>.*?</title>\n?', r'<meta name="description"[^>]*>\n?', r'<l
     head = re.sub(pat, '', head, flags=re.S)
 head = inline_site_css(head)  # the bot's shell loads /style.css as a file; the video pages carry it inside
 # the bot's shell may still carry an old brand theme-color until its next publish; the video pages always use the v3 cream
-head = re.sub(r'(<meta name="theme-color" content=")[^"]*(")', r'\g<1>#F4F3EE\2', head)
+head = re.sub(r'(<meta name="theme-color" content=")[^"]*(")', r'\g<1>#EDF3DC\2', head)
 
 E = lambda s: html.escape(str(s), quote=True)
 absu = lambda u: u if u.startswith(("/", "http")) else "/" + u
@@ -31,14 +31,14 @@ def cut(s, n):
     if len(s) <= n: return s
     return s[:n].rsplit(" ", 1)[0].rstrip("،,.: ") + "…"
 
-CSS = ('<style>.vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#E9DFC9;margin-top:14px;border:1px solid var(--line)}'
+CSS = ('<style>.vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#DCE8C3;margin-top:14px;border:1px solid var(--line)}'
  '.vid-btn,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}.vid-btn img{width:100%;height:100%;object-fit:cover;display:block}'
- '.vid-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#C15F3C;box-shadow:0 8px 24px rgba(66,58,51,.35)}'
- '.vid-play:after{content:"";position:absolute;left:30px;top:22px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #F4F3EE}.vid-btn:focus-visible{outline:3px solid #C15F3C;outline-offset:-3px}'
+ '.vid-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#1F6B4A;box-shadow:0 8px 24px rgba(32,54,42,.35)}'
+ '.vid-play:after{content:"";position:absolute;left:30px;top:22px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #EDF3DC}.vid-btn:focus-visible{outline:3px solid #1F6B4A;outline-offset:-3px}'
  '.vp-sum{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 20px 16px;margin-top:22px}.vp-sum h2{margin-top:14px}'
  '.srcs a{display:inline-block;padding:10px 0;min-height:48px;line-height:24px}.srcs ul{margin:0;padding-inline-start:20px}'
  '.vp-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}'
- '.vp-card{display:flex;flex-direction:column;background:#E9DFC9;color:#423A33;border:1px solid rgba(66,58,51,.14);border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 10px 20px -14px rgba(66,58,51,.5)}'
+ '.vp-card{display:flex;flex-direction:column;background:#DCE8C3;color:#20362A;border:1px solid rgba(32,54,42,.14);border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 10px 20px -14px rgba(32,54,42,.5)}'
  '.vp-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}.vp-card b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding:10px 12px 12px;font-size:14px;line-height:1.6}'
  '.vp-card:hover{border-color:var(--accent)}.vp-back{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;font-weight:800}'
  '@media(max-width:700px){.vp-more{grid-template-columns:1fr}.vp-card{flex-direction:row}.vp-card img{width:40%;aspect-ratio:16/9}.vp-card b{padding:8px 12px;font-size:13.5px}}</style>\n')
@@ -46,7 +46,7 @@ TR_CSS = ('<style>'
  '.vp-tr{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 20px;margin-top:22px}'
  '.vp-tr summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-weight:800;font-size:19px;cursor:pointer;list-style:none}'
  '.vp-tr summary::-webkit-details-marker{display:none}.vp-tr summary::after{content:"+";font-size:26px;color:var(--accent-d)}.vp-tr[open] summary::after{content:"−"}'
- '.vp-tr summary:focus-visible{outline:3px solid #C15F3C;outline-offset:2px;border-radius:8px}.vp-tr div{padding-bottom:12px}'
+ '.vp-tr summary:focus-visible{outline:3px solid #1F6B4A;outline-offset:2px;border-radius:8px}.vp-tr div{padding-bottom:12px}'
  '</style>\n')
 JS = ("<script>document.querySelectorAll('.vid .vid-btn').forEach(function(b){b.addEventListener('click',function(){var w=b.parentNode,f=document.createElement('iframe');"
       "f.src='https://www.youtube-nocookie.com/embed/'+w.dataset.id+'?autoplay=1&rel=0';f.title=w.dataset.t;f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;w.replaceChild(f,b)})})</script>\n")

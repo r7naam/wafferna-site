@@ -1,9 +1,9 @@
 // One entry per cover. id = the page it belongs to, file = the name in /covers/ (no extension).
-// title: two lines; accent: which line(s) are terracotta. svg: the 620x630 illustration (left side).
-// Colours: dark #3d3929, terracotta #c4623d, mustard #e3a92b, cream #faf7f0, grey #d6d1c6 / #b9b2a3,
+// title: two lines; accent: which line(s) are green. svg: the 620x630 illustration (left side).
+// Colours: dark #20362A, green #1F6B4A, mustard #e3a92b, cream #faf7f0, grey #d6d1c6 / #b9b2a3,
 // kraft #e4c48f / #cfa769, sky #cfe7ee. Outline with class "k" (6px) or "k4" (4px).
 const S = (inner) => `<svg viewBox="0 0 620 630" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
-const T = '#c4623d', M = '#e3a92b', C = '#faf7f0', G = '#d6d1c6', G2 = '#b9b2a3', D = '#3d3929', K = '#e4c48f', K2 = '#cfa769', SKY = '#cfe7ee';
+const T = '#1F6B4A', M = '#e3a92b', C = '#faf7f0', G = '#d6d1c6', G2 = '#b9b2a3', D = '#20362A', K = '#e4c48f', K2 = '#cfa769', SKY = '#cfe7ee';
 
 // a small isometric parcel: x,y = front-left-top corner, w,h = front face, d = depth
 const box = (x, y, w, h, d, col = K, col2 = K2) => `
@@ -187,8 +187,8 @@ module.exports = [
       <path class="k" fill="${M}" d="M350,240 L360,120 H440 L450,240 Z"/>
       <path fill="none" stroke="${D}" stroke-width="5" d="M380,120 C380,85 420,85 420,120"/>
       <path class="k" fill="${T}" d="M95,220 H520 L480,400 H130 Z"/>
-      ${[205, 290, 375, 455].map(x => `<line stroke="#a44e2f" stroke-width="5" x1="${x}" y1="232" x2="${x - 15}" y2="388"/>`).join('')}
-      <line stroke="#a44e2f" stroke-width="5" x1="110" y1="310" x2="500" y2="310"/>
+      ${[205, 290, 375, 455].map(x => `<line stroke="#17523A" stroke-width="5" x1="${x}" y1="232" x2="${x - 15}" y2="388"/>`).join('')}
+      <line stroke="#17523A" stroke-width="5" x1="110" y1="310" x2="500" y2="310"/>
       <path class="k" fill="none" d="M95,220 H520 L480,400 H130 Z"/>
       <circle class="k" fill="${D}" cx="170" cy="480" r="32"/><circle fill="${G}" cx="170" cy="480" r="10"/>
       <circle class="k" fill="${D}" cx="430" cy="480" r="32"/><circle fill="${G}" cx="430" cy="480" r="10"/>
@@ -213,7 +213,7 @@ module.exports = [
       <rect class="k" fill="${G2}" x="110" y="520" width="300" height="20" rx="8"/>
       <circle class="k4" fill="${D}" cx="140" cy="555" r="17"/><circle class="k4" fill="${D}" cx="380" cy="555" r="17"/>
       <rect class="k" fill="${T}" x="465" y="395" width="125" height="150" rx="22"/>
-      ${[0, 1, 2, 3].map(i => `<line stroke="#a44e2f" stroke-width="6" stroke-linecap="round" x1="490" y1="${425 + i * 22}" x2="565" y2="${425 + i * 22}"/>`).join('')}
+      ${[0, 1, 2, 3].map(i => `<line stroke="#17523A" stroke-width="6" stroke-linecap="round" x1="490" y1="${425 + i * 22}" x2="565" y2="${425 + i * 22}"/>`).join('')}
       <circle fill="${C}" cx="527" cy="520" r="9"/>
       <g transform="translate(125,445) rotate(-7)">
         <rect class="k" fill="${M}" x="-105" y="-58" width="210" height="116" rx="16"/>
@@ -237,7 +237,7 @@ module.exports = [
       <path fill="none" stroke="${D}" stroke-width="9" stroke-linecap="round" d="M160,350 L330,545 M330,350 L160,545"/>
       <path class="k" fill="${T}" d="M150,330 H340 L330,370 H160 Z"/>
       <path class="k" fill="${T}" d="M170,330 L150,190 H330 L320,330 Z"/>
-      <path fill="none" stroke="#a44e2f" stroke-width="6" d="M175,240 H322"/>
+      <path fill="none" stroke="#17523A" stroke-width="6" d="M175,240 H322"/>
       <circle fill="#f8e7b5" opacity=".75" cx="480" cy="330" r="100"/>
       <path fill="none" stroke="${D}" stroke-width="6" d="M450,230 C450,190 510,190 510,230"/>
       <path class="k" fill="${D}" d="M440,250 H520 L505,228 H455 Z"/>

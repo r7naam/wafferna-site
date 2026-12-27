@@ -78,7 +78,7 @@ SOCIAL = [
     ("https://www.youtube.com/@wafferna", "يوتيوب", "@wafferna", "#D11F1F"),
     ("https://www.tiktok.com/@waffernaa", "تيك توك", "@waffernaa", "#111111"),
     ("https://www.instagram.com/wafferna", "إنستقرام", "@wafferna", "#C1356F"),
-    ("https://www.snapchat.com/add/wafferna", "سناب شات", "wafferna", "#D6A62D;--f:#423A33"),
+    ("https://www.snapchat.com/add/wafferna", "سناب شات", "wafferna", "#F1AE3D;--f:#20362A"),
     ("https://x.com/Waffernaa", "X", "@Waffernaa", "#111111"),
 ]
 
@@ -132,10 +132,10 @@ ld = {"@context": "https://schema.org", "@graph": [
 CSS = """
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:400;font-display:optional;src:url('/fonts/tajawal-400.woff2') format('woff2')}
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:optional;src:url('/fonts/tajawal-800.woff2') format('woff2')}
-:root{--bg:#F4F3EE;--ink:#423A33;--accent:#C15F3C;--accent-d:#A44E30;--deep:#8f3f1f;--gold:#D6A62D;--line:#E2DFD6;--muted:#5a5748;--card:#fff;--r:20px;--sh:0 1px 2px rgba(66,58,51,.06),0 8px 24px rgba(66,58,51,.08)}
+:root{--bg:#EDF3DC;--ink:#20362A;--accent:#1F6B4A;--accent-d:#17523A;--deep:#124230;--gold:#F1AE3D;--line:#C9D8B0;--muted:#4F6556;--card:#fff;--r:20px;--sh:0 1px 2px rgba(32,54,42,.06),0 8px 24px rgba(32,54,42,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-tap-highlight-color:transparent}
-body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:16px;min-height:100vh;background:var(--bg);background-image:radial-gradient(520px 320px at 100% 0,rgba(214,166,45,.16),transparent 70%),radial-gradient(520px 360px at 0 38%,rgba(193,95,60,.10),transparent 70%)}
+body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:16px;min-height:100vh;background:var(--bg);background-image:radial-gradient(520px 320px at 100% 0,rgba(241,174,61,.16),transparent 70%),radial-gradient(520px 360px at 0 38%,rgba(31,107,74,.10),transparent 70%)}
 a{color:inherit;text-decoration:none}
 .page{max-width:480px;margin:0 auto;padding:12px 14px 8px}
 /* البطاقة العلوية */
@@ -169,7 +169,7 @@ ul{list-style:none}
 .badge{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;margin-bottom:4px;border-radius:999px;background:#FBE9E3;color:var(--deep);font-size:13px;font-weight:800}
 .dot{width:8px;height:8px;border-radius:50%;background:#d63a1f;box-shadow:0 0 0 0 rgba(214,58,31,.6);animation:pulse 1.6s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(214,58,31,0)}100%{box-shadow:0 0 0 0 rgba(214,58,31,0)}}
-.offers{margin-top:12px;border-radius:var(--r);padding:16px;background:linear-gradient(135deg,var(--accent-d),var(--deep));color:#fff;box-shadow:0 10px 24px rgba(164,78,48,.3)}
+.offers{margin-top:12px;border-radius:var(--r);padding:16px;background:linear-gradient(135deg,var(--accent-d),var(--deep));color:#fff;box-shadow:0 10px 24px rgba(23,82,58,.3)}
 .offers .main{display:flex;align-items:center;gap:12px}
 .offers .oi{flex:0 0 48px;height:48px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}
 .offers .oi svg{width:26px;height:26px;fill:#fff}
@@ -202,8 +202,8 @@ ul{list-style:none}
 .gd b{display:block;font-size:16px;font-weight:800}
 .gd small{font-size:13.5px;color:var(--muted)}
 .bills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bl{display:block;height:100%;padding:14px;border-radius:var(--r);background:#D9EEF2;box-shadow:var(--sh);transition:transform .18s}
-.bl.g{background:#F6E7BF}
+.bl{display:block;height:100%;padding:14px;border-radius:var(--r);background:#DCE8C3;box-shadow:var(--sh);transition:transform .18s}
+.bl.g{background:#FFE58F}
 .bl .bi{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;margin-bottom:8px}
 .bl .bi svg{width:26px;height:26px;fill:var(--accent-d)}
 .bl b{display:block;font-size:18px;font-weight:800;line-height:1.35}
@@ -212,7 +212,7 @@ ul{list-style:none}
 .bl .go .chev{color:var(--deep)}
 .tools{display:grid;gap:9px}
 .tl{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 12px;border-radius:16px;background:var(--card);box-shadow:var(--sh);transition:transform .18s}
-.tli{flex:0 0 44px;height:44px;border-radius:12px;background:#F4EDE4;display:grid;place-items:center}
+.tli{flex:0 0 44px;height:44px;border-radius:12px;background:#E1ECC9;display:grid;place-items:center}
 .tli svg{width:22px;height:22px;fill:var(--accent-d)}
 .tx{flex:1;min-width:0}
 .tx b{display:block;font-size:16px;font-weight:800;line-height:1.4}
@@ -250,7 +250,7 @@ page = f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#A44E30">
+<meta name="theme-color" content="#17523A">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

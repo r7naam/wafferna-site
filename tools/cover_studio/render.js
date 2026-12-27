@@ -26,13 +26,13 @@ const BG = {
   plain: 'background:#f4f2ec',
 };
 
-// v3 brand colours (Dec 2026): dark brown #423A33 is for text only, so outlines and dark fills become a deeper warm grey.
+// v3 brand colours (Dec 2026, green since 28 Dec): dark ink #20362A is for text only, so outlines and dark fills become a deeper warm grey.
 // Set v3: true on a cover to use it; the older covers keep the colours they were published with.
 const V3_LINE = '#857F74';
-const v3svg = (s) => s.replace(/<text(?![^>]*fill=)/g, '<text fill="#423A33"').replace(/#3d3929/gi, V3_LINE)
-  .replace(/#c4623d/gi, '#C15F3C').replace(/#e3a92b/gi, '#D6A62D').replace(/#cfe7ee|#bfe0ea/gi, '#D9EEF2').replace(/#b9b2a3/gi, '#B1ADA1');
-const V3_CSS = `body,h1,.sub,.brand span{color:#423A33}.chip.dark{background:#C15F3C;color:#fff}h1 .a{color:#C15F3C}
-svg .k,svg .k4{stroke:${V3_LINE}}svg text:not([fill]){fill:#423A33}svg .sh{fill:rgba(133,127,116,.18)}`;
+const v3svg = (s) => s.replace(/#20362A/gi, V3_LINE).replace(/<text(?![^>]*fill=)/g, '<text fill="#20362A"')
+  .replace(/#e3a92b/gi, '#D6A62D').replace(/#cfe7ee|#bfe0ea/gi, '#D9EEF2').replace(/#b9b2a3/gi, '#B1ADA1');
+const V3_CSS = `body,h1,.sub,.brand span{color:#20362A}.chip.dark{background:#1F6B4A;color:#fff}h1 .a{color:#1F6B4A}
+svg .k,svg .k4{stroke:${V3_LINE}}svg text:not([fill]){fill:#20362A}svg .sh{fill:rgba(133,127,116,.18)}`;
 
 function page(c) {
   const title = c.title.map((l, i) => `<span class="l${(c.accent || [1]).includes(i) ? ' a' : ''}">${l}</span>`).join('');
@@ -42,28 +42,28 @@ function page(c) {
 @font-face{font-family:T;font-weight:800;src:url('${FILE}${ROOT}/fonts/tajawal-800.woff2')}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{font-family:T,sans-serif;color:#3d3929;position:relative;${BG[c.bg || 'sun']}}
+body{font-family:T,sans-serif;color:#20362A;position:relative;${BG[c.bg || 'sun']}}
 .hero{position:absolute;left:0;top:0;width:620px;height:630px}
 .hero svg{width:620px;height:630px;display:block;overflow:visible}
 .txt{position:absolute;right:66px;top:${c.top || 86}px;width:${c.w || 560}px;display:flex;flex-direction:column;align-items:flex-start}
 .chip{display:inline-block;font-weight:800;font-size:30px;line-height:1;padding:15px 26px 13px;border-radius:999px;margin-bottom:24px}
-.chip.dark{background:#3d3929;color:#f6f3ea}
-.chip.gray{background:#bdb6a6;color:#3d3929}
-.chip.mus{background:#e3a92b;color:#3d3929;border:5px solid #3d3929;padding:11px 24px 9px}
-.chip.ter{background:#c4623d;color:#fff}
+.chip.dark{background:#20362A;color:#f6f3ea}
+.chip.gray{background:#bdb6a6;color:#20362A}
+.chip.mus{background:#e3a92b;color:#20362A;border:5px solid #20362A;padding:11px 24px 9px}
+.chip.ter{background:#1F6B4A;color:#fff}
 h1{font-weight:800;font-size:${c.fs || 92}px;line-height:1.13;letter-spacing:0}
 h1 .l{display:block;white-space:nowrap}
-h1 .a{color:#c4623d}
-.sub{font-weight:700;font-size:${c.sfs || 32}px;line-height:1.35;margin-top:20px;color:#3d3929;white-space:nowrap}
+h1 .a{color:#1F6B4A}
+.sub{font-weight:700;font-size:${c.sfs || 32}px;line-height:1.35;margin-top:20px;color:#20362A;white-space:nowrap}
 .brand{position:absolute;right:66px;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .brand img.m{width:118px;height:auto}
 .brand img.w{width:146px;height:auto;margin-top:4px}
-.brand span{font-weight:700;font-size:17px;color:#3d3929;margin-top:1px}
+.brand span{font-weight:700;font-size:17px;color:#20362A;margin-top:1px}
 .note{position:absolute;left:30px;bottom:22px;font-weight:700;font-size:20px;color:#8a8373}
-svg .k{stroke:#3d3929;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
-svg .k4{stroke:#3d3929;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+svg .k{stroke:#20362A;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+svg .k4{stroke:#20362A;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
 svg text{font-family:T;font-weight:800;direction:rtl;unicode-bidi:embed}
-svg text:not([fill]){fill:#3d3929}
+svg text:not([fill]){fill:#20362A}
 svg .sh{fill:rgba(61,57,41,.13)}
 ${c.v3 ? V3_CSS : ''}
 ${c.css || ''}

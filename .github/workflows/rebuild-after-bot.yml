@@ -1,6 +1,6 @@
 name: Rebuild after offers bot
 # The offers bot (Wafferna Bot) rewrites the homepage cards block with 6 offers
-# and updates data/offers.json. This job restores 21 homepage cards and
+# and updates data/offers.json. This job fills the homepage shelves (25 products) and
 # regenerates the Amazon / AliExpress store pages after each bot push. tools/drop_stores.py drops any offer
 # from a store the site no longer carries (Noon), so data/offers.json and sitemap.xml are pushed too.
 on:

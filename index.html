@@ -14,7 +14,7 @@ try{if(localStorage.getItem('wf_consent')==='1')wfConsentLoad()}catch(e){}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>وفّرنا Wafferna | عروض وخصومات أمازون وعلي اكسبرس بالسعودية</title>
 <meta name="description" content="وفّرنا يجمع لك أحدث عروض وخصومات أمازون السعودية وعلي اكسبرس بأسعار وقت النشر، مع نصائح تكشف الخصم الوهمي وحاسبات الجمارك والضريبة قبل ما تدفع.">
-<meta name="theme-color" content="#F4F3EE">
+<meta name="theme-color" content="#17523A">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -42,366 +42,248 @@ try{if(localStorage.getItem('wf_consent')==='1')wfConsentLoad()}catch(e){}
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/tajawal-500.woff2') format('woff2')}
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/tajawal-700.woff2') format('woff2')}
 @font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/tajawal-800.woff2') format('woff2')}
-/* Wafferna home, "تذكرة" direction.
-   One idea: the logo's W is a discount ticket (notched edge, perforation).
-   Offer cards and the featured deal are tickets; everything else stays flat and quiet.
-   Layout: sand header, hero (text | featured ticket), tools strip, 11.11 band, sidebar + ticket grid. */
-:root{
-  --bg:#F4F3EE;        /* paper */
-  --ink:#423A33;       /* brand dark */
-  --rust:#A44E30;      /* terracotta, text-safe */
-  --accent:#C15F3C;    /* brand terracotta, fills */
-  --accent-d:#A44E30;
-  --gold:#D6A62D;
-  --sand:#e9dcc0;      /* header bar */
-  --card:#fbfaf4;
-  --line:#D3D0C7;
-  --muted:#5a5748;
-  --perf:#B1ADA1;     /* perforation line */
-}
+/* Wafferna home, "رفوف الحارة" (neighbourhood shop shelves), chosen by the owner 28 Dec 2026.
+   One idea: every product stands on a shelf under the shop's awning and its yellow price label hangs from the shelf edge.
+   Product pictures without their white background come from tools/product_cutouts.py, cards from tools/build_home_cards.py. */
+:root{--bg:#EDF3DC;--ink:#20362A;--mu:#4F6556;--ac:#1F6B4A;--ach:#17523A;--ln:#B9CB9C;--ft:#DCE8C3;--shelf:#A9C486;--edge:#86A561;--tag:#FFE58F;--tagmu:#5E5421;--off:#A33A17}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:17px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-block-start:96px}
+html.lock{overflow:hidden}
+body{font:400 17px/1.75 Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;accent-color:var(--ac);caret-color:var(--ac)}
+::selection{background:var(--ac);color:#fff}
 a{color:inherit;text-decoration:none}
-img{max-width:100%}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3{line-height:1.3;font-weight:800;text-wrap:balance}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:60}
 .skip:focus{top:12px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:35;background:var(--sand)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px))}
+.sec{margin-block-start:72px}
 
-/* top strip + header */
-.top{background:#D9EEF2;color:var(--ink);text-align:center;padding:8px 12px;font-size:14px}
-.top b{color:#8f3f1f}
-.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--sand);border-bottom:1px solid var(--line);color:var(--ink)}
-.searchbar{background:var(--sand);padding:0 0 14px;border-bottom:1px solid var(--line)}
-.search{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.search input{border:0;outline:0;background:transparent;padding:13px 16px;flex:1;min-width:0;font:inherit;color:var(--ink)}
-.search input:focus-visible{outline:0}
-.search:focus-within{outline:3px solid var(--gold);outline-offset:2px}
-html.lock{overflow:hidden}
-.nav{background:var(--card);border-bottom:1px solid var(--line)}
-.nav-inner{display:flex;gap:26px;overflow-x:auto;white-space:nowrap;padding-top:10px;padding-bottom:10px;font-size:15px;font-weight:700;scrollbar-width:none}
-.nav-inner::-webkit-scrollbar{display:none}
-.nav a{display:inline-flex;align-items:center;min-height:48px;padding:8px 0;border-bottom:3px solid transparent}
-.nav a:hover,.nav a.on{color:var(--rust);border-color:var(--rust)}
-.sale-bar{background:var(--gold);color:var(--ink);text-align:center;font-weight:700;font-size:15px;line-height:1.6;padding:9px 14px;min-height:48px;display:flex;align-items:center;justify-content:center}
-.sale-bar:hover,.sale-bar:focus-visible{filter:brightness(.96)}
-.anch{display:block;height:0}
-#deals,#offers{scroll-margin-top:96px}
+/* awning, header, sections bar */
+.aw{height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='60'%3E%3Cpath d='M0 0h56v36a28 22 0 0 1-56 0z' fill='%231F6B4A'/%3E%3Cpath d='M56 0h56v36a28 22 0 0 1-56 0z' fill='%23fff'/%3E%3Cpath d='M0 0h112v7H0z' fill='%2317523A'/%3E%3C/svg%3E") 50% 0/112px 60px repeat-x}
+.hdr{position:sticky;top:0;z-index:30;background:var(--bg)}
+.top{display:flex;align-items:center;gap:20px;padding-block:12px}
+.menu{flex:none;width:50px;height:50px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;color:var(--ac);cursor:pointer;display:grid;place-items:center}
+.menu svg{width:26px;height:26px}
+.menu:hover{border-color:var(--ac)}
+.logo{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;flex:none;min-height:48px}
+.lm{height:38px;width:auto}.lw{height:30px;width:auto}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--ln);border-radius:12px;padding-inline:16px;height:50px;flex:1;max-width:560px}
+.search svg{width:21px;flex:none;color:var(--ac)}
+.search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:500 16px Tajawal,system-ui,sans-serif;color:var(--ink)}
+.search input::placeholder{color:var(--mu);opacity:1}
+.search:focus-within{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.nav{display:flex;gap:6px;font-weight:700;font-size:16px;white-space:nowrap;background:linear-gradient(var(--ln),var(--ln)) 0 100%/100% 1.5px no-repeat content-box content-box}
+.nav a{padding:10px 14px;min-height:48px;border-block-end:3px solid transparent}
+.nav .on,.nav a:hover{border-color:var(--ac)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;padding:52px 0 36px}
-.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.28;font-weight:800;letter-spacing:0;text-wrap:balance}
-.hero-txt p{color:var(--muted);font-size:18px;margin-top:16px;max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--rust);color:#fff;font-weight:800;border-radius:12px;padding:12px 26px;min-height:48px;border:2px solid var(--rust)}
-.btn:hover{background:#8f4121;border-color:#8f4121}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:12px 56px;align-items:end;padding-block:28px 30px}
+.hero h1{font-size:clamp(32px,4.1vw,52px)}
+.hero p{margin-block-end:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:6px 26px 2px;border-radius:12px;background:var(--ac);color:#fff;font-weight:800;transition:background .2s,color .2s}
+.btn:hover{background:var(--ach)}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.alt:hover{background:var(--ink);color:var(--bg)}
+.btn svg,.buy svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* featured ticket (hero) */
-.hero-tk{filter:drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line)) drop-shadow(0 1px 0 var(--line)) drop-shadow(0 -1px 0 var(--line)) drop-shadow(0 14px 22px rgba(66,58,51,.10))}
-.ticket{--stubw:190px;display:grid;grid-template-columns:200px minmax(0,1fr) var(--stubw);background:var(--card);min-height:236px;border-radius:16px;
-  -webkit-mask:radial-gradient(circle 13px at var(--stubw) 0,#0000 12.5px,#000 13px),radial-gradient(circle 13px at var(--stubw) 100%,#0000 12.5px,#000 13px);-webkit-mask-composite:source-in;
-  mask:radial-gradient(circle 13px at var(--stubw) 0,#0000 12.5px,#000 13px),radial-gradient(circle 13px at var(--stubw) 100%,#0000 12.5px,#000 13px);mask-composite:intersect;
-  position:relative;transition:transform .18s}
-.ticket:hover{transform:translateY(-3px)}
-.t-img{display:block;background:#f1efe7;overflow:hidden}
-.t-img img{width:100%;height:100%;object-fit:cover;display:block}
-.t-body{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:22px 22px}
-.t-tag{color:var(--muted);font-size:14px;font-weight:700}
-.t-title{font-size:20px;line-height:1.6;font-weight:800}
-.t-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 12px;text-align:center}
-.t-stub::before{content:"";position:absolute;inset-block:22px;inset-inline-start:0;border-inline-start:2px dashed #B1ADA1}
-.t-pct{font-size:28px;line-height:1.3;font-weight:800;color:var(--ink);background:var(--gold);padding:6px 14px 8px;border-radius:12px;white-space:nowrap}
-.t-prices{display:flex;flex-direction:column;align-items:center;line-height:1.5}
-.t-new{font-size:22px;font-weight:800;color:var(--rust);white-space:nowrap}
-.t-old{font-size:15px;color:var(--muted);white-space:nowrap}
+/* shelves */
+.shelf{overflow-x:clip;display:grid;grid-template-columns:repeat(4,1fr);row-gap:40px}
+.shelf.first{grid-template-columns:repeat(5,1fr)}
+.it{display:flex;flex-direction:column;min-width:0}
+.pic{display:block;height:217px;margin-inline:-.5px;padding:12px 14px 21px;background:linear-gradient(to top,var(--edge) 5px,var(--shelf) 5px 21px,transparent 21px)}
+.first .pic{height:195px}
+.pic img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ph img{width:auto;margin-inline:auto;border-radius:6px 6px 0 0}
+.it:hover .pic img{transform:translateY(-8px)}
+.lb{position:relative;margin:-15px 12px 0;padding:14px 14px 12px;background:var(--tag);border-radius:4px 4px 10px 10px;flex:1;display:flex;flex-direction:column;box-shadow:0 8px 14px -8px rgb(32 54 42/.35)}
+.lb h3{font-weight:500;font-size:15.5px;line-height:1.5;text-wrap:pretty}
+.lb h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.pr{margin-block-start:auto;padding-block:6px 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.m{font-size:29px;font-weight:800;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.m sup{font-size:.55em;vertical-align:.55em;line-height:0}.m small{font-size:.5em;font-weight:700}
+.pr s{color:var(--tagmu);font-size:15px;font-variant-numeric:tabular-nums}
+.off{font-weight:800;font-size:14px;color:var(--off)}
+.np{font-weight:700;color:var(--tagmu);font-size:15px}
+.buy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:9px;background:var(--ac);color:#fff;font:700 15px Arial,Helvetica,sans-serif;transition:background .2s}
+.buy:hover{background:var(--ach)}
+.first .pic img{animation:put .7s cubic-bezier(.2,.8,.2,1) backwards}
+.first .it:nth-child(2) img{animation-delay:.07s}.first .it:nth-child(3) img{animation-delay:.14s}.first .it:nth-child(4) img{animation-delay:.21s}.first .it:nth-child(5) img{animation-delay:.28s}
+@keyframes put{from{transform:translateY(-26px)}}
 
-/* tools strip */
-.tools{display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;margin:8px 0 34px}
-.tool{display:block;padding:18px 16px;font-size:15px;position:relative}
-.tool+.tool{border-inline-start:2px dashed var(--line)}
-.tool b{display:block;font-size:18px;font-weight:800}
-.tool span{color:var(--muted);font-size:14px}
-.tool:hover b{color:var(--rust)}
+/* section heads */
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-block-end:24px}
+.hd h2{font-size:32px}
+.hd p{color:var(--mu)}
+.more{margin-inline-start:auto;font-weight:800;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;padding-block:9px}
+.more:hover{color:var(--ac)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-block-end:28px}
+.tabs a,.gl a{display:inline-flex;align-items:center;min-height:48px;padding:4px 20px 0;border:1.5px solid var(--ln);border-radius:12px;font-weight:700;font-size:16px;transition:background .2s,border-color .2s}
+.tabs a:hover,.gl a:hover{background:#fff;border-color:var(--ac)}
+.tabs .on{background:var(--ac);border-color:var(--ac);color:#fff}
+.tabs .on:hover{background:var(--ach)}
+.empty{padding:28px 0;font-weight:700}
+.empty a{text-decoration:underline;text-underline-offset:5px}
 
-/* 11.11 band */
-/* affiliate banner under the season box (the homepage does not load style.css, so its rules live here) */
-.aff-banner{margin:18px auto 6px;max-width:725px;text-align:center}.aff-banner a{display:block}.aff-banner img{display:block;width:100%;max-width:725px;height:auto;margin:0 auto;border-radius:12px}
-.e11{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;background:#D9EEF2;color:var(--ink);border-radius:20px;padding:28px 30px;margin:0 0 34px}
-.e11 .eyebrow{color:var(--rust);font-weight:800;font-size:15px}
-.e11 h2{font-size:32px;line-height:1.3;margin:4px 0 8px;font-weight:800}
-.e11 p{color:var(--ink);font-size:16px}
-.e11 p a{color:var(--rust);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.e11-btns{display:grid;gap:10px}
-.e11 .obtn{margin-top:0;height:50px;font-size:16px}
-.e11 .obtn.st-amazon{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+/* tools on their own shelf */
+.tg{display:grid;grid-template-columns:repeat(6,1fr)}
+.tg a{text-align:center;padding-inline:8px}
+.tg svg{width:58px;margin:0 auto 10px;color:var(--ac);transition:transform .3s}
+.tg a:hover svg{transform:translateY(-5px)}
+.tg b{display:block;margin-inline:-8.5px;padding-block-start:28px;background:linear-gradient(var(--shelf) 12px,var(--edge) 12px 17px,transparent 17px)}
+.tg span{font-size:15px;color:var(--mu)}
 
-/* buttons: store colors, cart pill (unchanged rule from the live site) */
-.obtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:15px;letter-spacing:.2px;white-space:nowrap;box-shadow:0 3px 8px rgba(66,58,51,.18);color:#fff;background:#DC2A00}
-.obtn svg{flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.obtn.st-aliexpress{background:#DC2A00;color:#fff}
-.obtn.st-amazon{background:#131921;color:#fff}
+/* season, banner, guides, tips, videos, bot */
+.ram{display:flex;gap:28px 40px;align-items:center;justify-content:space-between;background:var(--tag);border-radius:14px;padding:30px 36px}
+.ram p{max-width:62ch}.ram h2{font-size:30px}
+.ram p a{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.ram .cta{flex:none;flex-direction:column}
+.ban{display:block;margin-block-start:56px}
+.ban img{width:100%;border-radius:14px}
+.gl{display:flex;flex-wrap:wrap;gap:10px}
+.tp{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tp img{border-radius:14px;margin-block-end:14px;width:100%;aspect-ratio:16/8.4;object-fit:cover}
+.tp h3{font-size:20px;line-height:1.5}
+.tp p{color:var(--mu);font-size:16px}
+.tp a:hover h3,.vh:hover h3{color:var(--ac)}
+.vh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 26px}
+.vh-img{position:relative;display:block;overflow:hidden;border-radius:14px}
+.vh-img img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.vh:hover .vh-img img{transform:scale(1.04)}
+.vh-play{position:absolute;inset-block-end:10px;inset-inline-end:10px;width:42px;height:42px;border-radius:50%;background:var(--ac)}
+.vh-play::before{content:"";position:absolute;inset:12px 11px 12px 16px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.vh-body{display:flex;flex-direction:column-reverse;margin-block-start:12px}
+.vh h3{font-size:17px;font-weight:700;line-height:1.55}
+.vh .tag{color:var(--mu);font-size:14px}
+.bot{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;background:var(--ac);color:#fff;border-radius:14px;padding:34px 36px}
+.bot .btn{background:var(--tag);color:var(--ink)}
+.bot .btn:hover{background:#fff}
+.bot .btn.alt{background:none;color:#fff}
+.bot .btn.alt:hover{background:#fff;color:var(--ac)}
+.bot :focus-visible{outline-color:#fff}
 
-.obtn.st-other{background:var(--rust);color:#fff}
-.obtn:hover{filter:brightness(1.1)}
+/* footer */
+footer{margin-block-start:80px;padding-block:44px 36px;background:var(--ft);font-size:15px}
+footer p{max-width:78ch;margin-block-start:12px}
+footer p span[lang]{display:block}
+.fs{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-block-end:20px}
+.fs h2{font-size:24px}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#fff;color:var(--ac);transition:background .2s,color .2s}
+.soc svg{width:22px;height:22px;fill:currentColor}.soc .in{fill:#fff}
+.soc a:hover{background:var(--ac);color:#fff}.soc a:hover .in{fill:var(--ac)}
+.ln{display:flex;flex-wrap:wrap;gap:2px 22px}
+.ln a,.ln span{min-width:44px;display:inline-flex;align-items:center;min-height:48px}
+.ln a{text-decoration:underline;text-underline-offset:5px}
 
-/* deals layout */
-.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:start}
-.sidebar{--cut:261px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);
-  -webkit-mask:radial-gradient(circle 10px at 0 var(--cut),#0000 9.5px,#000 10px),radial-gradient(circle 10px at 100% var(--cut),#0000 9.5px,#000 10px);-webkit-mask-composite:source-in;
-  mask:radial-gradient(circle 10px at 0 var(--cut),#0000 9.5px,#000 10px),radial-gradient(circle 10px at 100% var(--cut),#0000 9.5px,#000 10px);mask-composite:intersect}
-.sidebar h2{font-size:17px;margin-bottom:6px}
-.side-link{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px dashed var(--line);font-size:15px;font-weight:700}
-.side-link:last-of-type{border-bottom:0}
-.side-link span{color:var(--rust)}
-.side-link:hover{color:var(--rust)}
-.sidebar hr{border:0;border-top:2px dashed var(--perf);margin:18px -20px 18px;width:auto}
-.sidebar p{font-size:14px;color:var(--muted);line-height:1.9}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
-.section-head h2{font-size:28px;font-weight:800;line-height:1.4}
-.section-head p{color:var(--muted);font-size:15px}
-.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;margin-bottom:20px;background:#e3dfcf;border-radius:14px;padding:4px}
-.tab{padding:8px 16px;border-radius:10px;font-size:15px;font-weight:700;min-height:48px;display:inline-flex;align-items:center}
-.tab.on{background:var(--ink);color:#fff}
-.tab:hover:not(.on){background:var(--card);color:var(--rust)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-items:stretch}
-
-/* offer ticket. Styled on the card markup the offers bot generates (article.deal > a.deal-img + div.deal-body),
-   so automatic updates between the CARDS markers keep the same look. Notches are cut by a mask at the dashed line. */
-[hidden]{display:none!important}
-.deal{--stubh:148px;min-width:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;transition:transform .18s;
-  box-shadow:0 8px 14px -8px rgba(66,58,51,.18);
-  -webkit-mask:radial-gradient(circle 11px at 0 calc(100% - var(--stubh)),#0000 10.5px,#000 11px),radial-gradient(circle 11px at 100% calc(100% - var(--stubh)),#0000 10.5px,#000 11px);-webkit-mask-composite:source-in;
-  mask:radial-gradient(circle 11px at 0 calc(100% - var(--stubh)),#0000 10.5px,#000 11px),radial-gradient(circle 11px at 100% calc(100% - var(--stubh)),#0000 10.5px,#000 11px);mask-composite:intersect}
-.deal:hover{transform:translateY(-3px)}
-.deal-img{display:block;aspect-ratio:4/3;background:#f1efe7;position:relative;overflow:hidden}
-.deal-img img{width:100%;height:100%;object-fit:cover;display:block}
-.pill{position:absolute;inset-inline-start:12px;top:12px;background:var(--gold);color:var(--ink);padding:2px 12px;border-radius:8px;font-size:15px;font-weight:800}
-.deal-body{flex:1;display:flex;flex-direction:column;padding:12px 14px 8px}
-.merchant{color:var(--muted);font-size:14px;font-weight:700}
-.deal h3{font-size:15px;line-height:1.55;font-weight:700;margin-bottom:8px}
-.deal h3 a:hover{color:var(--rust)}
-.pr{margin-top:auto;display:flex;flex-direction:column;justify-content:center;height:56px;margin-bottom:8px;padding-top:10px;border-top:2px dashed var(--perf);line-height:1.35;box-sizing:border-box}
-.price{font-weight:800;color:var(--rust);font-size:20px;font-variant-numeric:tabular-nums}
-.old{color:var(--muted);font-size:15px;white-space:nowrap;min-height:20px}
-.deal .obtn{margin:0;flex:0 0 auto;min-height:48px;font-size:14px;padding:0 14px}
-.go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:0;color:var(--rust);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.go:hover{color:#8f4121}
-.empty{padding:40px;text-align:center;background:var(--card);border-radius:12px;color:var(--muted);grid-column:1/-1}
-.more{text-align:center;margin-top:22px}
-.more a{color:var(--rust);font-weight:800;font-size:18px;border-bottom:2px solid currentColor}
-
-/* tips */
-.sec{margin-top:56px}
-.vh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.vh{background:#E9DFC9;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.vh-img{position:relative;display:block;aspect-ratio:16/9;background:#d9cfb6}.vh-img img{width:100%;height:100%;object-fit:cover;display:block}.vh-play{position:absolute;inset-block-end:10px;inset-inline-start:10px;width:38px;height:38px;border-radius:50%;background:rgba(193,95,60,.95);box-shadow:0 2px 8px rgba(0,0,0,.25)}.vh-play::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-35%,-50%);border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff}.vh-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 18px}.vh .tag{align-self:flex-start;background:var(--gold);color:var(--ink);font-size:13px;font-weight:800;padding:1px 12px;border-radius:8px}.vh h3{font-size:17px;line-height:1.6}@media(max-width:900px){.vh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.vh-grid{grid-template-columns:1fr}}
-.tips-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.tip .tag{align-self:flex-start;background:var(--gold);color:var(--ink);font-size:13px;font-weight:800;padding:1px 12px;border-radius:8px}
-.tip h3{font-size:19px;line-height:1.6}
-.tip p{color:var(--muted);font-size:15px}
-.tip .rd{color:var(--rust);font-weight:800;margin-top:auto}
-.tip:hover{border-color:var(--rust)}
-
-/* bot band + footer */
-.band{background:var(--ink);color:#f3efe3;border-radius:22px;padding:30px;margin-top:56px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.band h2{font-size:26px}
-.band p{color:#e3dfd0;font-size:16px}
-.band .btns{display:flex;gap:10px;flex-wrap:wrap}
-.band .b1{display:inline-flex;align-items:center;background:var(--gold);color:var(--ink);border-radius:12px;padding:12px 24px;font-weight:800;min-height:48px}
-.band .b2{display:inline-flex;align-items:center;border:2px solid #f3efe3;color:#f3efe3;border-radius:12px;padding:10px 22px;font-weight:700;min-height:48px}
-footer{background:#2c2a1f;color:#e3dfd0;padding:34px 0;margin-top:60px;font-size:14px;line-height:2}
-footer .note{margin-bottom:8px}
-footer b{color:#fff}
-footer a{display:inline-block;padding:10px 0;text-decoration:underline}
-footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px}
-
-/* responsive */
-@media(max-width:1000px){
-  .hero{grid-template-columns:1fr;gap:30px;padding-top:34px}
-  .layout{grid-template-columns:1fr}
-  .sidebar{display:none}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tools{grid-template-columns:repeat(2,1fr)}
-  .tool:nth-child(3),.tool:nth-child(5){border-inline-start:0}
-  .tool:nth-child(n+3){border-top:2px dashed var(--line)}
-  .tips-grid{grid-template-columns:1fr 1fr}
-  .e11{grid-template-columns:1fr;padding:24px}
-  .e11 h2{font-size:28px}
-}
-@media(max-width:620px){
-  .ticket{--stubw:0px;--stubh:112px;grid-template-columns:1fr;grid-template-rows:auto auto var(--stubh);
-    -webkit-mask:radial-gradient(circle 12px at 0 calc(100% - var(--stubh)),#0000 11.5px,#000 12px),radial-gradient(circle 12px at 100% calc(100% - var(--stubh)),#0000 11.5px,#000 12px);-webkit-mask-composite:source-in;
-    mask:radial-gradient(circle 12px at 0 calc(100% - var(--stubh)),#0000 11.5px,#000 12px),radial-gradient(circle 12px at 100% calc(100% - var(--stubh)),#0000 11.5px,#000 12px);mask-composite:intersect}
-  .t-img{aspect-ratio:16/10}
-  .t-body{padding:16px 18px 10px}
-  .t-stub{flex-direction:row;justify-content:space-between;padding:14px 18px}
-  .t-stub::before{inset-block:auto;inset-inline:18px;top:0;border-inline-start:0;border-top:2px dashed #B1ADA1}
-  .t-prices{align-items:flex-start}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
-  .deal{--stubh:134px}
-  .deal-img{aspect-ratio:1/1}
-  .pill{font-size:12px;padding:1px 8px;top:8px;inset-inline-start:8px}
-  .deal-body{padding:10px 10px 8px}
-  .merchant{font-size:12px}
-  .deal h3{font-size:14px;line-height:1.5;margin-bottom:6px}
-  .pr{height:50px;padding-top:8px;margin-bottom:6px}
-  .price{font-size:17px}
-  .old{font-size:12px}
-  .deal .obtn{height:38px;font-size:12px;padding:0 10px;gap:6px}
-  .deal .obtn svg{width:15px;height:15px}
-  .go{height:28px;margin-top:4px;font-size:12px}
-  .tips-grid{grid-template-columns:1fr}
-  .hero p{font-size:17px}
-  .cta .btn{flex:1 1 100%}
-  .section-head h2{font-size:24px}
-  .tabs{display:flex}
-  .tab{flex:1 1 auto;justify-content:center}
-  .band{padding:24px}
-  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.deal,.ticket{transition:none}.deal:hover,.ticket:hover{transform:none}}
-.social{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
-.social a{position:relative;width:54px;height:54px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);text-decoration:none;transition:.15s}
-.social svg{width:26px;height:26px;fill:currentColor;stroke:none;display:block}.social svg .in{fill:var(--card)}.social a:hover svg .in,.social a:focus-visible svg .in{fill:var(--accent-d)}
-.social a:hover,.social a:focus-visible{background:var(--accent-d);border-color:var(--accent-d);color:#fff;transform:translateY(-2px)}
-@media(max-width:430px){.social{gap:9px}.social a{width:48px;height:48px}.social svg{width:24px;height:24px}}
-
-.site-header{position:sticky;top:0;z-index:30;background:#e9dcc0;border-bottom:1px solid #D3D0C7;backdrop-filter:none;color:var(--ink)}
-.site-header .sh{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;height:64px}
-.sh-btn{all:unset;box-sizing:border-box;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;border-radius:12px;color:var(--ink)}
-.sh-btn:hover,.sh-btn:focus-visible{background:rgba(66,58,51,.10)}
-.sh-btn:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.sh-btn i{display:block;width:26px;height:18px;background:linear-gradient(var(--ink),var(--ink)) 0 0/26px 3px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 50%/18px 3px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 100%/26px 3px no-repeat;background-position:100% 0,100% 50%,100% 100%}
-.sh-logo{justify-self:center;display:flex;align-items:center;gap:8px;line-height:0;min-height:48px;padding:0}
-@media(max-width:340px){.sh-logo img:last-child{width:140px;height:auto}}
-.mk{height:30px;width:auto}
-.dr-lg{display:flex;align-items:center;gap:10px;line-height:0;min-height:48px}
-.dr-lg .mk{height:34px}
-.sh-logo img{height:30px;width:auto;display:block}
-.sh-tg{justify-self:end;width:48px;height:48px;display:grid;place-items:center;color:var(--ink);border-radius:12px;text-decoration:none}
-.sh-tg:hover,.sh-tg:focus-visible{background:rgba(66,58,51,.10)}
-.sh-tg:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.sh-tg svg{width:26px;height:26px;fill:currentColor}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(88vw,360px);background:#2c2a1f;color:var(--bg);z-index:50;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;overflow-y:auto;display:flex;flex-direction:column;padding:18px 24px 26px}
-.drawer.on{transform:none;visibility:visible;transition:transform .25s ease}
-.dr-ov{position:fixed;inset:0;background:rgba(20,18,10,.55);z-index:40;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+/* side menu */
+.dr-ov{position:fixed;inset:0;background:rgb(14 30 22/.55);z-index:40;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 .dr-ov.on{opacity:1;visibility:visible;transition:opacity .25s}
-.dr-top{display:flex;align-items:center;justify-content:space-between}
-.dr-top img{height:34px;width:auto;display:block}
-.dr-x{all:unset;box-sizing:border-box;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;font-size:30px;line-height:1;border-radius:12px;color:var(--bg)}
-.dr-x:hover,.dr-x:focus-visible{background:rgba(244,243,238,.12)}
-.dr-x:focus-visible{outline:3px solid var(--gold)}
-.dr-list{list-style:none;margin:22px 0 0;padding:0}
-.dr-list>li{margin:0;border-bottom:1px solid rgba(244,243,238,.08)}
-.dr-list a,.dr-list summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;font-weight:800;font-size:19px;color:var(--bg);text-decoration:none;cursor:pointer;list-style:none}
+.drawer{position:fixed;inset-block:0;inset-inline-start:0;width:min(88vw,360px);z-index:50;background:var(--bg);transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;overflow-y:auto;overscroll-behavior:contain;padding:0 22px calc(26px + env(safe-area-inset-bottom,0px))}
+.drawer.on{transform:none;visibility:visible;transition:transform .25s ease}
+.dr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-inline:-22px;padding:16px 22px;background:var(--ft);border-block-end:10px solid var(--shelf);box-shadow:0 4px 0 var(--edge)}
+.dr-lg{display:flex;flex-direction:row-reverse;align-items:center;gap:10px;min-height:48px}
+.dr-lg .lm{height:32px}.dr-lg .lw{height:25px}
+.dr-x{width:48px;height:48px;flex:none;display:grid;place-items:center;border:1.5px solid var(--ln);border-radius:12px;background:#fff;color:var(--ac);cursor:pointer}
+.dr-x:hover{border-color:var(--ac)}
+.dr-list,.dr-sub{list-style:none}
+.dr-list{margin-block-start:14px}
+.dr-list>li{border-block-end:1.5px solid var(--ln)}
+.dr-list>li:last-child{border:0}
+.dr-list a,.dr-list summary{display:flex;align-items:center;gap:10px;min-height:54px;font-size:18px;font-weight:700;cursor:pointer;list-style:none}
+.dr-list a:hover,.dr-list summary:hover{color:var(--ac)}
 .dr-list summary::-webkit-details-marker{display:none}
-.dr-list summary::after{content:"";width:9px;height:9px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-inline-start:6px;transition:transform .2s;flex:none}
+.dr-list summary::after{content:"";width:8px;height:8px;border:solid var(--ac);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-inline-start:auto;transition:transform .2s}
 .dr-list details[open]>summary::after{transform:rotate(-135deg)}
-.dr-list a:hover,.dr-list summary:hover{color:var(--gold)}
-.dr-list a:focus-visible,.dr-list summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-.dr-sub{list-style:none;margin:0 0 10px;padding:0 14px 0 0;padding-inline:0 14px}
-.dr-sub a{font-weight:500;font-size:17px;min-height:48px;color:#D3D0C7}
-.bdg{font-size:12px;font-weight:800;line-height:1.7;padding:0 10px;border-radius:999px;background:rgba(244,243,238,.1);flex:none;margin-inline-start:auto;margin-inline-end:4px}
-.bdg.n{color:#4be08b}
-.bdg.b{color:var(--gold)}
-.bdg.v{color:#ff9d7a}
-.dr-soc{margin-top:26px}
-.dr-soc .dr-t{font-size:15px;font-weight:700;color:#bdb8a4;margin:0 0 12px}
-.dr-soc .row{display:flex;flex-wrap:wrap;gap:8px}
-.dr-soc a{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(244,243,238,.22);border-radius:50%;color:var(--bg);text-decoration:none;transition:.15s}
-.dr-soc a:hover,.dr-soc a:focus-visible{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
-.dr-soc a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.dr-soc svg{width:24px;height:24px;fill:currentColor;stroke:none;display:block}
-.dr-soc svg .in{fill:#2c2a1f}
-.dr-soc a:hover svg .in{fill:var(--accent)}
-.dr-soc .dr-ft{margin-top:auto;padding-top:26px;color:#a9a48f;font-size:13px;line-height:1.8;border-top:1px solid rgba(244,243,238,.08);margin-top:26px}
-.totop{position:fixed;inset-inline-end:16px;bottom:18px;width:52px;height:52px;border-radius:50%;border:3px solid var(--accent);background:var(--bg);color:var(--accent);display:grid;place-items:center;cursor:pointer;z-index:20;opacity:0;visibility:hidden;transform:translateY(10px);transition:.2s;box-shadow:0 6px 18px rgba(66,58,51,.25);padding:0}
+.dr-sub{padding-block-end:10px}
+.dr-sub a{min-height:48px;font-size:16px;font-weight:500;padding-inline-start:14px}
+.bdg{font-size:13px;font-weight:700;line-height:1.7;padding:2px 10px 0;border-radius:8px;background:var(--tag)}
+.dr-stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:12px}
+.dr-list a.dst{justify-content:center;min-height:52px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;font:700 15px Arial,Helvetica,sans-serif}
+.dst svg{width:19px;height:19px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dr-soc{margin-block-start:18px}
+.dr-t{font-weight:700;margin-block-end:12px}
+.dr-soc .row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dr-soc a{width:auto;height:48px;display:grid;place-items:center;border-radius:12px;background:#fff;color:var(--ac);transition:background .2s,color .2s}
+.dr-soc svg{width:22px;height:22px;fill:currentColor}.dr-soc .in{fill:#fff}
+.dr-soc a:hover{background:var(--ac);color:#fff}.dr-soc a:hover .in{fill:var(--ac)}
+.dr-ft{margin-block-start:20px;color:var(--mu);font-size:14px}
+.totop{position:fixed;inset-inline-end:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:50px;height:50px;border:0;border-radius:12px;background:var(--ac);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:20;opacity:0;visibility:hidden;transform:translateY(10px);transition:.2s;box-shadow:0 6px 16px rgb(32 54 42/.3)}
 .totop.show{opacity:1;visibility:visible;transform:none}
-.totop:hover,.totop:focus-visible{background:var(--accent);color:#fff}
-.totop:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.totop:hover{background:var(--ach)}
 .totop svg{width:24px;height:24px;fill:currentColor}
-@media(prefers-reduced-motion:reduce){.drawer,.dr-ov,.totop{transition:none}}
 
-/* ===== Side menu (drawer): a torn ticket stub =====
-   Warm cream body (easy on the eyes, same family as the page) with a dark head that carries the logo,
-   so the existing light wordmark file keeps working on every page. The edge facing the page is perforated,
-   rows are separated by dashed perforation lines, the open group sits on a deeper sand stub. */
-.drawer{--dbg:#f4efe1;--dstub:#e8dfc8;--dline:rgba(66,58,51,.24);width:min(88vw,360px);background:var(--dbg);color:var(--ink);padding:20px 22px calc(26px + env(safe-area-inset-bottom,0px)) 32px;
-  -webkit-mask:radial-gradient(circle 7px at 0 13px,#0000 6.5px,#000 7px) 0 0/100% 26px repeat-y;
-  mask:radial-gradient(circle 7px at 0 13px,#0000 6.5px,#000 7px) 0 0/100% 26px repeat-y}
-.drawer .dr-top{margin:-20px -22px 10px -32px;padding:20px 22px 16px 32px;background:#423A33;border-bottom:3px solid var(--accent);gap:12px}
-.drawer .dr-lg{gap:8px}
-.drawer .dr-lg .mk{height:30px;width:auto}
-.drawer .dr-lg img:not(.mk){height:auto;width:min(150px,38vw)}
-.drawer .dr-x{width:48px;height:48px;border:1.5px solid rgba(243,239,227,.4);border-radius:50%;font-size:24px;flex:none;color:#f3efe3}
-.drawer .dr-x:hover,.drawer .dr-x:focus-visible{background:rgba(243,239,227,.14);border-color:var(--gold)}
-.drawer .dr-list{margin-top:6px}
-.drawer .dr-list>li{border-bottom:1px dashed var(--dline)}
-.drawer .dr-list>li:last-child{border-bottom:0}
-.drawer .dr-list a,.drawer .dr-list summary{justify-content:flex-start;gap:10px;min-height:54px;font-size:18px;font-weight:700;color:var(--ink);padding-inline:10px;margin-inline:-10px;border-radius:12px}
-.drawer .dr-list a:hover,.drawer .dr-list summary:hover{background:rgba(66,58,51,.07);color:var(--accent-d)}
-.drawer .dr-list a:focus-visible,.drawer .dr-list summary:focus-visible{outline:3px solid var(--gold);outline-offset:-2px}
-.drawer .dr-list summary::after{margin-inline-start:auto;border-color:var(--accent-d);width:8px;height:8px}
-.drawer .dr-list details[open]{background:var(--dstub);border-radius:14px;margin-inline:-10px;padding:0 10px 8px}
-.drawer .dr-list details[open]>summary{margin-inline:-10px;padding-inline:10px;color:var(--accent-d)}
-.drawer .dr-sub{padding:0;margin:0}
-.drawer .dr-sub a{justify-content:flex-start;gap:12px;min-height:48px;font-size:16px;font-weight:500;color:var(--ink);padding-inline:8px;margin-inline:0}
-.drawer .dr-sub a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
-.drawer .dr-sub a:hover{background:rgba(66,58,51,.08);color:var(--accent-d)}
-.drawer .bdg{margin:0;padding:1px 10px;border-radius:8px;font-size:12px;line-height:1.7}
-.drawer .bdg.b{background:#f3dfa8;color:#6b4a0a}
-.drawer .bdg.n{background:#cfe6d4;color:#1d5f35}
-.drawer .bdg.v{background:#f1d2c4;color:#8a3a1a}
-.drawer .dr-soc{margin-top:16px;padding-top:18px;border-top:2px dashed var(--dline)}
-.drawer .dr-soc .dr-t{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 12px}
-.drawer .dr-soc .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;justify-items:center}
-.drawer .dr-soc a{width:48px;height:48px;border:1.5px solid rgba(66,58,51,.32);color:var(--ink);background:transparent}
-.drawer .dr-soc a:hover,.drawer .dr-soc a:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff}
-.drawer .dr-soc svg .in{fill:var(--dbg)}
-.drawer .dr-soc a:hover svg .in,.drawer .dr-soc a:focus-visible svg .in{fill:var(--accent)}
-.drawer .dr-ft{margin-top:22px;padding-top:16px;border-top:2px dashed var(--dline);color:var(--muted);font-size:13px;line-height:1.9}
-@media(max-width:360px){.drawer{padding-left:28px}.drawer .dr-top{margin-left:-28px;padding-left:28px}}
-
-
-/* ===== Homepage background: sky + turquoise, coupon frame on offers ===== */
-body{background:radial-gradient(circle at 12% 8%,#e9dcc0 0,transparent 42%),radial-gradient(circle at 92% 28%,#ffd3bd 0,transparent 36%),linear-gradient(180deg,#e9dcc0,#f3f0e4) fixed}
-.tab-st{gap:8px;padding:8px 12px;font-family:Arial,Helvetica,sans-serif}
-.sdot{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%}
-.sdot svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sdot.st-amazon{background:#131921;color:#fff}.sdot.st-aliexpress{background:#DC2A00;color:#fff}
-.tab-st .sname{font-size:14px}
-.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;max-width:100%}
-.tabs::-webkit-scrollbar{display:none}
-.tabs .tab{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;justify-content:center}
-.layout>*{min-width:0}
-.nav a.nst{display:inline-flex;align-items:center;min-height:48px;gap:8px;padding:4px 0;border-bottom:3px solid transparent;font-family:Arial,Helvetica,sans-serif}
-.nav a.nst .sdot{width:26px;height:26px}
-.merchant[data-s]{display:inline-block;align-self:flex-start;padding:1px 10px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:800;line-height:1.7;margin-bottom:6px}
-.merchant[data-s=amazon]{background:#131921;color:#fff}.merchant[data-s=aliexpress]{background:#DC2A00;color:#fff}
-.drawer .dr-list>li.dr-stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0}.drawer .dr-list a.dst{flex-direction:column;justify-content:center;gap:6px;min-height:76px;margin:0;padding:8px 2px;border:1.5px solid var(--dline);border-radius:14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:800}.dst .sdot{width:34px;height:34px}.side-st{justify-content:flex-start;gap:10px}.side-st b{font-weight:700;margin-inline-end:auto}.side-st .sdot{color:inherit}.side-st .sdot.st-amazon,.side-st .sdot.st-aliexpress{color:#fff}
+@media(max-width:1000px){
+  .shelf{grid-template-columns:repeat(3,1fr)}
+  .shelf.first{grid-template-columns:repeat(5,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-24px;padding-block-end:14px;scrollbar-width:none}
+  .shelf.first::-webkit-scrollbar{display:none}
+  .first .it{scroll-snap-align:start}
+  .tg{grid-template-columns:repeat(3,1fr);row-gap:28px}
+  .tp,.vh-grid{grid-template-columns:1fr 1fr}
+  .ram{flex-direction:column;align-items:stretch}
+  .ram .cta{flex-direction:row}
+}
+@media(max-width:760px){
+  .aw{height:46px;background-size:86px 46px}
+  .wrap{padding-inline:16px}
+  .sec{margin-block-start:52px}
+  /* two rows: the logo row scrolls away, the menu button and the search stay */
+  .hdr{top:-52px}
+  .top{flex-wrap:wrap;gap:4px 10px;padding-block:4px 10px}
+  .logo{order:-1;flex-basis:100%;justify-content:flex-end;min-height:48px}
+  .lm{height:32px}.lw{height:25px}
+  .menu,.search{height:48px}.menu{width:48px}
+  .search{max-width:none}
+  .nav{overflow-x:auto;scrollbar-width:none;padding-inline:6px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding-inline:11px}
+  .hero{grid-template-columns:1fr;padding-block:20px 10px}
+  .cta .btn{flex:1 1 auto}
+  .shelf{grid-template-columns:1fr 1fr;row-gap:28px;margin-inline:-16px}
+  .shelf.first{grid-template-columns:repeat(5,44vw);margin-inline:-16px}
+  .pic,.first .pic{height:161px}
+  .lb{margin-inline:8px;padding:12px 11px 10px}
+  .lb h3{font-size:14.5px}
+  .m{font-size:25px}
+  .hd h2{font-size:26px}
+  .more{margin-inline-start:0}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;padding-inline:16px}
+  .tg b{font-size:15px}
+  .tg span{font-size:14px;line-height:1.4;display:block}
+  .ram,.bot{padding:24px 20px}
+  .bot{flex-direction:column;align-items:stretch}
+  .tp{grid-template-columns:1fr}
+  .vh-grid{gap:20px 12px}
+  .vh h3{font-size:15px}
+  .vh-play{width:32px;height:32px;inset-block-end:6px;inset-inline-end:6px}
+  .vh-play::before{inset:9px 8px 9px 12px}
+  .soc{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#deals">تخطَّ إلى العروض</a>
-<div class="top">وفّر أكثر، وادفع أقل — <b>عروض ونصائح تسوق ذكي</b></div>
-<header class="site-header">
-  <div class="wrap sh">
-    <button type="button" class="sh-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i></button>
-    <a class="sh-logo" href="/" aria-label="وفّرنا - الصفحة الرئيسية"><img class="mk" src="/logo-116.png" alt="" width="52" height="30"><img src="/wordmark-dark.png" alt="Wafferna" width="176" height="30"></a>
-    <a class="sh-tg" href="mailto:info@wafferna.com" aria-label="راسلنا عبر البريد الإلكتروني"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2.3 47.5 0.7 51.4 0.0 51.8 0.0 126.7 0.6 126.9 1.7 129.5 3.8 132.3 7.3 135.0 9.9 136.3 11.3 136.5 12.8 137.2 130.6 137.2 135.1 135.6 137.7 134.0 140.7 131.0 142.0 128.8 143.1 126.6 143.2 125.2 143.9 124.6 143.9 54.1 143.2 53.4 143.1 51.8 141.4 48.2 139.5 45.5 131.9 38.6 130.0 37.4 124.1 32.5 123.4 32.3 123.0 32.8 123.0 45.8 124.0 47.1 126.6 48.9 126.7 49.9 121.3 54.5 119.7 55.4 117.8 57.2 112.1 61.5 110.1 63.5 104.7 67.4 98.8 72.5 97.1 73.5 95.2 75.4 93.3 76.6 91.3 78.5 89.6 79.5 87.6 81.5 85.9 82.5 83.9 84.4 82.0 85.6 80.0 87.6 78.2 88.7 76.2 90.6 74.6 91.5 72.4 93.5 70.2 92.3 68.4 90.7 59.5 83.9 57.6 82.0 56.0 81.1 50.5 76.5 45.4 72.8 39.8 68.1 38.1 66.9 36.3 65.2 34.6 64.2 32.7 62.4 31.0 61.4 29.2 59.6 27.5 58.6 25.7 56.9 16.6 49.9 16.6 49.0 18.8 47.3 20.2 45.8 20.2 32.8 19.9 32.3 18.9 32.5 16.1 35.1 11.1 38.8 7.8 42.0 5.4 43.8ZM20.6 125.2 52.5 93.7 53.2 93.5 55.3 94.7 57.2 96.5 58.9 97.5 67.8 104.8 70.5 106.4 73.6 106.4 75.4 105.6 80.5 101.2 82.1 100.3 84.2 98.3 86.0 97.2 88.0 95.2 90.3 93.8 91.1 93.8 122.5 125.1 122.7 125.5 122.2 126.0 21.2 126.0 20.6 125.6ZM131.5 60.8 132.1 60.8 132.7 61.7 132.7 117.8 132.4 118.2 131.6 118.0 99.9 86.4 100.0 85.9 103.0 83.2 104.7 82.2 106.8 80.2 112.4 76.0 114.4 74.2 116.1 73.1 118.0 71.2 127.5 63.9 129.5 62.1ZM12.0 60.6 21.5 68.2 23.2 69.3 24.9 71.0 26.6 72.0 32.2 76.7 33.8 77.6 39.4 82.4 41.0 83.3 43.7 85.8 43.7 86.2 12.3 117.8 11.3 118.2 11.1 117.8 11.1 61.3 11.5 60.6ZM81.8 21.8 80.6 21.8 79.0 21.0 72.3 20.7 71.0 21.0 66.8 21.0 65.3 21.8 63.8 21.8 60.3 23.3 56.3 25.8 52.1 30.0 50.5 32.3 48.8 35.5 48.7 36.7 48.0 38.0 47.9 39.5 47.2 40.8 47.2 50.3 47.9 51.7 48.1 53.5 50.4 58.2 53.2 61.5 56.5 64.2 61.2 66.6 62.2 66.7 63.9 67.4 66.3 67.5 67.7 68.2 75.8 68.2 77.8 67.4 80.2 67.4 81.5 66.8 83.2 66.5 84.1 65.3 84.1 61.3 83.4 60.8 81.7 61.5 80.6 61.6 79.4 62.2 77.5 62.2 75.8 63.0 68.8 63.0 67.5 62.3 65.7 62.2 63.4 61.4 59.3 59.0 57.8 57.5 56.2 55.1 54.8 51.9 54.7 50.6 53.9 48.4 53.9 42.9 54.6 41.2 54.8 39.3 56.3 35.5 58.3 32.7 61.5 29.5 64.0 27.9 68.1 26.2 72.5 25.9 78.1 26.2 79.3 26.8 80.3 26.9 84.5 29.3 86.0 30.8 87.6 33.2 89.2 37.3 89.2 45.8 88.7 46.9 88.4 48.4 87.3 50.3 84.7 52.4 83.7 52.3 82.7 51.5 82.4 50.8 82.4 39.8 83.2 37.6 83.1 32.6 82.6 32.2 77.1 32.2 75.9 33.6 74.5 32.3 72.3 31.5 69.5 31.5 66.9 32.3 65.1 33.5 61.8 36.8 60.1 40.2 59.9 41.9 59.2 43.4 59.3 49.6 59.9 50.7 60.1 52.0 60.9 53.6 62.5 55.4 64.7 56.8 67.5 57.7 69.0 57.7 73.0 56.1 73.9 55.3 74.9 53.6 75.7 53.3 76.9 55.1 78.8 56.7 81.3 57.6 83.4 57.7 85.3 57.0 86.9 56.8 89.1 55.8 91.3 53.9 93.7 51.3 95.8 46.4 96.3 41.5 95.9 35.9 95.1 33.4 93.5 30.2 90.5 26.8 88.0 24.8 85.9 23.4ZM72.8 36.7 74.4 37.7 75.7 39.5 75.8 45.4 75.1 46.8 74.9 48.3 74.1 50.0 72.4 51.7 70.6 52.5 69.7 52.5 67.9 51.5 66.8 49.9 66.0 47.5 66.0 45.1 66.7 43.5 66.8 41.6 68.5 38.4 70.8 36.8ZM26.3 2.6 26.2 49.9 26.5 50.6 35.2 57.3 35.6 57.4 35.9 57.0 35.9 10.3 36.6 9.7 106.6 9.7 107.2 10.3 107.4 57.6 108.0 57.8 113.9 52.9 115.8 51.7 117.4 50.0 117.6 4.9 116.8 2.5 114.5 0.0 28.9 0.0 28.8 0.4Z"/></svg></a>
-  </div>
-</header>
+<div class="aw"></div>
+<header class="hdr"><div class="wrap top">
+<button type="button" class="menu" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6.500h16M9 12h11M4 17.500h16"/></svg></button>
+<a class="logo" href="/" aria-label="Wafferna وفّرنا، الصفحة الرئيسية"><img src="/logo-mark.svg" alt="" class="lm" width="59" height="38"><img src="/logo-word.svg" alt="" class="lw" width="177" height="30"></a>
+<div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input id="q" type="search" placeholder="ابحث في العروض المعروضة" aria-label="ابحث في العروض المعروضة" autocomplete="off"></div>
+</div></header>
 <div class="dr-ov" id="menuOv"></div>
 <div class="drawer" id="menu" role="dialog" aria-label="القائمة الرئيسية">
-  <div class="dr-top"><a class="dr-lg" href="/" aria-label="وفّرنا"><img class="mk" src="/logo-116.png" alt="" width="58" height="34" loading="lazy"><img src="/wordmark-light.png" alt="" width="200" height="34" loading="lazy"></a><button type="button" class="dr-x" id="menuX" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="dr-top"><a class="dr-lg" href="/" aria-label="وفّرنا"><img src="/logo-mark.svg" alt="" class="lm" width="50" height="32" loading="lazy"><img src="/logo-word.svg" alt="" class="lw" width="148" height="25" loading="lazy"></a><button type="button" class="dr-x" id="menuX" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <ul class="dr-list">
     <li><a href="/">الرئيسية</a></li>
     <li><a href="/#deals">العروض <span class="bdg b">الأفضل</span></a></li>
-    <li class="dr-stores"><a class="dst" href="/offers/amazon.html" aria-label="عروض أمازون"><span class="sdot st-amazon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></span>Amazon</a><a class="dst" href="/offers/aliexpress.html" aria-label="عروض علي اكسبرس"><span class="sdot st-aliexpress" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></span>AliExpress</a></li>
+    <li class="dr-stores"><a class="dst" href="/offers/amazon.html" aria-label="عروض أمازون"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg>Amazon</a><a class="dst" href="/offers/aliexpress.html" aria-label="عروض علي اكسبرس"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg>AliExpress</a></li>
     <li><details><summary>الأدوات <span class="bdg n">جديد</span></summary>
       <ul class="dr-sub"><li><a href="/tools.html">كل الأدوات</a></li><li><a href="/customs-calculator.html">حاسبة الجمارك والضريبة</a></li><li><a href="/vat-calculator.html">حاسبة الضريبة 15%</a></li><li><a href="/shipment-tracking.html">تتبع الشحنات</a></li><li><a href="/electricity-bill-2027-saudi.html">حاسبة فاتورة الكهرباء 2027</a></li><li><a href="/water-bill-2027-saudi.html">حاسبة فاتورة المياه 2027</a></li></ul></details></li>
     <li><details><summary>أدلة التسوق الذكي</summary>
@@ -412,134 +294,113 @@ body{background:radial-gradient(circle at 12% 8%,#e9dcc0 0,transparent 42%),radi
   <div class="dr-soc"><p class="dr-t">تابعنا على</p><div class="row"><a href="https://t.me/Wafferna" target="_blank" rel="noopener" aria-label="تيليجرام" title="تيليجرام"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 91.8 128.4 C 90.4 128.4 89.1 128 88 127.1 L 61.4 106.2 L 47.7 125.5 C 47.3 126.1 46.6 126.2 45.9 126 C 45.3 125.7 44.9 125.1 45 124.4 L 49.2 88.7 C 49.2 88.3 49.4 87.9 49.7 87.7 L 98.3 47.8 L 42.9 77.6 L 42.9 102 C 42.9 102.7 42.3 103.3 41.6 103.5 C 40.9 103.6 40.2 103.2 39.9 102.5 L 28.9 74 L 2.2 60 C -0.1 58.8 -1.4 56.4 -1.1 53.8 C -0.8 51.3 1 49.2 3.5 48.6 L 135.9 15.1 C 138.2 14.5 140.6 15.2 142.1 17 C 143.7 18.9 144 21.3 143 23.5 L 97.4 124.8 C 96.6 126.5 95.1 127.8 93.2 128.2 C 92.8 128.4 92.2 128.4 91.8 128.4 Z M 61 102.5 C 61.4 102.5 61.7 102.6 62 102.8 L 89.9 124.7 C 90.6 125.3 91.6 125.6 92.5 125.3 C 93.4 125.1 94.2 124.5 94.6 123.6 L 140.2 22.3 C 140.7 21.3 140.6 20 139.8 19.1 C 139 18.1 137.8 17.8 136.7 18.1 L 4.2 51.6 C 2.6 52 2 53.2 1.9 54.2 C 1.7 55.3 2.1 56.6 3.5 57.3 L 30.8 71.6 C 31.1 71.8 31.4 72 31.5 72.4 L 39.8 93.8 L 39.8 76.7 C 39.8 76.1 40.1 75.6 40.6 75.3 L 110.5 37.7 C 111.2 37.4 112.1 37.5 112.5 38.2 C 113 38.8 112.8 39.8 112.2 40.2 L 52 89.6 L 48.6 118.9 L 59.8 103.2 C 60 102.9 60.4 102.7 60.8 102.6 C 60.9 102.5 61 102.5 61 102.5 Z M 61 102.5"/></svg><span class="sr">تيليجرام</span></a><a href="https://www.whatsapp.com/channel/0029Vb9JvHR3LdQPRyYHSL22" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M 74 12 A 58 58 0 1 1 41.5 118 L 14 130 L 25 101.5 A 58 58 0 0 1 74 12 Z M 74 24 A 46 46 0 1 0 74 116 A 46 46 0 1 0 74 24 Z"/><path d="M 56 44 C 52 44 48 48 48 54 C 48 73 70 95 89 95 C 95 95 99 91 99 87 L 99 82 C 99 80 98 79 96 78 L 87 74 C 85 73 83 74 82 75 L 77 81 C 69 78 63 72 60 64 L 66 59 C 67 58 68 56 67 54 L 63 46 C 62 44 61 44 59 44 Z"/></svg><span class="sr">واتساب</span></a><a href="https://www.instagram.com/wafferna" target="_blank" rel="noopener" aria-label="إنستقرام" title="إنستقرام"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 97.3 43.5 C 94.9 43.5 93 45.5 93 47.8 C 93 50.2 94.9 52.1 97.3 52.1 C 99.7 52.1 101.6 50.2 101.6 47.8 C 101.6 45.5 99.7 43.5 97.3 43.5"/><path d="M 72 91.2 C 61.4 91.2 52.8 82.6 52.8 72 C 52.8 61.4 61.4 52.8 72 52.8 C 82.6 52.8 91.2 61.4 91.2 72 C 91.2 82.6 82.6 91.2 72 91.2 Z M 72 47.9 C 58.7 47.9 47.9 58.7 47.9 72 C 47.9 85.3 58.7 96.1 72 96.1 C 85.3 96.1 96.1 85.3 96.1 72 C 96.1 58.7 85.3 47.9 72 47.9"/><path d="M 109.7 90.9 C 109.7 101.5 101.2 110 90.6 110 L 52.8 110 C 42.2 110 33.7 101.5 33.7 90.9 L 33.7 53.1 C 33.7 42.5 42.2 34 52.8 34 L 90.6 34 C 101.2 34 109.7 42.5 109.7 53.1 Z M 90.9 28.8 L 53.1 28.8 C 39.8 28.8 29.1 39.5 29.1 52.8 L 29.1 90.6 C 29.1 103.9 39.8 114.6 53.1 114.6 L 90.9 114.6 C 104.2 114.6 114.9 103.9 114.9 90.6 L 114.9 52.8 C 114.9 39.5 104.2 28.8 90.9 28.8"/><path d="M 72 139.1 C 35 139.1 4.9 109 4.9 72 C 4.9 35 35 4.9 72 4.9 C 109 4.9 139.1 35 139.1 72 C 139.1 109 109 139.1 72 139.1 Z M 72 0 C 52.8 0 34.7 7.5 21.1 21.1 C 7.5 34.7 0 52.8 0 72 C 0 91.2 7.5 109.3 21.1 122.9 C 34.7 136.5 52.8 144 72 144 C 91.2 144 109.3 136.5 122.9 122.9 C 136.5 109.3 144 91.2 144 72 C 144 52.8 136.5 34.7 122.9 21.1 C 109.3 7.5 91.2 0 72 0"/></svg><span class="sr">إنستقرام</span></a><a href="https://x.com/Waffernaa" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 0.1 141.5 L 51.1 71.9 L 0.2 2.5 L 42.1 2.5 L 77.3 50.5 L 76.8 51.1 L 75.6 52.8 L 10.6 141.5 Z M 0.1 141.5"/><path d="M 102.1 141.5 L 72 100.5 L 41.9 141.5 L 31.4 141.5 L 133.3 2.5 L 143.8 2.5 L 92.9 71.9 L 143.9 141.5 Z M 102.1 141.5"/></svg><span class="sr">X</span></a><a href="https://www.tiktok.com/@waffernaa" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M 79 110.6 C 79 129 64 143.9 45.6 143.9 C 27.2 143.9 12.3 129 12.3 110.6 C 12.3 92.2 27.2 77.3 45.6 77.3 C 50.8 77.3 55.7 78.5 60 80.6 L 60 37.5 C 60 37.3 60 37.1 60 36.9 L 60 9.7 C 60 6.1 62 2.7 65.2 1.1 C 68.5 -0.6 72.4 -0.4 75.3 1.7 L 127.5 38.6 C 130.1 40.4 131.6 43.3 131.6 46.5 L 131.6 54.4 C 131.6 58.1 129.6 61.4 126.4 63.1 C 123.1 64.7 119.2 64.5 116.3 62.4 L 79 36 Z M 60 110.6 C 60 102.7 53.6 96.2 45.6 96.2 C 37.7 96.2 31.2 102.7 31.2 110.6 C 31.2 118.6 37.7 125 45.6 125 C 53.6 125 60 118.6 60 110.6 Z M 60 110.6"/></svg><span class="sr">تيك توك</span></a><a href="https://www.youtube.com/@wafferna" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 50.2 51.6 C 50.2 50.7 50.3 48.9 52.5 47.6 C 54.5 46.5 58.6 45.6 61 46.9 L 97 66.5 C 98.9 67.6 100.9 69.8 100.8 72.2 C 100.8 73.8 100 75.2 98.6 76 L 98.5 76 L 60.9 94.6 C 60.1 95.1 59.1 95.2 58 95.2 C 55.9 95.2 53.8 94.5 52.5 93.8 C 50.3 92.5 50.2 90.7 50.2 89.8 Z M 29.7 120.2 L 113.5 120.2 C 129.9 120.2 143.8 106.1 143.8 89.8 L 143.8 50.7 C 143.8 34.4 129.9 23.8 113.5 23.8 L 29.7 23.8 C 13.4 23.8 0.2 34.4 0.2 50.7 L 0.2 89.8 C 0.2 106.1 13.4 120.2 29.7 120.2"/></svg><span class="sr">يوتيوب</span></a><a href="https://www.snapchat.com/add/wafferna" target="_blank" rel="noopener" aria-label="سناب شات" title="سناب شات"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path class="in" d="M 133.2 105.7 C 111.1 95 107.6 78.5 107.4 77.3 C 107.2 75.8 107 74.7 108.6 73.2 C 110.2 71.7 117.2 67.4 119.2 66 C 122.4 63.8 123.8 61.5 122.7 58.8 C 122 56.9 120.2 56.2 118.4 56.2 C 117.8 56.2 117.2 56.2 116.6 56.4 C 113.1 57.1 109.7 58.9 107.7 59.4 C 107.5 59.4 107.2 59.5 107 59.5 C 105.9 59.5 105.5 59 105.6 57.7 C 105.9 53.9 106.4 46.4 105.8 39.3 C 104.9 29.7 101.8 24.9 98.1 20.6 C 96.3 18.6 88 9.8 72 9.8 C 56 9.8 47.7 18.6 45.9 20.6 C 42.2 24.8 39.1 29.6 38.3 39.3 C 37.7 46.3 38.2 53.8 38.4 57.7 C 38.5 58.9 38.1 59.4 37.1 59.4 C 36.8 59.4 36.6 59.4 36.3 59.3 C 34.4 58.9 30.9 57.1 27.4 56.3 C 26.8 56.2 26.2 56.1 25.7 56.1 C 23.8 56.1 22 56.9 21.3 58.8 C 20.2 61.5 21.7 63.8 24.9 66 C 26.8 67.4 33.8 71.7 35.4 73.1 C 37 74.6 36.8 75.8 36.6 77.3 C 36.5 78.5 32.9 95 10.9 105.7 C 9.6 106.3 7.4 107.6 11.3 109.8 C 17.4 113.2 21.4 112.8 24.6 114.8 C 27.2 116.6 25.6 120.3 27.6 121.6 C 30 123.3 37 121.5 46.2 124.5 C 53.8 127 58.5 134.1 72 134.1 C 85.6 134.1 90.4 127 97.9 124.5 C 107 121.5 114.1 123.3 116.5 121.6 C 118.4 120.3 116.8 116.6 119.5 114.8 C 122.6 112.8 126.7 113.2 132.8 109.8 C 136.7 107.7 134.5 106.3 133.2 105.7 Z M 133.2 105.7"/><path d="M 142.8 104.5 C 141.8 101.8 139.9 100.3 137.7 99.1 C 137.3 98.9 137 98.7 136.7 98.6 C 136 98.2 135.4 97.9 134.7 97.6 C 128 94 122.8 89.5 119.1 84.2 C 118.1 82.7 117.2 81.2 116.5 79.5 C 116.2 78.6 116.2 78.1 116.4 77.6 C 116.6 77.3 116.9 77 117.3 76.8 C 118.4 76 119.6 75.2 120.4 74.7 C 121.8 73.8 123 73 123.7 72.5 C 126.5 70.6 128.4 68.6 129.6 66.3 C 130.4 64.7 130.9 63 131 61.2 C 131.1 59.4 130.8 57.6 130.2 55.9 C 128.4 51.1 123.8 48.2 118.4 48.2 C 117.2 48.2 116.1 48.3 114.9 48.5 C 114.6 48.6 114.3 48.7 114 48.7 C 114.1 45.5 114 42 113.7 38.6 C 112.7 26.6 108.5 20.3 104.1 15.3 C 101.3 12.2 98 9.6 94.4 7.5 C 87.7 3.7 80.2 1.8 72 1.8 C 63.8 1.8 56.3 3.7 49.7 7.5 C 46 9.6 42.7 12.2 39.9 15.4 C 35.5 20.4 31.3 26.7 30.3 38.6 C 30 42 29.9 45.5 30 48.8 C 29.7 48.7 29.4 48.6 29.1 48.5 C 28 48.3 26.8 48.2 25.7 48.2 C 20.2 48.2 15.6 51.2 13.8 55.9 C 13.2 57.6 12.9 59.4 13 61.2 C 13.1 63 13.6 64.7 14.4 66.3 C 15.6 68.6 17.5 70.6 20.3 72.6 C 21 73.1 22.2 73.8 23.6 74.7 C 24.4 75.2 25.5 76 26.6 76.7 C 27 77 27.3 77.3 27.6 77.7 C 27.8 78.2 27.8 78.7 27.5 79.6 C 26.7 81.2 25.9 82.8 24.9 84.3 C 21.3 89.4 16.2 93.8 9.8 97.4 C 6.3 99.2 2.7 100.4 1.2 104.5 C 0.1 107.6 0.8 111.1 3.7 114.1 C 4.8 115.2 6 116.1 7.4 116.8 C 10.2 118.4 13.2 119.6 16.3 120.4 C 16.9 120.6 17.5 120.8 18.1 121.2 C 19.1 122.1 19 123.5 20.4 125.5 C 21.1 126.6 22 127.5 23 128.2 C 26 130.3 29.3 130.4 32.8 130.5 C 35.9 130.6 39.5 130.8 43.6 132.1 C 45.3 132.7 47.1 133.8 49.1 135 C 54 138.1 60.8 142.2 72 142.2 C 83.2 142.2 90 138 94.9 135 C 97 133.8 98.7 132.7 100.4 132.1 C 104.5 130.8 108.1 130.6 111.2 130.5 C 114.7 130.4 118 130.3 121 128.2 C 122.2 127.4 123.2 126.3 124 125 C 125 123.2 125 122 125.9 121.2 C 126.4 120.9 127 120.6 127.6 120.4 C 130.8 119.6 133.8 118.4 136.6 116.8 C 138.1 116.1 139.3 115.1 140.4 113.8 L 140.5 113.8 C 143.2 110.9 143.9 107.5 142.8 104.5 Z M 132.8 109.8 C 126.7 113.2 122.6 112.8 119.5 114.9 C 116.8 116.6 118.4 120.3 116.4 121.7 C 114.1 123.3 107 121.5 97.9 124.5 C 90.4 127 85.5 134.2 72 134.2 C 58.5 134.2 53.8 127 46.1 124.5 C 37 121.5 30 123.3 27.6 121.6 C 25.6 120.3 27.2 116.6 24.5 114.8 C 21.4 112.8 17.3 113.2 11.2 109.8 C 7.4 107.7 9.6 106.4 10.9 105.7 C 32.9 95.1 36.4 78.6 36.6 77.3 C 36.8 75.9 37 74.7 35.4 73.2 C 33.8 71.7 26.8 67.4 24.9 66 C 21.6 63.8 20.2 61.6 21.3 58.8 C 22 56.9 23.8 56.2 25.6 56.2 C 26.2 56.2 26.8 56.2 27.4 56.4 C 30.9 57.1 34.3 58.9 36.3 59.4 C 36.6 59.4 36.8 59.5 37.1 59.5 C 38.1 59.5 38.5 58.9 38.4 57.7 C 38.2 53.9 37.6 46.4 38.2 39.3 C 39.1 29.7 42.2 24.9 45.9 20.7 C 47.7 18.6 56 9.8 72 9.8 C 88 9.8 96.3 18.6 98.1 20.6 C 101.8 24.8 104.9 29.6 105.8 39.3 C 106.4 46.3 105.8 53.8 105.6 57.7 C 105.5 59 105.9 59.4 106.9 59.4 C 107.2 59.4 107.4 59.4 107.7 59.3 C 109.7 58.9 113.1 57.1 116.6 56.3 C 117.2 56.2 117.8 56.1 118.4 56.1 C 120.2 56.1 122 56.9 122.7 58.8 C 123.8 61.5 122.4 63.8 119.1 66 C 117.2 67.4 110.2 71.7 108.6 73.1 C 107 74.6 107.2 75.8 107.4 77.3 C 107.6 78.5 111.1 95 133.2 105.7 C 134.5 106.3 136.7 107.7 132.8 109.8 Z M 132.8 109.8"/></svg><span class="sr">سناب شات</span></a><a href="mailto:info@wafferna.com" aria-label="البريد الإلكتروني" title="البريد الإلكتروني"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2.3 47.5 0.7 51.4 0.0 51.8 0.0 126.7 0.6 126.9 1.7 129.5 3.8 132.3 7.3 135.0 9.9 136.3 11.3 136.5 12.8 137.2 130.6 137.2 135.1 135.6 137.7 134.0 140.7 131.0 142.0 128.8 143.1 126.6 143.2 125.2 143.9 124.6 143.9 54.1 143.2 53.4 143.1 51.8 141.4 48.2 139.5 45.5 131.9 38.6 130.0 37.4 124.1 32.5 123.4 32.3 123.0 32.8 123.0 45.8 124.0 47.1 126.6 48.9 126.7 49.9 121.3 54.5 119.7 55.4 117.8 57.2 112.1 61.5 110.1 63.5 104.7 67.4 98.8 72.5 97.1 73.5 95.2 75.4 93.3 76.6 91.3 78.5 89.6 79.5 87.6 81.5 85.9 82.5 83.9 84.4 82.0 85.6 80.0 87.6 78.2 88.7 76.2 90.6 74.6 91.5 72.4 93.5 70.2 92.3 68.4 90.7 59.5 83.9 57.6 82.0 56.0 81.1 50.5 76.5 45.4 72.8 39.8 68.1 38.1 66.9 36.3 65.2 34.6 64.2 32.7 62.4 31.0 61.4 29.2 59.6 27.5 58.6 25.7 56.9 16.6 49.9 16.6 49.0 18.8 47.3 20.2 45.8 20.2 32.8 19.9 32.3 18.9 32.5 16.1 35.1 11.1 38.8 7.8 42.0 5.4 43.8ZM20.6 125.2 52.5 93.7 53.2 93.5 55.3 94.7 57.2 96.5 58.9 97.5 67.8 104.8 70.5 106.4 73.6 106.4 75.4 105.6 80.5 101.2 82.1 100.3 84.2 98.3 86.0 97.2 88.0 95.2 90.3 93.8 91.1 93.8 122.5 125.1 122.7 125.5 122.2 126.0 21.2 126.0 20.6 125.6ZM131.5 60.8 132.1 60.8 132.7 61.7 132.7 117.8 132.4 118.2 131.6 118.0 99.9 86.4 100.0 85.9 103.0 83.2 104.7 82.2 106.8 80.2 112.4 76.0 114.4 74.2 116.1 73.1 118.0 71.2 127.5 63.9 129.5 62.1ZM12.0 60.6 21.5 68.2 23.2 69.3 24.9 71.0 26.6 72.0 32.2 76.7 33.8 77.6 39.4 82.4 41.0 83.3 43.7 85.8 43.7 86.2 12.3 117.8 11.3 118.2 11.1 117.8 11.1 61.3 11.5 60.6ZM81.8 21.8 80.6 21.8 79.0 21.0 72.3 20.7 71.0 21.0 66.8 21.0 65.3 21.8 63.8 21.8 60.3 23.3 56.3 25.8 52.1 30.0 50.5 32.3 48.8 35.5 48.7 36.7 48.0 38.0 47.9 39.5 47.2 40.8 47.2 50.3 47.9 51.7 48.1 53.5 50.4 58.2 53.2 61.5 56.5 64.2 61.2 66.6 62.2 66.7 63.9 67.4 66.3 67.5 67.7 68.2 75.8 68.2 77.8 67.4 80.2 67.4 81.5 66.8 83.2 66.5 84.1 65.3 84.1 61.3 83.4 60.8 81.7 61.5 80.6 61.6 79.4 62.2 77.5 62.2 75.8 63.0 68.8 63.0 67.5 62.3 65.7 62.2 63.4 61.4 59.3 59.0 57.8 57.5 56.2 55.1 54.8 51.9 54.7 50.6 53.9 48.4 53.9 42.9 54.6 41.2 54.8 39.3 56.3 35.5 58.3 32.7 61.5 29.5 64.0 27.9 68.1 26.2 72.5 25.9 78.1 26.2 79.3 26.8 80.3 26.9 84.5 29.3 86.0 30.8 87.6 33.2 89.2 37.3 89.2 45.8 88.7 46.9 88.4 48.4 87.3 50.3 84.7 52.4 83.7 52.3 82.7 51.5 82.4 50.8 82.4 39.8 83.2 37.6 83.1 32.6 82.6 32.2 77.1 32.2 75.9 33.6 74.5 32.3 72.3 31.5 69.5 31.5 66.9 32.3 65.1 33.5 61.8 36.8 60.1 40.2 59.9 41.9 59.2 43.4 59.3 49.6 59.9 50.7 60.1 52.0 60.9 53.6 62.5 55.4 64.7 56.8 67.5 57.7 69.0 57.7 73.0 56.1 73.9 55.3 74.9 53.6 75.7 53.3 76.9 55.1 78.8 56.7 81.3 57.6 83.4 57.7 85.3 57.0 86.9 56.8 89.1 55.8 91.3 53.9 93.7 51.3 95.8 46.4 96.3 41.5 95.9 35.9 95.1 33.4 93.5 30.2 90.5 26.8 88.0 24.8 85.9 23.4ZM72.8 36.7 74.4 37.7 75.7 39.5 75.8 45.4 75.1 46.8 74.9 48.3 74.1 50.0 72.4 51.7 70.6 52.5 69.7 52.5 67.9 51.5 66.8 49.9 66.0 47.5 66.0 45.1 66.7 43.5 66.8 41.6 68.5 38.4 70.8 36.8ZM26.3 2.6 26.2 49.9 26.5 50.6 35.2 57.3 35.6 57.4 35.9 57.0 35.9 10.3 36.6 9.7 106.6 9.7 107.2 10.3 107.4 57.6 108.0 57.8 113.9 52.9 115.8 51.7 117.4 50.0 117.6 4.9 116.8 2.5 114.5 0.0 28.9 0.0 28.8 0.4Z"/></svg><span class="sr">البريد الإلكتروني</span></a></div></div>
   <div class="dr-ft">© وفّرنا Wafferna · وفّر أكثر، وادفع أقل<br>بعض الروابط تسويقية، وقد نحصل على عمولة دون تكلفة إضافية عليك.</div>
 </div>
-<div class="searchbar"><div class="wrap"><div class="search" role="search"><input id="q" type="search" placeholder="ابحث في العروض المعروضة..." aria-label="ابحث في العروض المعروضة" autocomplete="off"></div></div></div>
-<nav class="nav" aria-label="الأقسام"><div class="wrap nav-inner">
-<a class="on" href="/" aria-current="page">الرئيسية</a><a class="nst" href="/offers/amazon.html" aria-label="عروض Amazon"><span class="sdot st-amazon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></span>Amazon</a><a class="nst" href="/offers/aliexpress.html" aria-label="عروض AliExpress"><span class="sdot st-aliexpress" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></span>AliExpress</a><a href="/tips.html">نصائح التسوق</a><a href="/customs-calculator.html">حاسبة الجمارك</a><a href="/videos.html">فيديوهات</a>
-</div></nav>
-<a class="sale-bar" href="/offers/aliexpress.html">🛍️ عروض علي اكسبرس اليوم، بأسعار تستاهل ←</a>
+<nav class="nav wrap" aria-label="الأقسام"><a class="on" href="/" aria-current="page">الرئيسية</a><a href="/offers/amazon.html">Amazon</a><a href="/offers/aliexpress.html">AliExpress</a><a href="/tips.html">نصائح التسوق</a><a href="/customs-calculator.html">حاسبة الجمارك</a><a href="/videos.html">فيديوهات</a></nav>
 <main class="wrap" id="main">
 <section class="hero">
-<div class="hero-txt">
 <h1>عروض وخصومات أمازون وعلي اكسبرس في السعودية</h1>
-<p><b>وفّرنا: وفّر أكثر، وادفع أقل.</b> عروض مختارة من أمازون وعلي اكسبرس، ونصائح تكشف الخصم الوهمي والمتجر المزيّف، لتعرف إذا المنتج يستاهل سعره قبل ما تدفع.</p>
-<div class="cta"><a class="btn" href="#deals">تصفّح أحدث العروض</a><a class="btn ghost" href="/real-discount.html">تحقق من الخصم قبل الدفع</a><a class="btn ghost" href="/amazon-aliexpress-comparison.html">قارن أمازون وعلي اكسبرس</a></div>
-</div>
-<!--HERO--><div class="hero-tk"><a class="ticket" href="/offers/offer-amzB09LD9LLKF.html"><span class="t-img"><img src="/offers/img/offer-amzB09LD9LLKF.jpg" width="720" height="480" alt="طقم MIBRU لتقطير القهوة V60 اليدوي يضم قمعاً وسيرفراً زجاجياً بسعة 600 مل" decoding="async" fetchpriority="high"></span><span class="t-body"><span class="t-tag">أحدث إضافة · Amazon</span><b class="t-title">طقم MIBRU لتقطير القهوة V60 اليدوي 600 مل</b></span><span class="t-stub"><span class="t-prices"><span class="t-new">39.95 ر.س</span></span></span></a></div><!--/HERO-->
+<div><p><b>وفّرنا: وفّر أكثر، وادفع أقل.</b> عروض مختارة من أمازون وعلي اكسبرس، ونصائح تكشف الخصم الوهمي والمتجر المزيّف، لتعرف إذا المنتج يستاهل سعره قبل ما تدفع.</p>
+<div class="cta"><a class="btn" href="#deals">تصفّح أحدث العروض</a><a class="btn alt" href="/real-discount.html">تحقق من الخصم قبل الدفع</a></div></div>
 </section>
-<div class="tools">
-<a class="tool" href="/water-bill-2027-saudi.html"><b>فاتورة المياه</b><span>احسبها بتعرفة 2027</span></a>
-<a class="tool" href="/electricity-bill-2027-saudi.html"><b>فاتورة الكهرباء</b><span>احسبها بتعرفة 2027</span></a>
-<a class="tool" href="/customs-calculator.html"><b>حاسبة الجمارك</b><span>اعرف الرسوم قبل الشحن</span></a>
-<a class="tool" href="/vat-calculator.html"><b>ضريبة 15%</b><span>احسب السعر شامل الضريبة</span></a>
-<a class="tool" href="/shipment-tracking.html"><b>تتبع شحنتك</b><span>من أي متجر</span></a>
-<a class="tool" href="/discount-calculator.html"><b>حاسبة الخصم</b><span>اعرف السعر بعد الخصم</span></a>
+<section aria-labelledby="new-t"><h2 class="sr" id="new-t">آخر ما وصل الرف</h2>
+<div class="shelf first" id="first">
+<!--HERO-->
+<article class="it"><a class="pic" href="/offers/offer-amzB09LD9LLKF.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB09LD9LLKF.webp?v=08df9f37" width="329" height="380" alt="طقم MIBRU لتقطير القهوة V60 اليدوي يضم قمعاً وسيرفراً زجاجياً بسعة 600 مل" fetchpriority="high" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB09LD9LLKF.html">طقم MIBRU لتقطير القهوة V60 اليدوي 600 مل</a></h3><p class="pr"><bdi class="m">39<sup>.95</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B09LD9LLKF?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: طقم MIBRU لتقطير القهوة V60 اليدوي 600 مل"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB09HXDMBTC.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB09HXDMBTC.webp?v=dadbc258" width="364" height="380" alt="عبوة بطاريات Duracell ألكالاين AAA تحتوي على 20 حبة بجهد 1.5 فولت" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB09HXDMBTC.html">بطاريات Duracell ألكالاين AAA 20 حبة 1.5 فولت</a></h3><p class="pr"><bdi class="m">45 <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B09HXDMBTC?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: بطاريات Duracell ألكالاين AAA 20 حبة 1.5 فولت"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB07TKKDYN3.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB07TKKDYN3.webp?v=53cbd14b" width="212" height="380" alt="ماكينة قهوة تقطير BLACK+DECKER بوعاء زجاجي سعة 1.5 لتر" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB07TKKDYN3.html">ماكينة قهوة تقطير 12 كوب بمؤقت 24 ساعة</a></h3><p class="pr"><bdi class="m">129 <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B07TKKDYN3?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: ماكينة قهوة تقطير 12 كوب بمؤقت 24 ساعة"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-1005010214865683.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005010214865683.webp?v=100aaf59" width="315" height="380" alt="محفظة نسائية بسيطة مع فتحات للبطاقات وجيب للعملات المعدنية" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005010214865683.html">محفظة نسائية بحماية RFID وجيب للعملات</a></h3><p class="pr"><bdi class="m">40<sup>.58</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://s.click.aliexpress.com/e/_c2IOhQ7m" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: محفظة نسائية بحماية RFID وجيب للعملات"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB08D6NCQ1Z.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB08D6NCQ1Z.webp?v=1c9c2850" width="347" height="380" alt="كيبل شحن Type C من UGREEN بطول 2 متر وقدرة 100 واط في عبوة من قطعتين" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB08D6NCQ1Z.html">كيبل شحن Type C من UGREEN 2 متر 100 واط</a></h3><p class="pr"><bdi class="m">68<sup>.99</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B08D6NCQ1Z?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: كيبل شحن Type C من UGREEN 2 متر 100 واط"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<!--/HERO-->
+</div></section>
+<section class="sec" aria-labelledby="tools-t">
+<div class="hd"><h2 id="tools-t">احسبها قبل تدفع</h2><a class="more" href="/tools.html">كل الأدوات</a></div>
+<div class="tg">
+<a href="/water-bill-2027-saudi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s6.5 6.6 6.5 11.2A6.5 6.5 0 0 1 12 21a6.5 6.5 0 0 1-6.5-6.8C5.5 9.6 12 3 12 3Z"/><path d="M9 14.5a3 3 0 0 0 2.6 2.9"/></svg><b>فاتورة المياه</b><span>احسبها بتعرفة 2027</span></a>
+<a href="/electricity-bill-2027-saudi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 2.8 5 13.6h6l-1 7.6 8-10.800h-6z"/></svg><b>فاتورة الكهرباء</b><span>احسبها بتعرفة 2027</span></a>
+<a href="/customs-calculator.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 8 4.200v9.600L12 21l-8-4.200V7.200z"/><path d="m4 7.200 8 4.300 8-4.300M12 11.500V21M8 5.100l8 4.300"/></svg><b>حاسبة الجمارك</b><span>اعرف الرسوم قبل الشحن</span></a>
+<a href="/vat-calculator.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.800"/><circle cx="16" cy="16" r="2.800"/><path d="M18.500 5.500 5.500 18.500"/></svg><b>ضريبة 15%</b><span>احسب السعر شامل الضريبة</span></a>
+<a href="/shipment-tracking.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.500 6h11v10.500h-11zM13.500 10h4.300l3.700 3.400v3.100h-8z"/><circle cx="7" cy="17.500" r="2"/><circle cx="17" cy="17.500" r="2"/></svg><b>تتبع شحنتك</b><span>من أي متجر</span></a>
+<a href="/discount-calculator.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11.800 3H20.500v8.700L12 20.200a1.500 1.500 0 0 1-2.100 0l-6.600-6.600a1.500 1.500 0 0 1 0-2.100z"/><circle cx="16.200" cy="7.300" r="1.400"/></svg><b>حاسبة الخصم</b><span>اعرف السعر بعد الخصم</span></a>
 </div>
-<section class="e11" aria-labelledby="e11-t">
-<div class="e11-txt"><span class="eyebrow">الموسم الجاي</span><h2 id="e11-t">عروض رمضان 2027</h2><p>رمضان متوقع فلكياً الاثنين 8 فبراير، وتخفيضاته بدأت السنة الماضية قبله. اعرف <a href="/ramadan-offers-2027.html">متى تبدأ عروض رمضان في أمازون وعلي إكسبرس</a>، وجهّز قائمتك من الحين. الأسعار والتوفر تتغير من المتجر، فتأكد منها قبل الدفع.</p></div>
-<div class="e11-btns"><a class="obtn st-amazon" href="https://www.amazon.sa/deals?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>عروض Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c3ajOrOP" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>عروض AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div>
 </section>
-
-<div class="aff-banner"><a href="https://amazon.sa/b?node=27972163031&amp;tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener"><img src="/covers/amazon-resale-banner-750.webp" srcset="/covers/amazon-resale-banner-750.webp 750w, /covers/amazon-resale-banner-1500.webp 1500w" sizes="(max-width:760px) 92vw, 725px" width="1500" height="250" alt="أمازون ريسيل: منتجات كالجديدة بسعر أقل، مع خصم إضافي 20% عند الدفع" loading="lazy" decoding="async"></a></div>
-<span id="offers" class="anch"></span>
-<section class="layout" id="deals">
-<aside class="sidebar" aria-label="تصفح الأقسام">
-<h2>تصفح الأقسام</h2>
-<a class="side-link" href="/offers/">كل العروض <span>←</span></a>
-<a class="side-link" href="/offers/big-discounts.html">أكبر الخصومات <span>←</span></a>
-<a class="side-link" href="/offers/under-100.html">أقل من 100 <span>←</span></a>
-<a class="side-link" href="/offers/under-50.html">أقل من 50 <span>←</span></a>
-<hr>
-<h2>تصفح حسب المتجر</h2>
-<a class="side-link side-st" href="/offers/amazon.html"><span class="sdot st-amazon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></span><b>عروض أمازون</b> <span>←</span></a>
-<a class="side-link side-st" href="/offers/aliexpress.html"><span class="sdot st-aliexpress" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></span><b>عروض علي اكسبرس</b> <span>←</span></a>
-<hr>
-<h2>أدلة حسب الموضوع</h2>
-<a class="side-link" href="/tools.html">أدوات التسوق الذكي <span>←</span></a>
-<a class="side-link" href="/customs-shipping.html">الجمارك والشحن والاسترجاع <span>←</span></a>
-<a class="side-link" href="/scam-protection.html">الحماية من الاحتيال <span>←</span></a>
-<a class="side-link" href="/payment-installments.html">الدفع والتقسيط <span>←</span></a>
-<a class="side-link" href="/aliexpress-saudi-guide.html">دليل علي إكسبرس <span>←</span></a>
-<a class="side-link" href="/amazon-saudi-guide.html">دليل أمازون <span>←</span></a>
-<a class="side-link" href="/consumer-rights-saudi.html">حقوق المستهلك <span>←</span></a>
-<hr>
-<h2>عن وفّرنا</h2>
-<p>نشارك عروضاً ونصائح ومقارنات لمساعدتك على قرار شراء أفضل. بعض الروابط روابط تسويق بالعمولة دون أي تكلفة إضافية عليك.</p>
-</aside>
-<div>
-<div class="section-head"><div><h2>أحدث العروض والخصومات</h2><p>منتجات مختارة تتحدث تلقائياً. الأسعار قد تتغير، فتأكد منها في صفحة المتجر.</p></div></div>
-<div class="tabs"><a class="tab on" href="/offers/" aria-current="true">كل العروض</a><a class="tab" href="/offers/big-discounts.html">أكبر الخصومات</a><a class="tab" href="/offers/under-100.html">أقل من 100</a><a class="tab" href="/offers/under-50.html">أقل من 50</a></div>
-<div class="cards" id="cards">
+<section class="sec ram" aria-labelledby="ram-t">
+<div><h2 id="ram-t">عروض رمضان 2027</h2><p>رمضان متوقع فلكياً الاثنين 8 فبراير، وتخفيضاته بدأت السنة الماضية قبله. اعرف <a href="/ramadan-offers-2027.html">متى تبدأ عروض رمضان في أمازون وعلي إكسبرس</a>، وجهّز قائمتك من الحين. الأسعار والتوفر تتغير من المتجر، فتأكد منها قبل الدفع.</p></div>
+<div class="cta"><a class="btn" href="https://www.amazon.sa/deals?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>عروض Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="btn" href="https://s.click.aliexpress.com/e/_c3ajOrOP" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>عروض AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div>
+</section>
+<span id="offers"></span>
+<section class="sec" id="deals" aria-labelledby="deals-t">
+<div class="hd"><h2 id="deals-t">أحدث العروض والخصومات</h2><p>منتجات مختارة تتحدث تلقائياً. الأسعار قد تتغير، فتأكد منها في صفحة المتجر.</p><a class="more" href="/offers/">كل العروض</a></div>
+<div class="tabs"><a class="on" href="/offers/">كل العروض</a><a href="/offers/big-discounts.html">أكبر الخصومات</a><a href="/offers/under-100.html">أقل من 100</a><a href="/offers/under-50.html">أقل من 50</a></div>
+<div class="shelf" id="cards">
 <!--CARDS-->
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB09LD9LLKF.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB09LD9LLKF.jpg" srcset="/offers/img/offer-amzB09LD9LLKF-400.webp 400w, /offers/img/offer-amzB09LD9LLKF.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="480" alt="طقم MIBRU لتقطير القهوة V60 اليدوي يضم قمعاً وسيرفراً زجاجياً بسعة 600 مل" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB09LD9LLKF.html">طقم MIBRU لتقطير القهوة V60 اليدوي 600 مل</a></h3><div class="pr"><span class="price">39.95 ر.س</span></div><a class="obtn st-amazon" href="https://www.amazon.sa/dp/B09LD9LLKF?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB09LD9LLKF.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-1005012801288647.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-1005012801288647.jpg" srcset="/offers/img/offer-1005012801288647-400.webp 400w, /offers/img/offer-1005012801288647.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="720" alt="محطة شحن ذكية YZ لتسلا مثبتة في السيارة مع منفذ USB لشحن الأجهزة" loading="lazy" decoding="async"><span class="pill">خصم 52%</span></a><div class="deal-body"><span class="merchant" data-s="aliexpress">AliExpress</span><h3><a href="/offers/offer-1005012801288647.html">محطة شحن ذكية YZ لتسلا للسيارة 65 واط</a></h3><div class="pr"><span class="price">179.96 ر.س</span><s class="old">374.89 ر.س</s></div><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c3lTPEVK" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-1005012801288647.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB09HXDMBTC.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB09HXDMBTC.jpg" srcset="/offers/img/offer-amzB09HXDMBTC-400.webp 400w, /offers/img/offer-amzB09HXDMBTC.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="480" alt="عبوة بطاريات Duracell ألكالاين AAA تحتوي على 20 حبة بجهد 1.5 فولت" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB09HXDMBTC.html">بطاريات Duracell ألكالاين AAA 20 حبة 1.5 فولت</a></h3><div class="pr"><span class="price">45 ر.س</span></div><a class="obtn st-amazon" href="https://www.amazon.sa/dp/B09HXDMBTC?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB09HXDMBTC.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-1005007662593519.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-1005007662593519.jpg" srcset="/offers/img/offer-1005007662593519-400.webp 400w, /offers/img/offer-1005007662593519.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="655" alt="حذاء كاجوال جلد بنعل سميك وفتحة ضحلة للاستخدام اليومي والدراسة" loading="lazy" decoding="async"><span class="pill">خصم 39%</span></a><div class="deal-body"><span class="merchant" data-s="aliexpress">AliExpress</span><h3><a href="/offers/offer-1005007662593519.html">أحذية كاجوال جلد للدراسة والمشي اليومي</a></h3><div class="pr"><span class="price">232.09 ر.س</span><s class="old">380.47 ر.س</s></div><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c3EM73Eo" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-1005007662593519.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB07TKKDYN3.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB07TKKDYN3.jpg" srcset="/offers/img/offer-amzB07TKKDYN3-400.webp 400w, /offers/img/offer-amzB07TKKDYN3.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="480" alt="ماكينة قهوة تقطير BLACK+DECKER بوعاء زجاجي سعة 1.5 لتر" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB07TKKDYN3.html">ماكينة قهوة تقطير 12 كوب بمؤقت 24 ساعة</a></h3><div class="pr"><span class="price">129 ر.س</span></div><a class="obtn st-amazon" href="https://www.amazon.sa/dp/B07TKKDYN3?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB07TKKDYN3.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-1005010214865683.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-1005010214865683.jpg" srcset="/offers/img/offer-1005010214865683-400.webp 400w, /offers/img/offer-1005010214865683.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="720" alt="محفظة نسائية بسيطة مع فتحات للبطاقات وجيب للعملات المعدنية" loading="lazy" decoding="async"><span class="pill">خصم 0%</span></a><div class="deal-body"><span class="merchant" data-s="aliexpress">AliExpress</span><h3><a href="/offers/offer-1005010214865683.html">محفظة نسائية بحماية RFID وجيب للعملات</a></h3><div class="pr"><span class="price">40.58 ر.س</span><s class="old">40.69 ر.س</s></div><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c2IOhQ7m" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-1005010214865683.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-1005012744539439.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-1005012744539439.jpg" srcset="/offers/img/offer-1005012744539439-400.webp 400w, /offers/img/offer-1005012744539439.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="720" alt="كاميرا لوحة القيادة 70mai A900 مثبتة على الزجاج الأمامي للسيارة" loading="lazy" decoding="async"><span class="pill">خصم 58%</span></a><div class="deal-body"><span class="merchant" data-s="aliexpress">AliExpress</span><h3><a href="/offers/offer-1005012744539439.html">كاميرا لوحة القيادة 70mai A900 4K مزدوجة</a></h3><div class="pr"><span class="price">584.70 ر.س</span><s class="old">1406.18 ر.س</s></div><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c4mF97CM" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-1005012744539439.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB08D6NCQ1Z.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB08D6NCQ1Z.jpg" srcset="/offers/img/offer-amzB08D6NCQ1Z-400.webp 400w, /offers/img/offer-amzB08D6NCQ1Z.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="480" alt="كيبل شحن Type C من UGREEN بطول 2 متر وقدرة 100 واط في عبوة من قطعتين" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB08D6NCQ1Z.html">كيبل شحن Type C من UGREEN 2 متر 100 واط</a></h3><div class="pr"><span class="price">68.99 ر.س</span></div><a class="obtn st-amazon" href="https://www.amazon.sa/dp/B08D6NCQ1Z?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB08D6NCQ1Z.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-1005005698308336.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-1005005698308336.jpg" srcset="/offers/img/offer-1005005698308336-400.webp 400w, /offers/img/offer-1005005698308336.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="720" alt="زوج أربطة أحذية قطن بألوان أبيض وأسود ووردي" loading="lazy" decoding="async"><span class="pill">خصم 3%</span></a><div class="deal-body"><span class="merchant" data-s="aliexpress">AliExpress</span><h3><a href="/offers/offer-1005005698308336.html">أربطة أحذية قطن للرياضة وكرة السلة والاستخدام اليومي</a></h3><div class="pr"><span class="price">17.96 ر.س</span><s class="old">18.60 ر.س</s></div><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c3L8UZ9I" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-1005005698308336.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB0B8NN89VS.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB0B8NN89VS.jpg" srcset="/offers/img/offer-amzB0B8NN89VS-400.webp 400w, /offers/img/offer-amzB0B8NN89VS.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="480" alt="ماكينة قهوة Nespresso Vertuo Pop من Krups باللون الأبيض جوز الهند على كاونتر المطبخ" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB0B8NN89VS.html">ماكينة قهوة Nespresso Vertuo Pop أبيض جوز الهند</a></h3><div class="pr"><span class="price">326.42 ر.س</span></div><a class="obtn st-amazon" href="https://www.amazon.sa/dp/B0B8NN89VS?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB0B8NN89VS.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB0D3Z1TSLT.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB0D3Z1TSLT.jpg" srcset="/offers/img/offer-amzB0D3Z1TSLT-400.webp 400w, /offers/img/offer-amzB0D3Z1TSLT.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="703" height="800" alt="حذاء بوما فليكس فوكس لايت الرياضي بتصميم بسيط" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB0D3Z1TSLT.html">حذاء بوما فليكس فوكس لايت للمشي اليومي</a></h3><a class="obtn st-amazon" href="https://link.amazon/B0iXCRSWy" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB0D3Z1TSLT.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-32826136081.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-32826136081.jpg" srcset="/offers/img/offer-32826136081-400.webp 400w, /offers/img/offer-32826136081.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="720" alt="محفظة جلد أصلي للرجال بنقشة التمساح مع خيار تخصيص حرف واحد" loading="lazy" decoding="async"><span class="pill">خصم 20%</span></a><div class="deal-body"><span class="merchant" data-s="aliexpress">AliExpress</span><h3><a href="/offers/offer-32826136081.html">محفظة جلد أصلي رجالي بنقشة التمساح وتخصيص حرف</a></h3><div class="pr"><span class="price">93.34 ر.س</span><s class="old">116.66 ر.س</s></div><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c3fCZrFy" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-32826136081.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB0BW636KF8.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB0BW636KF8.jpg" srcset="/offers/img/offer-amzB0BW636KF8-400.webp 400w, /offers/img/offer-amzB0BW636KF8.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="480" alt="كيس تخزين أحذية سكاي تاتش أسود من قماش غير منسوج مع نافذة شفافة ورباط سحب" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB0BW636KF8.html">أكياس تخزين أحذية مقاومة للماء 12 قطعة | سكاي تاتش</a></h3><div class="pr"><span class="price">20.90 ر.س</span></div><a class="obtn st-amazon" href="https://www.amazon.sa/dp/B0BW636KF8?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB0BW636KF8.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-1005005262313020.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-1005005262313020.jpg" srcset="/offers/img/offer-1005005262313020-400.webp 400w, /offers/img/offer-1005005262313020.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="720" alt="شاكر كوكتيل من الفولاذ المقاوم للصدأ بكوب مزدوج لتحضير المشروبات" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="aliexpress">AliExpress</span><h3><a href="/offers/offer-1005005262313020.html">شاكر كوكتيل فولاذ مقاوم للصدأ بكوب مزدوج</a></h3><div class="pr"><span class="price">20.32 ر.س</span></div><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c3JVQYie" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-1005005262313020.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB09CJGQ9MJ.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB09CJGQ9MJ.jpg" srcset="/offers/img/offer-amzB09CJGQ9MJ-400.webp 400w, /offers/img/offer-amzB09CJGQ9MJ.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="480" alt="جهاز عرض بنكيو TK700 بدقة 4K للألعاب والسينما المنزلية" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB09CJGQ9MJ.html">جهاز عرض بنكيو TK700 4K للألعاب والسينما المنزلية</a></h3><div class="pr"><span class="price">3799 ر.س</span></div><a class="obtn st-amazon" href="https://www.amazon.sa/dp/B09CJGQ9MJ?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB09CJGQ9MJ.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB0CG1L53WG.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB0CG1L53WG.jpg" srcset="/offers/img/offer-amzB0CG1L53WG-400.webp 400w, /offers/img/offer-amzB0CG1L53WG.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="480" alt="طقم محولات كهرباء ECVV للسفر بأربع قطع لوجهات السعودية وأوروبا وأمريكا وبريطانيا" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB0CG1L53WG.html">طقم محولات كهرباء ECVV للسفر أربع قطع</a></h3><div class="pr"><span class="price">34.99 ر.س</span></div><a class="obtn st-amazon" href="https://www.amazon.sa/dp/B0CG1L53WG?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB0CG1L53WG.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-1005003897368183.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-1005003897368183.jpg" srcset="/offers/img/offer-1005003897368183-400.webp 400w, /offers/img/offer-1005003897368183.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="720" alt="فوهة سيفون صغيرة لموقد الزيت تُركّب على الفوهة الأساسية" loading="lazy" decoding="async"><span class="pill">خصم 44%</span></a><div class="deal-body"><span class="merchant" data-s="aliexpress">AliExpress</span><h3><a href="/offers/offer-1005003897368183.html">فوهة سيفون صغيرة لموقد الزيت - توزيع لهب أنعم</a></h3><div class="pr"><span class="price">3.83 ر.س</span><s class="old">6.83 ر.س</s></div><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c3yZ3R4I" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-1005003897368183.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB0CKHL1VMM.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB0CKHL1VMM.jpg" srcset="/offers/img/offer-amzB0CKHL1VMM-400.webp 400w, /offers/img/offer-amzB0CKHL1VMM.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="480" alt="جهاز عرض نيبولا أنكر Mars 3 Air ميني صغير الحجم بجانب شاشة عرض" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB0CKHL1VMM.html">جهاز عرض نيبولا أنكر Mars 3 Air ميني 1080p</a></h3><div class="pr"><span class="price">2098 ر.س</span></div><a class="obtn st-amazon" href="https://www.amazon.sa/dp/B0CKHL1VMM?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB0CKHL1VMM.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-1005012375495591.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-1005012375495591.jpg" srcset="/offers/img/offer-1005012375495591-400.webp 400w, /offers/img/offer-1005012375495591.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="720" alt="حقيبة كتف نايلون بنقشة الفهد المنقطة للاستخدام اليومي" loading="lazy" decoding="async"><span class="pill">خصم 50%</span></a><div class="deal-body"><span class="merchant" data-s="aliexpress">AliExpress</span><h3><a href="/offers/offer-1005012375495591.html">حقيبة كتف نايلون بنقشة الفهد المنقطة</a></h3><div class="pr"><span class="price">54.56 ر.س</span><s class="old">109.12 ر.س</s></div><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c4DIxcrs" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-1005012375495591.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-amzB0D6GDPPYY.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-amzB0D6GDPPYY.jpg" srcset="/offers/img/offer-amzB0D6GDPPYY-400.webp 400w, /offers/img/offer-amzB0D6GDPPYY.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="480" alt="حقيبة سفر صلبة صغيرة من سيناتور بعجلات دوارة باللون الفضي" loading="lazy" decoding="async"></a><div class="deal-body"><span class="merchant" data-s="amazon">Amazon</span><h3><a href="/offers/offer-amzB0D6GDPPYY.html">حقيبة سفر صلبة 20 بوصة بعجلات سيناتور</a></h3><div class="pr"><span class="price">112.03 ر.س</span></div><a class="obtn st-amazon" href="https://www.amazon.sa/dp/B0D6GDPPYY?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-amzB0D6GDPPYY.html">شوف التفاصيل</a></div></article>
-<article class="deal"><a class="deal-img" href="/offers/offer-1005012074943206.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/offer-1005012074943206.jpg" srcset="/offers/img/offer-1005012074943206-400.webp 400w, /offers/img/offer-1005012074943206.jpg 720w" sizes="(max-width:700px) 31vw, 300px" width="720" height="720" alt="حذاء جري رجالي من Xtep مبطّن بتهوية ومضاد للانزلاق" loading="lazy" decoding="async"><span class="pill">خصم 39%</span></a><div class="deal-body"><span class="merchant" data-s="aliexpress">AliExpress</span><h3><a href="/offers/offer-1005012074943206.html">حذاء جري رجالي Xtep مبطّن ومريح</a></h3><div class="pr"><span class="price">254.21 ر.س</span><s class="old">416.74 ر.س</s></div><a class="obtn st-aliexpress" href="https://s.click.aliexpress.com/e/_c43A3fEK" target="_blank" rel="sponsored nofollow noopener noreferrer"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a><a class="go" href="/offers/offer-1005012074943206.html">شوف التفاصيل</a></div></article>
+<article class="it"><a class="pic ph" href="/offers/offer-1005012801288647.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005012801288647.webp?v=e60bd28a" width="380" height="380" alt="محطة شحن ذكية YZ لتسلا مثبتة في السيارة مع منفذ USB لشحن الأجهزة" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005012801288647.html">محطة شحن ذكية YZ لتسلا للسيارة 65 واط</a></h3><p class="pr"><bdi class="m">179<sup>.96</sup> <small>ر.س</small></bdi><s>374.89</s><span class="off">خصم 52%</span></p><a class="buy" href="https://s.click.aliexpress.com/e/_c3lTPEVK" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: محطة شحن ذكية YZ لتسلا للسيارة 65 واط"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic ph" href="/offers/offer-1005007662593519.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005007662593519.webp?v=94aeab5a" width="380" height="346" alt="حذاء كاجوال جلد بنعل سميك وفتحة ضحلة للاستخدام اليومي والدراسة" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005007662593519.html">أحذية كاجوال جلد للدراسة والمشي اليومي</a></h3><p class="pr"><bdi class="m">232<sup>.09</sup> <small>ر.س</small></bdi><s>380.47</s><span class="off">خصم 39%</span></p><a class="buy" href="https://s.click.aliexpress.com/e/_c3EM73Eo" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: أحذية كاجوال جلد للدراسة والمشي اليومي"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic ph" href="/offers/offer-1005012744539439.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005012744539439.webp?v=72623645" width="380" height="380" alt="كاميرا لوحة القيادة 70mai A900 مثبتة على الزجاج الأمامي للسيارة" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005012744539439.html">كاميرا لوحة القيادة 70mai A900 4K مزدوجة</a></h3><p class="pr"><bdi class="m">584<sup>.70</sup> <small>ر.س</small></bdi><s>1406.18</s><span class="off">خصم 58%</span></p><a class="buy" href="https://s.click.aliexpress.com/e/_c4mF97CM" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: كاميرا لوحة القيادة 70mai A900 4K مزدوجة"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic ph" href="/offers/offer-1005005698308336.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005005698308336.webp?v=a577346f" width="380" height="380" alt="زوج أربطة أحذية قطن بألوان أبيض وأسود ووردي" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005005698308336.html">أربطة أحذية قطن للرياضة وكرة السلة والاستخدام اليومي</a></h3><p class="pr"><bdi class="m">17<sup>.96</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://s.click.aliexpress.com/e/_c3L8UZ9I" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: أربطة أحذية قطن للرياضة وكرة السلة والاستخدام اليومي"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB0B8NN89VS.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB0B8NN89VS.webp?v=0e59ddce" width="380" height="298" alt="ماكينة قهوة Nespresso Vertuo Pop من Krups باللون الأبيض جوز الهند على كاونتر المطبخ" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB0B8NN89VS.html">ماكينة قهوة Nespresso Vertuo Pop أبيض جوز الهند</a></h3><p class="pr"><bdi class="m">326<sup>.42</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B0B8NN89VS?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: ماكينة قهوة Nespresso Vertuo Pop أبيض جوز الهند"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB0D3Z1TSLT.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB0D3Z1TSLT.webp?v=c084de55" width="380" height="186" alt="حذاء بوما فليكس فوكس لايت الرياضي بتصميم بسيط" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB0D3Z1TSLT.html">حذاء بوما فليكس فوكس لايت للمشي اليومي</a></h3><p class="pr np">السعر في Amazon</p><a class="buy" href="https://link.amazon/B0iXCRSWy" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: حذاء بوما فليكس فوكس لايت للمشي اليومي"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic ph" href="/offers/offer-32826136081.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-32826136081.webp?v=6805fd39" width="380" height="380" alt="محفظة جلد أصلي للرجال بنقشة التمساح مع خيار تخصيص حرف واحد" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-32826136081.html">محفظة جلد أصلي رجالي بنقشة التمساح وتخصيص حرف</a></h3><p class="pr"><bdi class="m">93<sup>.34</sup> <small>ر.س</small></bdi><s>116.66</s><span class="off">خصم 20%</span></p><a class="buy" href="https://s.click.aliexpress.com/e/_c3fCZrFy" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: محفظة جلد أصلي رجالي بنقشة التمساح وتخصيص حرف"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB0BW636KF8.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB0BW636KF8.webp?v=5d3b148a" width="380" height="296" alt="كيس تخزين أحذية سكاي تاتش أسود من قماش غير منسوج مع نافذة شفافة ورباط سحب" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB0BW636KF8.html">أكياس تخزين أحذية مقاومة للماء 12 قطعة | سكاي تاتش</a></h3><p class="pr"><bdi class="m">20<sup>.90</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B0BW636KF8?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: أكياس تخزين أحذية مقاومة للماء 12 قطعة | سكاي تاتش"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-1005005262313020.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005005262313020.webp?v=3495ff6c" width="380" height="376" alt="شاكر كوكتيل من الفولاذ المقاوم للصدأ بكوب مزدوج لتحضير المشروبات" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005005262313020.html">شاكر كوكتيل فولاذ مقاوم للصدأ بكوب مزدوج</a></h3><p class="pr"><bdi class="m">20<sup>.32</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://s.click.aliexpress.com/e/_c3JVQYie" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: شاكر كوكتيل فولاذ مقاوم للصدأ بكوب مزدوج"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB09CJGQ9MJ.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB09CJGQ9MJ.webp?v=40b0415d" width="380" height="135" alt="جهاز عرض بنكيو TK700 بدقة 4K للألعاب والسينما المنزلية" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB09CJGQ9MJ.html">جهاز عرض بنكيو TK700 4K للألعاب والسينما المنزلية</a></h3><p class="pr"><bdi class="m">3,799 <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B09CJGQ9MJ?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: جهاز عرض بنكيو TK700 4K للألعاب والسينما المنزلية"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB0CG1L53WG.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB0CG1L53WG.webp?v=c7c11ff9" width="363" height="380" alt="طقم محولات كهرباء ECVV للسفر بأربع قطع لوجهات السعودية وأوروبا وأمريكا وبريطانيا" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB0CG1L53WG.html">طقم محولات كهرباء ECVV للسفر أربع قطع</a></h3><p class="pr"><bdi class="m">34<sup>.99</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B0CG1L53WG?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: طقم محولات كهرباء ECVV للسفر أربع قطع"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-1005003897368183.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005003897368183.webp?v=a89b0c1c" width="350" height="380" alt="فوهة سيفون صغيرة لموقد الزيت تُركّب على الفوهة الأساسية" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005003897368183.html">فوهة سيفون صغيرة لموقد الزيت - توزيع لهب أنعم</a></h3><p class="pr"><bdi class="m">3<sup>.83</sup> <small>ر.س</small></bdi><s>6.83</s><span class="off">خصم 44%</span></p><a class="buy" href="https://s.click.aliexpress.com/e/_c3yZ3R4I" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: فوهة سيفون صغيرة لموقد الزيت - توزيع لهب أنعم"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB0CKHL1VMM.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB0CKHL1VMM.webp?v=f2b874df" width="313" height="380" alt="جهاز عرض نيبولا أنكر Mars 3 Air ميني صغير الحجم بجانب شاشة عرض" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB0CKHL1VMM.html">جهاز عرض نيبولا أنكر Mars 3 Air ميني 1080p</a></h3><p class="pr"><bdi class="m">2,098 <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B0CKHL1VMM?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: جهاز عرض نيبولا أنكر Mars 3 Air ميني 1080p"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-1005012375495591.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005012375495591.webp?v=bbd1dc65" width="251" height="380" alt="حقيبة كتف نايلون بنقشة الفهد المنقطة للاستخدام اليومي" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005012375495591.html">حقيبة كتف نايلون بنقشة الفهد المنقطة</a></h3><p class="pr"><bdi class="m">54<sup>.56</sup> <small>ر.س</small></bdi><s>109.12</s><span class="off">خصم 50%</span></p><a class="buy" href="https://s.click.aliexpress.com/e/_c4DIxcrs" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: حقيبة كتف نايلون بنقشة الفهد المنقطة"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB0D6GDPPYY.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB0D6GDPPYY.webp?v=33773825" width="193" height="380" alt="حقيبة سفر صلبة صغيرة من سيناتور بعجلات دوارة باللون الفضي" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB0D6GDPPYY.html">حقيبة سفر صلبة 20 بوصة بعجلات سيناتور</a></h3><p class="pr"><bdi class="m">112<sup>.03</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B0D6GDPPYY?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: حقيبة سفر صلبة 20 بوصة بعجلات سيناتور"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic ph" href="/offers/offer-1005012074943206.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005012074943206.webp?v=18626a57" width="380" height="380" alt="حذاء جري رجالي من Xtep مبطّن بتهوية ومضاد للانزلاق" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005012074943206.html">حذاء جري رجالي Xtep مبطّن ومريح</a></h3><p class="pr"><bdi class="m">254<sup>.21</sup> <small>ر.س</small></bdi><s>416.74</s><span class="off">خصم 39%</span></p><a class="buy" href="https://s.click.aliexpress.com/e/_c43A3fEK" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: حذاء جري رجالي Xtep مبطّن ومريح"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB09BTTVJLX.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB09BTTVJLX.webp?v=525a9656" width="380" height="267" alt="جهاز عرض بنكيو GS50 لاسلكي للأماكن الخارجية بدقة 1080p" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB09BTTVJLX.html">جهاز عرض بنكيو GS50 لاسلكي خارجي 1080p</a></h3><p class="pr"><bdi class="m">1,045 <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B09BTTVJLX?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: جهاز عرض بنكيو GS50 لاسلكي خارجي 1080p"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-1005003896647800.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005003896647800.webp?v=a89b0c1c" width="350" height="380" alt="فوهة تنظيف وتفتيت لموقد الزيت تركّب على الفوهة الأساسية" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005003896647800.html">فوهة تنظيف وتفتيت لموقد الزيت | مواصفات وفائدة</a></h3><p class="pr"><bdi class="m">22<sup>.09</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://s.click.aliexpress.com/e/_c2xaNfgQ" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: فوهة تنظيف وتفتيت لموقد الزيت | مواصفات وفائدة"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic" href="/offers/offer-amzB07G9XMCW9.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-amzB07G9XMCW9.webp?v=a4780683" width="380" height="337" alt="طقم منظمات حقائب سفر فاغريز سبع قطع مع حقيبة أدوات نظافة" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-amzB07G9XMCW9.html">طقم منظمات حقائب سفر فاغريز 7 قطع مع حقيبة نظافة</a></h3><p class="pr"><bdi class="m">37<sup>.90</sup> <small>ر.س</small></bdi></p><a class="buy" href="https://www.amazon.sa/dp/B07G9XMCW9?tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Amazon: طقم منظمات حقائب سفر فاغريز 7 قطع مع حقيبة نظافة"><span>Amazon</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
+<article class="it"><a class="pic ph" href="/offers/offer-1005009561326383.html" tabindex="-1" aria-hidden="true"><img src="/offers/img/cut/offer-1005009561326383.webp?v=279da800" width="380" height="380" alt="شنطة جلد صغيرة بحبل قابل للتعديل لحمل الجوال والمحفظة والسماعات" loading="lazy" decoding="async"></a><div class="lb"><h3><a href="/offers/offer-1005009561326383.html">شنطة جلد صغيرة للجوال والمحفظة والسماعات</a></h3><p class="pr"><bdi class="m">13<sup>.73</sup> <small>ر.س</small></bdi><s>27.45</s><span class="off">خصم 50%</span></p><a class="buy" href="https://s.click.aliexpress.com/e/_c2IQ8FCe" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="AliExpress: شنطة جلد صغيرة للجوال والمحفظة والسماعات"><span>AliExpress</span><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8H18a1 1 0 0 0 1-.8L20.5 8H6"/></svg></a></div></article>
 <!--/CARDS-->
-<p class="empty" id="empty" hidden>ما لقينا نتائج مطابقة في العروض المعروضة. جرّب كلمة ثانية أو <a href="/offers/" style="color:var(--rust);font-weight:800;text-decoration:underline">تصفح كل العروض</a>.</p>
 </div>
-<p class="more"><a href="/offers/">عرض كل العروض ←</a></p>
+<p class="empty" id="empty" hidden role="status">ما لقينا نتيجة مطابقة في العروض المعروضة. جرّب كلمة ثانية، أو <a href="/offers/">تصفّح كل العروض</a>.</p>
+</section>
+<a class="ban" href="https://amazon.sa/b?node=27972163031&amp;tag=wafferna-21" target="_blank" rel="sponsored nofollow noopener"><img src="/covers/amazon-resale-banner-750.webp" srcset="/covers/amazon-resale-banner-750.webp 750w, /covers/amazon-resale-banner-1500.webp 1500w" sizes="(max-width:1240px) 94vw, 1192px" width="1500" height="250" alt="أمازون ريسيل: منتجات كالجديدة بسعر أقل، مع خصم إضافي 20% عند الدفع" loading="lazy" decoding="async"></a>
+<section class="sec" id="tips" aria-labelledby="tips-t">
+<div class="hd"><h2 id="tips-t">نصائح قبل تشتري</h2><p>معلومات عملية تساعدك تشتري بثقة وتتجنب الأخطاء.</p><a class="more" href="/tips.html">كل النصائح</a></div>
+<div class="tp">
+<a href="/fake-stores.html"><img src="/covers/fake-stores-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async"><h3>كيف تتأكد أن المتجر الإلكتروني حقيقي وغير وهمي</h3><p>علامات تكشف المتجر الوهمي قبل الدفع، وخطوات سريعة تتأكد بها من أي متجر.</p></a>
+<a href="/real-discount.html"><img src="/covers/real-discount-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async"><h3>كيف تعرف أن الخصم حقيقي وليس سعراً مضخّماً</h3><p>طرق عملية تكشف الخصومات الوهمية وتساعدك تحسب السعر الحقيقي قبل الشراء.</p></a>
+<a href="/sale-seasons.html"><img src="/covers/sale-seasons-600.webp" alt="" width="600" height="315" loading="lazy" decoding="async"><h3>مواسم التخفيضات في السعودية: متى تشتري ومتى تنتظر</h3><p>أبرز مواسم العروض في السعودية وكيف تستعد لها بدون ما تصرف أكثر من اللازم.</p></a>
 </div>
 </section>
-<section class="sec" id="tips">
-<div class="section-head"><div><h2>نصائح قبل تشتري</h2><p>معلومات عملية تساعدك تشتري بثقة وتتجنب الأخطاء.</p></div></div>
-<div class="tips-grid">
-<a class="tip" href="/fake-stores.html"><span class="tag">أمان وثقة</span><h3>كيف تتأكد أن المتجر الإلكتروني حقيقي وغير وهمي</h3><p>علامات تكشف المتجر الوهمي قبل الدفع، وخطوات سريعة تتأكد بها من أي متجر.</p><span class="rd">اقرأ النصيحة ←</span></a>
-<a class="tip" href="/real-discount.html"><span class="tag">توفير</span><h3>كيف تعرف أن الخصم حقيقي وليس سعراً مضخّماً</h3><p>طرق عملية تكشف الخصومات الوهمية وتساعدك تحسب السعر الحقيقي قبل الشراء.</p><span class="rd">اقرأ النصيحة ←</span></a>
-<a class="tip" href="/sale-seasons.html"><span class="tag">توفير</span><h3>مواسم التخفيضات في السعودية: متى تشتري ومتى تنتظر</h3><p>أبرز مواسم العروض في السعودية وكيف تستعد لها بدون ما تصرف أكثر من اللازم.</p><span class="rd">اقرأ النصيحة ←</span></a>
+<section class="sec" aria-labelledby="hubs-t">
+<div class="hd"><h2 id="hubs-t">أدلة حسب الموضوع</h2></div>
+<div class="gl">
+<!--HUBS-->
+<a href="/tools.html">أدوات التسوق الذكي</a>
+<a href="/customs-shipping.html">الجمارك والشحن والاسترجاع</a>
+<a href="/scam-protection.html">الحماية من الاحتيال</a>
+<a href="/payment-installments.html">الدفع والتقسيط</a>
+<a href="/aliexpress-saudi-guide.html">دليل علي إكسبرس</a>
+<a href="/amazon-saudi-guide.html">دليل أمازون</a>
+<a href="/consumer-rights-saudi.html">حقوق المستهلك</a>
+<a href="/amazon-aliexpress-comparison.html">قارن أمازون وعلي اكسبرس</a>
+<!--/HUBS-->
 </div>
-<p class="more"><a href="/tips.html">كل النصائح ←</a></p>
 </section>
-
 <section class="sec" id="home-videos" aria-labelledby="hv-t">
-<div class="section-head"><div><h2 id="hv-t">فيديوهات وفّرنا</h2><p>فيديوهات قصيرة تكشف لك الحيل وتحميك قبل الدفع.</p></div></div>
+<div class="hd"><h2 id="hv-t">فيديوهات وفّرنا</h2><p>فيديوهات قصيرة تكشف لك الحيل وتحميك قبل الدفع.</p><a class="more" href="/videos.html">كل الفيديوهات</a></div>
 <div class="vh-grid"><a class="vh" href="/video-flight-delay-compensation.html"><span class="vh-img"><img src="/covers/video-flight-delay-compensation-600.webp" width="1280" height="720" alt="غلاف فيديو: وجه مصدوم وبطاقة صعود من الرياض لجدة وكاسة عصير، وجنبه: رحلتك تأخرت؟ لك تعويض، العصير مو تعويض" loading="lazy" decoding="async"><span class="vh-play" aria-hidden="true"></span></span><span class="vh-body"><span class="tag">فيديو · دقيقة و53 ثانية</span><h3>رحلتك تأخرت 3 ساعات؟ لك تعويض بالفلوس حسب لائحة الطيران المدني</h3></span></a><a class="vh" href="/video-mobile-bill-dispute.html"><span class="vh-img"><img src="/covers/video-mobile-bill-dispute-600.webp" width="1280" height="720" alt="غلاف فيديو: فاتورة جوال على لوح وسطر فيها محاط بدائرة طوبية، وجنبها: فاتورة الجوال مبلغ غريب؟ اعترض قبل تدفع" loading="lazy" decoding="async"><span class="vh-play" aria-hidden="true"></span></span><span class="vh-body"><span class="tag">فيديو · دقيقة و30 ثانية</span><h3>مبلغ غريب في فاتورة الجوال؟ اعترض قبل تدفع، والخط ما ينفصل</h3></span></a><a class="vh" href="/video-oil-change-interval.html"><span class="vh-img"><img src="/covers/video-oil-change-interval-600.webp" width="1280" height="720" alt="غلاف فيديو: ملصق زيت مكتوب عليه 5000 ومحاط بدائرة، وسهم من كتيّب السيارة، ومكتوب: تغيير الزيت كل كم؟ اسألوا الكتيّب" loading="lazy" decoding="async"><span class="vh-play" aria-hidden="true"></span></span><span class="vh-body"><span class="tag">فيديو · دقيقة و43 ثانية</span><h3>تغيير الزيت كل 5000 ولا 10000؟ اعرف جدولك من كتيّب السيارة</h3></span></a><a class="vh" href="/video-bank-app-abroad.html"><span class="vh-img"><img src="/covers/video-bank-app-abroad-600.webp" width="1280" height="720" alt="غلاف فيديو: خزنة عليها علامة إكس ومكتوب تحتها «تطبيق البنك»، وجنبها: وصلتوا الفندق ومعكم 0 ريال! والتطبيق ما يفتح" loading="lazy" decoding="async"><span class="vh-play" aria-hidden="true"></span></span><span class="vh-body"><span class="tag">فيديو · دقيقة و44 ثانية</span><h3>هل تطبيق البنك يعمل خارج المملكة؟ فعّلوا هذا قبل السفر</h3></span></a><a class="vh" href="/video-hotel-tax-total-price.html"><span class="vh-img"><img src="/covers/video-hotel-tax-total-price-600.webp" width="1280" height="720" alt="غلاف فيديو: باب غرفة فندق عليه بطاقة «+80 ضريبة ورسم» وشنطة سفر، وجنبه: طارت 80 ريال قبل تفتح الباب!" loading="lazy" decoding="async"><span class="vh-play" aria-hidden="true"></span></span><span class="vh-body"><span class="tag">فيديو · دقيقة و54 ثانية</span><h3>ضريبة الفنادق في السعودية: ليش غرفة 400 تصير 480 عند الدفع؟</h3></span></a><a class="vh" href="/video-fake-complaint-site.html"><span class="vh-img"><img src="/covers/video-fake-complaint-site-600.webp" width="1280" height="720" alt="غلاف فيديو: مبنى ورقي مكتوب عليه «استقبال البلاغات» ووراه نصاب يتكلم بالجوال، وجنبه: اشتكيت من النصاب… فاتصل عليك نصاب؟" loading="lazy" decoding="async"><span class="vh-play" aria-hidden="true"></span></span><span class="vh-body"><span class="tag">فيديو · دقيقة و12 ثانية</span><h3>بلاغ تجاري على متجر نصب عليك؟ انتبه من المواقع الوهمية قبل تكتب رقمك</h3></span></a></div>
-<p class="more"><a href="/videos.html">كل الفيديوهات ←</a></p>
 </section>
-<section class="band" aria-labelledby="bot-t">
+<section class="sec bot" aria-labelledby="bot-t">
 <div><h2 id="bot-t">جرّب بوت وفّرنا</h2><p>أرسل رابط المنتج للبوت واحصل على أفضل العروض والروابط بثواني.</p></div>
-<div class="btns"><a class="b1" href="https://t.me/Wafferna_Bot" rel="noopener">افتح البوت</a><a class="b2" href="https://t.me/Wafferna" rel="noopener">انضم للقناة</a></div>
+<div class="cta"><a class="btn" href="https://t.me/Wafferna_Bot" target="_blank" rel="noopener">افتح البوت</a><a class="btn alt" href="https://t.me/Wafferna" target="_blank" rel="noopener">انضم للقناة</a></div>
 </section>
-
-<section class="sec" aria-labelledby="fol-t">
-<div class="section-head"><div><h2 id="fol-t">تابعنا</h2><p>تابع وفّرنا على كل المنصات، وشاركنا العروض والنصائح:</p></div></div>
-<div class="social">
-        <a href="https://t.me/Wafferna" target="_blank" rel="noopener" aria-label="تيليجرام" title="تيليجرام"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 91.8 128.4 C 90.4 128.4 89.1 128 88 127.1 L 61.4 106.2 L 47.7 125.5 C 47.3 126.1 46.6 126.2 45.9 126 C 45.3 125.7 44.9 125.1 45 124.4 L 49.2 88.7 C 49.2 88.3 49.4 87.9 49.7 87.7 L 98.3 47.8 L 42.9 77.6 L 42.9 102 C 42.9 102.7 42.3 103.3 41.6 103.5 C 40.9 103.6 40.2 103.2 39.9 102.5 L 28.9 74 L 2.2 60 C -0.1 58.8 -1.4 56.4 -1.1 53.8 C -0.8 51.3 1 49.2 3.5 48.6 L 135.9 15.1 C 138.2 14.5 140.6 15.2 142.1 17 C 143.7 18.9 144 21.3 143 23.5 L 97.4 124.8 C 96.6 126.5 95.1 127.8 93.2 128.2 C 92.8 128.4 92.2 128.4 91.8 128.4 Z M 61 102.5 C 61.4 102.5 61.7 102.6 62 102.8 L 89.9 124.7 C 90.6 125.3 91.6 125.6 92.5 125.3 C 93.4 125.1 94.2 124.5 94.6 123.6 L 140.2 22.3 C 140.7 21.3 140.6 20 139.8 19.1 C 139 18.1 137.8 17.8 136.7 18.1 L 4.2 51.6 C 2.6 52 2 53.2 1.9 54.2 C 1.7 55.3 2.1 56.6 3.5 57.3 L 30.8 71.6 C 31.1 71.8 31.4 72 31.5 72.4 L 39.8 93.8 L 39.8 76.7 C 39.8 76.1 40.1 75.6 40.6 75.3 L 110.5 37.7 C 111.2 37.4 112.1 37.5 112.5 38.2 C 113 38.8 112.8 39.8 112.2 40.2 L 52 89.6 L 48.6 118.9 L 59.8 103.2 C 60 102.9 60.4 102.7 60.8 102.6 C 60.9 102.5 61 102.5 61 102.5 Z M 61 102.5"/></svg><span class="sr">تيليجرام</span></a><a href="https://www.whatsapp.com/channel/0029Vb9JvHR3LdQPRyYHSL22" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M 74 12 A 58 58 0 1 1 41.5 118 L 14 130 L 25 101.5 A 58 58 0 0 1 74 12 Z M 74 24 A 46 46 0 1 0 74 116 A 46 46 0 1 0 74 24 Z"/><path d="M 56 44 C 52 44 48 48 48 54 C 48 73 70 95 89 95 C 95 95 99 91 99 87 L 99 82 C 99 80 98 79 96 78 L 87 74 C 85 73 83 74 82 75 L 77 81 C 69 78 63 72 60 64 L 66 59 C 67 58 68 56 67 54 L 63 46 C 62 44 61 44 59 44 Z"/></svg><span class="sr">واتساب</span></a>
-        <a href="https://www.instagram.com/wafferna" target="_blank" rel="noopener" aria-label="إنستقرام" title="إنستقرام"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 97.3 43.5 C 94.9 43.5 93 45.5 93 47.8 C 93 50.2 94.9 52.1 97.3 52.1 C 99.7 52.1 101.6 50.2 101.6 47.8 C 101.6 45.5 99.7 43.5 97.3 43.5"/><path d="M 72 91.2 C 61.4 91.2 52.8 82.6 52.8 72 C 52.8 61.4 61.4 52.8 72 52.8 C 82.6 52.8 91.2 61.4 91.2 72 C 91.2 82.6 82.6 91.2 72 91.2 Z M 72 47.9 C 58.7 47.9 47.9 58.7 47.9 72 C 47.9 85.3 58.7 96.1 72 96.1 C 85.3 96.1 96.1 85.3 96.1 72 C 96.1 58.7 85.3 47.9 72 47.9"/><path d="M 109.7 90.9 C 109.7 101.5 101.2 110 90.6 110 L 52.8 110 C 42.2 110 33.7 101.5 33.7 90.9 L 33.7 53.1 C 33.7 42.5 42.2 34 52.8 34 L 90.6 34 C 101.2 34 109.7 42.5 109.7 53.1 Z M 90.9 28.8 L 53.1 28.8 C 39.8 28.8 29.1 39.5 29.1 52.8 L 29.1 90.6 C 29.1 103.9 39.8 114.6 53.1 114.6 L 90.9 114.6 C 104.2 114.6 114.9 103.9 114.9 90.6 L 114.9 52.8 C 114.9 39.5 104.2 28.8 90.9 28.8"/><path d="M 72 139.1 C 35 139.1 4.9 109 4.9 72 C 4.9 35 35 4.9 72 4.9 C 109 4.9 139.1 35 139.1 72 C 139.1 109 109 139.1 72 139.1 Z M 72 0 C 52.8 0 34.7 7.5 21.1 21.1 C 7.5 34.7 0 52.8 0 72 C 0 91.2 7.5 109.3 21.1 122.9 C 34.7 136.5 52.8 144 72 144 C 91.2 144 109.3 136.5 122.9 122.9 C 136.5 109.3 144 91.2 144 72 C 144 52.8 136.5 34.7 122.9 21.1 C 109.3 7.5 91.2 0 72 0"/></svg><span class="sr">إنستقرام</span></a>
-        <a href="https://x.com/Waffernaa" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 0.1 141.5 L 51.1 71.9 L 0.2 2.5 L 42.1 2.5 L 77.3 50.5 L 76.8 51.1 L 75.6 52.8 L 10.6 141.5 Z M 0.1 141.5"/><path d="M 102.1 141.5 L 72 100.5 L 41.9 141.5 L 31.4 141.5 L 133.3 2.5 L 143.8 2.5 L 92.9 71.9 L 143.9 141.5 Z M 102.1 141.5"/></svg><span class="sr">X</span></a>
-        <a href="https://www.tiktok.com/@waffernaa" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M 79 110.6 C 79 129 64 143.9 45.6 143.9 C 27.2 143.9 12.3 129 12.3 110.6 C 12.3 92.2 27.2 77.3 45.6 77.3 C 50.8 77.3 55.7 78.5 60 80.6 L 60 37.5 C 60 37.3 60 37.1 60 36.9 L 60 9.7 C 60 6.1 62 2.7 65.2 1.1 C 68.5 -0.6 72.4 -0.4 75.3 1.7 L 127.5 38.6 C 130.1 40.4 131.6 43.3 131.6 46.5 L 131.6 54.4 C 131.6 58.1 129.6 61.4 126.4 63.1 C 123.1 64.7 119.2 64.5 116.3 62.4 L 79 36 Z M 60 110.6 C 60 102.7 53.6 96.2 45.6 96.2 C 37.7 96.2 31.2 102.7 31.2 110.6 C 31.2 118.6 37.7 125 45.6 125 C 53.6 125 60 118.6 60 110.6 Z M 60 110.6"/></svg><span class="sr">تيك توك</span></a>
-        <a href="https://www.youtube.com/@wafferna" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 50.2 51.6 C 50.2 50.7 50.3 48.9 52.5 47.6 C 54.5 46.5 58.6 45.6 61 46.9 L 97 66.5 C 98.9 67.6 100.9 69.8 100.8 72.2 C 100.8 73.8 100 75.2 98.6 76 L 98.5 76 L 60.9 94.6 C 60.1 95.1 59.1 95.2 58 95.2 C 55.9 95.2 53.8 94.5 52.5 93.8 C 50.3 92.5 50.2 90.7 50.2 89.8 Z M 29.7 120.2 L 113.5 120.2 C 129.9 120.2 143.8 106.1 143.8 89.8 L 143.8 50.7 C 143.8 34.4 129.9 23.8 113.5 23.8 L 29.7 23.8 C 13.4 23.8 0.2 34.4 0.2 50.7 L 0.2 89.8 C 0.2 106.1 13.4 120.2 29.7 120.2"/></svg><span class="sr">يوتيوب</span></a>
-        <a href="https://www.snapchat.com/add/wafferna" target="_blank" rel="noopener" aria-label="سناب شات" title="سناب شات"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path class="in" d="M 133.2 105.7 C 111.1 95 107.6 78.5 107.4 77.3 C 107.2 75.8 107 74.7 108.6 73.2 C 110.2 71.7 117.2 67.4 119.2 66 C 122.4 63.8 123.8 61.5 122.7 58.8 C 122 56.9 120.2 56.2 118.4 56.2 C 117.8 56.2 117.2 56.2 116.6 56.4 C 113.1 57.1 109.7 58.9 107.7 59.4 C 107.5 59.4 107.2 59.5 107 59.5 C 105.9 59.5 105.5 59 105.6 57.7 C 105.9 53.9 106.4 46.4 105.8 39.3 C 104.9 29.7 101.8 24.9 98.1 20.6 C 96.3 18.6 88 9.8 72 9.8 C 56 9.8 47.7 18.6 45.9 20.6 C 42.2 24.8 39.1 29.6 38.3 39.3 C 37.7 46.3 38.2 53.8 38.4 57.7 C 38.5 58.9 38.1 59.4 37.1 59.4 C 36.8 59.4 36.6 59.4 36.3 59.3 C 34.4 58.9 30.9 57.1 27.4 56.3 C 26.8 56.2 26.2 56.1 25.7 56.1 C 23.8 56.1 22 56.9 21.3 58.8 C 20.2 61.5 21.7 63.8 24.9 66 C 26.8 67.4 33.8 71.7 35.4 73.1 C 37 74.6 36.8 75.8 36.6 77.3 C 36.5 78.5 32.9 95 10.9 105.7 C 9.6 106.3 7.4 107.6 11.3 109.8 C 17.4 113.2 21.4 112.8 24.6 114.8 C 27.2 116.6 25.6 120.3 27.6 121.6 C 30 123.3 37 121.5 46.2 124.5 C 53.8 127 58.5 134.1 72 134.1 C 85.6 134.1 90.4 127 97.9 124.5 C 107 121.5 114.1 123.3 116.5 121.6 C 118.4 120.3 116.8 116.6 119.5 114.8 C 122.6 112.8 126.7 113.2 132.8 109.8 C 136.7 107.7 134.5 106.3 133.2 105.7 Z M 133.2 105.7"/><path d="M 142.8 104.5 C 141.8 101.8 139.9 100.3 137.7 99.1 C 137.3 98.9 137 98.7 136.7 98.6 C 136 98.2 135.4 97.9 134.7 97.6 C 128 94 122.8 89.5 119.1 84.2 C 118.1 82.7 117.2 81.2 116.5 79.5 C 116.2 78.6 116.2 78.1 116.4 77.6 C 116.6 77.3 116.9 77 117.3 76.8 C 118.4 76 119.6 75.2 120.4 74.7 C 121.8 73.8 123 73 123.7 72.5 C 126.5 70.6 128.4 68.6 129.6 66.3 C 130.4 64.7 130.9 63 131 61.2 C 131.1 59.4 130.8 57.6 130.2 55.9 C 128.4 51.1 123.8 48.2 118.4 48.2 C 117.2 48.2 116.1 48.3 114.9 48.5 C 114.6 48.6 114.3 48.7 114 48.7 C 114.1 45.5 114 42 113.7 38.6 C 112.7 26.6 108.5 20.3 104.1 15.3 C 101.3 12.2 98 9.6 94.4 7.5 C 87.7 3.7 80.2 1.8 72 1.8 C 63.8 1.8 56.3 3.7 49.7 7.5 C 46 9.6 42.7 12.2 39.9 15.4 C 35.5 20.4 31.3 26.7 30.3 38.6 C 30 42 29.9 45.5 30 48.8 C 29.7 48.7 29.4 48.6 29.1 48.5 C 28 48.3 26.8 48.2 25.7 48.2 C 20.2 48.2 15.6 51.2 13.8 55.9 C 13.2 57.6 12.9 59.4 13 61.2 C 13.1 63 13.6 64.7 14.4 66.3 C 15.6 68.6 17.5 70.6 20.3 72.6 C 21 73.1 22.2 73.8 23.6 74.7 C 24.4 75.2 25.5 76 26.6 76.7 C 27 77 27.3 77.3 27.6 77.7 C 27.8 78.2 27.8 78.7 27.5 79.6 C 26.7 81.2 25.9 82.8 24.9 84.3 C 21.3 89.4 16.2 93.8 9.8 97.4 C 6.3 99.2 2.7 100.4 1.2 104.5 C 0.1 107.6 0.8 111.1 3.7 114.1 C 4.8 115.2 6 116.1 7.4 116.8 C 10.2 118.4 13.2 119.6 16.3 120.4 C 16.9 120.6 17.5 120.8 18.1 121.2 C 19.1 122.1 19 123.5 20.4 125.5 C 21.1 126.6 22 127.5 23 128.2 C 26 130.3 29.3 130.4 32.8 130.5 C 35.9 130.6 39.5 130.8 43.6 132.1 C 45.3 132.7 47.1 133.8 49.1 135 C 54 138.1 60.8 142.2 72 142.2 C 83.2 142.2 90 138 94.9 135 C 97 133.8 98.7 132.7 100.4 132.1 C 104.5 130.8 108.1 130.6 111.2 130.5 C 114.7 130.4 118 130.3 121 128.2 C 122.2 127.4 123.2 126.3 124 125 C 125 123.2 125 122 125.9 121.2 C 126.4 120.9 127 120.6 127.6 120.4 C 130.8 119.6 133.8 118.4 136.6 116.8 C 138.1 116.1 139.3 115.1 140.4 113.8 L 140.5 113.8 C 143.2 110.9 143.9 107.5 142.8 104.5 Z M 132.8 109.8 C 126.7 113.2 122.6 112.8 119.5 114.9 C 116.8 116.6 118.4 120.3 116.4 121.7 C 114.1 123.3 107 121.5 97.9 124.5 C 90.4 127 85.5 134.2 72 134.2 C 58.5 134.2 53.8 127 46.1 124.5 C 37 121.5 30 123.3 27.6 121.6 C 25.6 120.3 27.2 116.6 24.5 114.8 C 21.4 112.8 17.3 113.2 11.2 109.8 C 7.4 107.7 9.6 106.4 10.9 105.7 C 32.9 95.1 36.4 78.6 36.6 77.3 C 36.8 75.9 37 74.7 35.4 73.2 C 33.8 71.7 26.8 67.4 24.9 66 C 21.6 63.8 20.2 61.6 21.3 58.8 C 22 56.9 23.8 56.2 25.6 56.2 C 26.2 56.2 26.8 56.2 27.4 56.4 C 30.9 57.1 34.3 58.9 36.3 59.4 C 36.6 59.4 36.8 59.5 37.1 59.5 C 38.1 59.5 38.5 58.9 38.4 57.7 C 38.2 53.9 37.6 46.4 38.2 39.3 C 39.1 29.7 42.2 24.9 45.9 20.7 C 47.7 18.6 56 9.8 72 9.8 C 88 9.8 96.3 18.6 98.1 20.6 C 101.8 24.8 104.9 29.6 105.8 39.3 C 106.4 46.3 105.8 53.8 105.6 57.7 C 105.5 59 105.9 59.4 106.9 59.4 C 107.2 59.4 107.4 59.4 107.7 59.3 C 109.7 58.9 113.1 57.1 116.6 56.3 C 117.2 56.2 117.8 56.1 118.4 56.1 C 120.2 56.1 122 56.9 122.7 58.8 C 123.8 61.5 122.4 63.8 119.1 66 C 117.2 67.4 110.2 71.7 108.6 73.1 C 107 74.6 107.2 75.8 107.4 77.3 C 107.6 78.5 111.1 95 133.2 105.7 C 134.5 106.3 136.7 107.7 132.8 109.8 Z M 132.8 109.8"/></svg><span class="sr">سناب شات</span></a>
-      </div>
-</div>
-</section>
-
 </main>
 <footer><div class="wrap">
-<div class="note"><b>إفصاح:</b> بصفتي مشارك لأمازون، فإنني أكسب من عمليات الشراء المؤهلة. <span lang="en" dir="ltr" style="display:block">As an Amazon Associate I earn from qualifying purchases.</span></div>
-<div class="note"><b>إفصاح:</b> بعض الروابط في هذا الموقع روابط تسويقية، وقد نحصل على عمولة عند الشراء عبرها دون أي تكلفة إضافية عليك. الأسعار والتوفر تتغير من المتجر، والتأكد منها قبل الشراء مسؤوليتك.</div>
-<div class="row"><span>© <span id="y"></span> Wafferna</span><span><a href="/tips.html">نصائح</a> · <a href="/vat-calculator.html">حاسبة الضريبة</a> · <a href="/about.html">من نحن</a> · <a href="/links.html">كل حساباتنا</a> · <a href="/privacy.html">سياسة الخصوصية</a></span></div>
+<div class="fs"><h2>تابعنا</h2><div class="soc"><a href="https://t.me/Wafferna" target="_blank" rel="noopener" aria-label="تيليجرام" title="تيليجرام"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 91.8 128.4 C 90.4 128.4 89.1 128 88 127.1 L 61.4 106.2 L 47.7 125.5 C 47.3 126.1 46.6 126.2 45.9 126 C 45.3 125.7 44.9 125.1 45 124.4 L 49.2 88.7 C 49.2 88.3 49.4 87.9 49.7 87.7 L 98.3 47.8 L 42.9 77.6 L 42.9 102 C 42.9 102.7 42.3 103.3 41.6 103.5 C 40.9 103.6 40.2 103.2 39.9 102.5 L 28.9 74 L 2.2 60 C -0.1 58.8 -1.4 56.4 -1.1 53.8 C -0.8 51.3 1 49.2 3.5 48.6 L 135.9 15.1 C 138.2 14.5 140.6 15.2 142.1 17 C 143.7 18.9 144 21.3 143 23.5 L 97.4 124.8 C 96.6 126.5 95.1 127.8 93.2 128.2 C 92.8 128.4 92.2 128.4 91.8 128.4 Z M 61 102.5 C 61.4 102.5 61.7 102.6 62 102.8 L 89.9 124.7 C 90.6 125.3 91.6 125.6 92.5 125.3 C 93.4 125.1 94.2 124.5 94.6 123.6 L 140.2 22.3 C 140.7 21.3 140.6 20 139.8 19.1 C 139 18.1 137.8 17.8 136.7 18.1 L 4.2 51.6 C 2.6 52 2 53.2 1.9 54.2 C 1.7 55.3 2.1 56.6 3.5 57.3 L 30.8 71.6 C 31.1 71.8 31.4 72 31.5 72.4 L 39.8 93.8 L 39.8 76.7 C 39.8 76.1 40.1 75.6 40.6 75.3 L 110.5 37.7 C 111.2 37.4 112.1 37.5 112.5 38.2 C 113 38.8 112.8 39.8 112.2 40.2 L 52 89.6 L 48.6 118.9 L 59.8 103.2 C 60 102.9 60.4 102.7 60.8 102.6 C 60.9 102.5 61 102.5 61 102.5 Z M 61 102.5"/></svg><span class="sr">تيليجرام</span></a><a href="https://www.whatsapp.com/channel/0029Vb9JvHR3LdQPRyYHSL22" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M 74 12 A 58 58 0 1 1 41.5 118 L 14 130 L 25 101.5 A 58 58 0 0 1 74 12 Z M 74 24 A 46 46 0 1 0 74 116 A 46 46 0 1 0 74 24 Z"/><path d="M 56 44 C 52 44 48 48 48 54 C 48 73 70 95 89 95 C 95 95 99 91 99 87 L 99 82 C 99 80 98 79 96 78 L 87 74 C 85 73 83 74 82 75 L 77 81 C 69 78 63 72 60 64 L 66 59 C 67 58 68 56 67 54 L 63 46 C 62 44 61 44 59 44 Z"/></svg><span class="sr">واتساب</span></a><a href="https://www.instagram.com/wafferna" target="_blank" rel="noopener" aria-label="إنستقرام" title="إنستقرام"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 97.3 43.5 C 94.9 43.5 93 45.5 93 47.8 C 93 50.2 94.9 52.1 97.3 52.1 C 99.7 52.1 101.6 50.2 101.6 47.8 C 101.6 45.5 99.7 43.5 97.3 43.5"/><path d="M 72 91.2 C 61.4 91.2 52.8 82.6 52.8 72 C 52.8 61.4 61.4 52.8 72 52.8 C 82.6 52.8 91.2 61.4 91.2 72 C 91.2 82.6 82.6 91.2 72 91.2 Z M 72 47.9 C 58.7 47.9 47.9 58.7 47.9 72 C 47.9 85.3 58.7 96.1 72 96.1 C 85.3 96.1 96.1 85.3 96.1 72 C 96.1 58.7 85.3 47.9 72 47.9"/><path d="M 109.7 90.9 C 109.7 101.5 101.2 110 90.6 110 L 52.8 110 C 42.2 110 33.7 101.5 33.7 90.9 L 33.7 53.1 C 33.7 42.5 42.2 34 52.8 34 L 90.6 34 C 101.2 34 109.7 42.5 109.7 53.1 Z M 90.9 28.8 L 53.1 28.8 C 39.8 28.8 29.1 39.5 29.1 52.8 L 29.1 90.6 C 29.1 103.9 39.8 114.6 53.1 114.6 L 90.9 114.6 C 104.2 114.6 114.9 103.9 114.9 90.6 L 114.9 52.8 C 114.9 39.5 104.2 28.8 90.9 28.8"/><path d="M 72 139.1 C 35 139.1 4.9 109 4.9 72 C 4.9 35 35 4.9 72 4.9 C 109 4.9 139.1 35 139.1 72 C 139.1 109 109 139.1 72 139.1 Z M 72 0 C 52.8 0 34.7 7.5 21.1 21.1 C 7.5 34.7 0 52.8 0 72 C 0 91.2 7.5 109.3 21.1 122.9 C 34.7 136.5 52.8 144 72 144 C 91.2 144 109.3 136.5 122.9 122.9 C 136.5 109.3 144 91.2 144 72 C 144 52.8 136.5 34.7 122.9 21.1 C 109.3 7.5 91.2 0 72 0"/></svg><span class="sr">إنستقرام</span></a><a href="https://x.com/Waffernaa" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 0.1 141.5 L 51.1 71.9 L 0.2 2.5 L 42.1 2.5 L 77.3 50.5 L 76.8 51.1 L 75.6 52.8 L 10.6 141.5 Z M 0.1 141.5"/><path d="M 102.1 141.5 L 72 100.5 L 41.9 141.5 L 31.4 141.5 L 133.3 2.5 L 143.8 2.5 L 92.9 71.9 L 143.9 141.5 Z M 102.1 141.5"/></svg><span class="sr">X</span></a><a href="https://www.tiktok.com/@waffernaa" target="_blank" rel="noopener" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M 79 110.6 C 79 129 64 143.9 45.6 143.9 C 27.2 143.9 12.3 129 12.3 110.6 C 12.3 92.2 27.2 77.3 45.6 77.3 C 50.8 77.3 55.7 78.5 60 80.6 L 60 37.5 C 60 37.3 60 37.1 60 36.9 L 60 9.7 C 60 6.1 62 2.7 65.2 1.1 C 68.5 -0.6 72.4 -0.4 75.3 1.7 L 127.5 38.6 C 130.1 40.4 131.6 43.3 131.6 46.5 L 131.6 54.4 C 131.6 58.1 129.6 61.4 126.4 63.1 C 123.1 64.7 119.2 64.5 116.3 62.4 L 79 36 Z M 60 110.6 C 60 102.7 53.6 96.2 45.6 96.2 C 37.7 96.2 31.2 102.7 31.2 110.6 C 31.2 118.6 37.7 125 45.6 125 C 53.6 125 60 118.6 60 110.6 Z M 60 110.6"/></svg><span class="sr">تيك توك</span></a><a href="https://www.youtube.com/@wafferna" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path d="M 50.2 51.6 C 50.2 50.7 50.3 48.9 52.5 47.6 C 54.5 46.5 58.6 45.6 61 46.9 L 97 66.5 C 98.9 67.6 100.9 69.8 100.8 72.2 C 100.8 73.8 100 75.2 98.6 76 L 98.5 76 L 60.9 94.6 C 60.1 95.1 59.1 95.2 58 95.2 C 55.9 95.2 53.8 94.5 52.5 93.8 C 50.3 92.5 50.2 90.7 50.2 89.8 Z M 29.7 120.2 L 113.5 120.2 C 129.9 120.2 143.8 106.1 143.8 89.8 L 143.8 50.7 C 143.8 34.4 129.9 23.8 113.5 23.8 L 29.7 23.8 C 13.4 23.8 0.2 34.4 0.2 50.7 L 0.2 89.8 C 0.2 106.1 13.4 120.2 29.7 120.2"/></svg><span class="sr">يوتيوب</span></a><a href="https://www.snapchat.com/add/wafferna" target="_blank" rel="noopener" aria-label="سناب شات" title="سناب شات"><svg viewBox="0 0 144 144" aria-hidden="true" focusable="false"><path class="in" d="M 133.2 105.7 C 111.1 95 107.6 78.5 107.4 77.3 C 107.2 75.8 107 74.7 108.6 73.2 C 110.2 71.7 117.2 67.4 119.2 66 C 122.4 63.8 123.8 61.5 122.7 58.8 C 122 56.9 120.2 56.2 118.4 56.2 C 117.8 56.2 117.2 56.2 116.6 56.4 C 113.1 57.1 109.7 58.9 107.7 59.4 C 107.5 59.4 107.2 59.5 107 59.5 C 105.9 59.5 105.5 59 105.6 57.7 C 105.9 53.9 106.4 46.4 105.8 39.3 C 104.9 29.7 101.8 24.9 98.1 20.6 C 96.3 18.6 88 9.8 72 9.8 C 56 9.8 47.7 18.6 45.9 20.6 C 42.2 24.8 39.1 29.6 38.3 39.3 C 37.7 46.3 38.2 53.8 38.4 57.7 C 38.5 58.9 38.1 59.4 37.1 59.4 C 36.8 59.4 36.6 59.4 36.3 59.3 C 34.4 58.9 30.9 57.1 27.4 56.3 C 26.8 56.2 26.2 56.1 25.7 56.1 C 23.8 56.1 22 56.9 21.3 58.8 C 20.2 61.5 21.7 63.8 24.9 66 C 26.8 67.4 33.8 71.7 35.4 73.1 C 37 74.6 36.8 75.8 36.6 77.3 C 36.5 78.5 32.9 95 10.9 105.7 C 9.6 106.3 7.4 107.6 11.3 109.8 C 17.4 113.2 21.4 112.8 24.6 114.8 C 27.2 116.6 25.6 120.3 27.6 121.6 C 30 123.3 37 121.5 46.2 124.5 C 53.8 127 58.5 134.1 72 134.1 C 85.6 134.1 90.4 127 97.9 124.5 C 107 121.5 114.1 123.3 116.5 121.6 C 118.4 120.3 116.8 116.6 119.5 114.8 C 122.6 112.8 126.7 113.2 132.8 109.8 C 136.7 107.7 134.5 106.3 133.2 105.7 Z M 133.2 105.7"/><path d="M 142.8 104.5 C 141.8 101.8 139.9 100.3 137.7 99.1 C 137.3 98.9 137 98.7 136.7 98.6 C 136 98.2 135.4 97.9 134.7 97.6 C 128 94 122.8 89.5 119.1 84.2 C 118.1 82.7 117.2 81.2 116.5 79.5 C 116.2 78.6 116.2 78.1 116.4 77.6 C 116.6 77.3 116.9 77 117.3 76.8 C 118.4 76 119.6 75.2 120.4 74.7 C 121.8 73.8 123 73 123.7 72.5 C 126.5 70.6 128.4 68.6 129.6 66.3 C 130.4 64.7 130.9 63 131 61.2 C 131.1 59.4 130.8 57.6 130.2 55.9 C 128.4 51.1 123.8 48.2 118.4 48.2 C 117.2 48.2 116.1 48.3 114.9 48.5 C 114.6 48.6 114.3 48.7 114 48.7 C 114.1 45.5 114 42 113.7 38.6 C 112.7 26.6 108.5 20.3 104.1 15.3 C 101.3 12.2 98 9.6 94.4 7.5 C 87.7 3.7 80.2 1.8 72 1.8 C 63.8 1.8 56.3 3.7 49.7 7.5 C 46 9.6 42.7 12.2 39.9 15.4 C 35.5 20.4 31.3 26.7 30.3 38.6 C 30 42 29.9 45.5 30 48.8 C 29.7 48.7 29.4 48.6 29.1 48.5 C 28 48.3 26.8 48.2 25.7 48.2 C 20.2 48.2 15.6 51.2 13.8 55.9 C 13.2 57.6 12.9 59.4 13 61.2 C 13.1 63 13.6 64.7 14.4 66.3 C 15.6 68.6 17.5 70.6 20.3 72.6 C 21 73.1 22.2 73.8 23.6 74.7 C 24.4 75.2 25.5 76 26.6 76.7 C 27 77 27.3 77.3 27.6 77.7 C 27.8 78.2 27.8 78.7 27.5 79.6 C 26.7 81.2 25.9 82.8 24.9 84.3 C 21.3 89.4 16.2 93.8 9.8 97.4 C 6.3 99.2 2.7 100.4 1.2 104.5 C 0.1 107.6 0.8 111.1 3.7 114.1 C 4.8 115.2 6 116.1 7.4 116.8 C 10.2 118.4 13.2 119.6 16.3 120.4 C 16.9 120.6 17.5 120.8 18.1 121.2 C 19.1 122.1 19 123.5 20.4 125.5 C 21.1 126.6 22 127.5 23 128.2 C 26 130.3 29.3 130.4 32.8 130.5 C 35.9 130.6 39.5 130.8 43.6 132.1 C 45.3 132.7 47.1 133.8 49.1 135 C 54 138.1 60.8 142.2 72 142.2 C 83.2 142.2 90 138 94.9 135 C 97 133.8 98.7 132.7 100.4 132.1 C 104.5 130.8 108.1 130.6 111.2 130.5 C 114.7 130.4 118 130.3 121 128.2 C 122.2 127.4 123.2 126.3 124 125 C 125 123.2 125 122 125.9 121.2 C 126.4 120.9 127 120.6 127.6 120.4 C 130.8 119.6 133.8 118.4 136.6 116.8 C 138.1 116.1 139.3 115.1 140.4 113.8 L 140.5 113.8 C 143.2 110.9 143.9 107.5 142.8 104.5 Z M 132.8 109.8 C 126.7 113.2 122.6 112.8 119.5 114.9 C 116.8 116.6 118.4 120.3 116.4 121.7 C 114.1 123.3 107 121.5 97.9 124.5 C 90.4 127 85.5 134.2 72 134.2 C 58.5 134.2 53.8 127 46.1 124.5 C 37 121.5 30 123.3 27.6 121.6 C 25.6 120.3 27.2 116.6 24.5 114.8 C 21.4 112.8 17.3 113.2 11.2 109.8 C 7.4 107.7 9.6 106.4 10.9 105.7 C 32.9 95.1 36.4 78.6 36.6 77.3 C 36.8 75.9 37 74.7 35.4 73.2 C 33.8 71.7 26.8 67.4 24.9 66 C 21.6 63.8 20.2 61.6 21.3 58.8 C 22 56.9 23.8 56.2 25.6 56.2 C 26.2 56.2 26.8 56.2 27.4 56.4 C 30.9 57.1 34.3 58.9 36.3 59.4 C 36.6 59.4 36.8 59.5 37.1 59.5 C 38.1 59.5 38.5 58.9 38.4 57.7 C 38.2 53.9 37.6 46.4 38.2 39.3 C 39.1 29.7 42.2 24.9 45.9 20.7 C 47.7 18.6 56 9.8 72 9.8 C 88 9.8 96.3 18.6 98.1 20.6 C 101.8 24.8 104.9 29.6 105.8 39.3 C 106.4 46.3 105.8 53.8 105.6 57.7 C 105.5 59 105.9 59.4 106.9 59.4 C 107.2 59.4 107.4 59.4 107.7 59.3 C 109.7 58.9 113.1 57.1 116.6 56.3 C 117.2 56.2 117.8 56.1 118.4 56.1 C 120.2 56.1 122 56.9 122.7 58.8 C 123.8 61.5 122.4 63.8 119.1 66 C 117.2 67.4 110.2 71.7 108.6 73.1 C 107 74.6 107.2 75.8 107.4 77.3 C 107.6 78.5 111.1 95 133.2 105.7 C 134.5 106.3 136.7 107.7 132.8 109.8 Z M 132.8 109.8"/></svg><span class="sr">سناب شات</span></a></div></div>
+<p><b>إفصاح:</b> بصفتي مشارك لأمازون، فإنني أكسب من عمليات الشراء المؤهلة. <span lang="en" dir="ltr">As an Amazon Associate I earn from qualifying purchases.</span></p>
+<p>بعض الروابط في هذا الموقع روابط تسويقية، وقد نحصل على عمولة عند الشراء عبرها دون أي تكلفة إضافية عليك. الأسعار والتوفر تتغير من المتجر، والتأكد منها قبل الشراء مسؤوليتك.</p>
+<p class="ln"><a href="/tips.html">نصائح</a><a href="/vat-calculator.html">حاسبة الضريبة</a><a href="/about.html">من نحن</a><a href="/links.html">كل حساباتنا</a><a href="/privacy.html">سياسة الخصوصية</a><span dir="ltr">© <span id="y">2026</span>&nbsp;Wafferna</span></p>
 </div></footer>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
-(function(){var q=document.getElementById('q'),c=[].slice.call(document.querySelectorAll('#cards .deal')),e=document.getElementById('empty');
-q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;c.forEach(function(d){var m=!v||d.textContent.toLowerCase().indexOf(v)>-1;d.hidden=!m;if(m)n++});e.hidden=n>0});})();
+(function(){var d=document,q=d.getElementById('q'),c=[].slice.call(d.querySelectorAll('#first .it,#cards .it')),e=d.getElementById('empty'),g=d.getElementById('cards'),f=d.getElementById('first'),home=c.filter(function(x){return f.contains(x)});
+/* the search looks through every shelf and shows its results on the shelves under "أحدث العروض" */
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;home.slice().reverse().forEach(function(x){v?g.insertBefore(x,g.firstChild):f.insertBefore(x,f.firstChild)});f.parentNode.hidden=!!v;c.forEach(function(x){var m=!v||x.textContent.toLowerCase().indexOf(v)>-1;x.hidden=!m;if(m)n++});e.hidden=n>0});
+q.addEventListener('keydown',function(k){if(k.key==='Enter')d.getElementById('deals').scrollIntoView()})})();
 </script>
 <script>(function(){var d=document,b=d.getElementById('menuBtn'),m=d.getElementById('menu'),o=d.getElementById('menuOv'),x=d.getElementById('menuX');if(!b||!m)return;function s(v){m.classList.toggle('on',v);o.classList.toggle('on',v);b.setAttribute('aria-expanded',v);d.documentElement.classList.toggle('lock',v);(v?x:b).focus()}b.addEventListener('click',function(){s(true)});x.addEventListener('click',function(){s(false)});o.addEventListener('click',function(){s(false)});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))s(false)});m.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&/#/.test(a.getAttribute('href'))&&a.pathname===location.pathname)s(false)});var t=d.createElement('button');t.type='button';t.className='totop';t.setAttribute('aria-label','العودة للأعلى');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>';t.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});d.body.appendChild(t);var f=0;addEventListener('scroll',function(){if(f)return;f=requestAnimationFrame(function(){f=0;t.classList.toggle('show',scrollY>700)})},{passive:true})})()</script>
 

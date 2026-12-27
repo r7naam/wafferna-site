@@ -412,22 +412,16 @@ def patch_menus():
             p.write_text(new, "utf-8", newline=LF); n += 1
     print(f"menu: hub links added to {n} pages")
 
-HOME_AT = "<hr>\n<h2>عن وفّرنا</h2>"
-HOME_ADD = ("<hr>\n<h2>أدلة حسب الموضوع</h2>\n" + "".join(
-    f'<a class="side-link" href="/{h["slug"]}.html">{E(h["side"])} <span>←</span></a>\n' for h in HUBS))
-
 def patch_home():
-    """A "أدلة حسب الموضوع" group in the homepage sidebar, above "عن وفّرنا". Idempotent."""
+    """The hub links of the homepage's guides list, between <!--HUBS--> and <!--/HUBS-->: adds the hubs it lacks
+    at its end and never removes a link. Idempotent."""
     p = ROOT / "index.html"; t = o = p.read_text("utf-8")
-    if HOME_AT not in t:
+    if "<!--HUBS-->" not in t:
         return
-    if "<h2>أدلة حسب الموضوع</h2>" not in t:
-        t = t.replace(HOME_AT, HOME_ADD + HOME_AT, 1)
-    else:  # group already there: add the hubs it lacks at its end (the side menu links don't count)
-        for h in HUBS:
-            group = t[t.index("<h2>أدلة حسب الموضوع</h2>"):t.index(HOME_AT)]
-            if f'href="/{h["slug"]}.html"' not in group:
-                t = t.replace(HOME_AT, f'<a class="side-link" href="/{h["slug"]}.html">{E(h["side"])} <span>←</span></a>\n' + HOME_AT, 1)
+    for h in HUBS:
+        group = t[t.index("<!--HUBS-->"):t.index("<!--/HUBS-->")]
+        if f'href="/{h["slug"]}.html"' not in group:
+            t = t.replace("<!--/HUBS-->", f'<a href="/{h["slug"]}.html">{E(h["side"])}</a>\n<!--/HUBS-->', 1)
     if t != o:
         p.write_text(t, "utf-8", newline=LF); print("home: hub links updated")
 

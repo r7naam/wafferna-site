@@ -10,7 +10,7 @@ MENU = ('<ul class="dr-sub"><li><a href="/customs-calculator.html">x</a></li>'
 class MenuTest(unittest.TestCase):
     def test_bill_calculators_and_season_once(self):
         out = add_hub_links(MENU)
-        for u in ("electricity-bill-2027-saudi", "water-bill-2027-saudi", "ramadan-offers-2027"):
+        for u in ("electricity-bill-2027-saudi", "water-bill-2027-saudi", "where-to-complain-saudi", "ramadan-offers-2027"):
             self.assertEqual(out.count(f'href="/{u}.html"'), 1)
         self.assertNotIn("white-friday-11-11-2026", out)
         self.assertEqual(add_hub_links(out), out)

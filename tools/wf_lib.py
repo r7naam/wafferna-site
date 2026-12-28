@@ -145,6 +145,9 @@ _BILLS_AT = '<li><a href="/shipment-tracking.html">تتبع الشحنات</a></
 _BILLS_ADD = ('<li><a href="/shipment-tracking.html">تتبع الشحنات</a></li>'
               '<li><a href="/electricity-bill-2027-saudi.html">حاسبة فاتورة الكهرباء 2027</a></li>'
               '<li><a href="/water-bill-2027-saudi.html">حاسبة فاتورة المياه 2027</a></li></ul>')
+_ASK_AT = '<li><a href="/water-bill-2027-saudi.html">حاسبة فاتورة المياه 2027</a></li></ul>'
+_ASK_ADD = ('<li><a href="/water-bill-2027-saudi.html">حاسبة فاتورة المياه 2027</a></li>'
+            '<li><a href="/where-to-complain-saudi.html">وين أشتكي؟</a></li></ul>')
 _SEASON_OLD = '<li><a href="/white-friday-11-11-2026.html">الجمعة البيضاء و11.11</a></li>'
 _SEASON_NEW = '<li><a href="/ramadan-offers-2027.html">عروض رمضان 2027</a></li>'
 
@@ -158,6 +161,7 @@ def add_hub_links(t):
     if 'href="/amazon-saudi-guide.html">دليل أمازون' not in t:  # Amazon store hub (Dec 2026), after the AliExpress one
         t = t.replace(_AMZ_AT, _AMZ_ADD, 1)
     t = t.replace(_BILLS_AT, _BILLS_ADD, 1)  # the closing </ul> keeps it idempotent
+    t = t.replace(_ASK_AT, _ASK_ADD, 1)
     return t.replace(_SEASON_OLD, _SEASON_NEW, 1)
 
 def fmt_price(v):

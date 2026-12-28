@@ -26,7 +26,7 @@ HUBS = [
     "title": "حاسبات التسوق: الجمارك والضريبة والخصم | Wafferna",
     "h1": "أدوات التسوق الذكي: احسب قبل ما تدفع",
     "desc": "حاسبات مجانية تحسب لك قبل الشراء: الجمارك والضريبة على طلبك الخارجي، ضريبة 15%، الخصم الحقيقي، ومقارنة السعر النهائي بين أمازون وعلي إكسبرس.",
-    "cover": "og-customs-calculator", "updated": ("2026-12-22", "22 ديسمبر 2026"),
+    "cover": "og-customs-calculator", "updated": ("2026-12-29", "29 ديسمبر 2026"),
     "lead": "السعر المكتوب على المنتج نادراً ما يكون اللي تدفعه فعلاً. الشحن وضريبة القيمة المضافة والجمارك ورسوم المعالجة تنضاف في آخر خطوة، والخصم المعلن قد يكون محسوباً من سعر مرفوع. هذي الأدوات تعطيك الرقم الحقيقي قبل ما تضغط «ادفع».",
     "steps": [
       "طلبك من متجر خارج السعودية؟ ابدأ بـ<a href=\"customs-calculator.html\">حاسبة الجمارك والضريبة</a> لتعرف الإجمالي بعد وصوله.",
@@ -35,14 +35,15 @@ HUBS = [
       "نفس المنتج في أكثر من متجر؟ قارن السعر النهائي في <a href=\"amazon-aliexpress-comparison.html\">مقارنة أمازون وعلي إكسبرس</a>.",
       "كم بتصير فاتورة الكهرباء من يناير 2027؟ اكتب استهلاكك وسعة القاطع في <a href=\"electricity-bill-2027-saudi.html\">حاسبة فاتورة الكهرباء 2027</a>.",
       "تبي تعرف كم تصير فاتورة المويّة من يناير 2027؟ احسبها بالشرائح الجديدة في <a href=\"water-bill-2027-saudi.html\">حاسبة فاتورة المياه 2027</a>.",
+      "صارت لك مشكلة مع متجر أو شركة؟ اختر مشكلتك في أداة <a href=\"where-to-complain-saudi.html\">وين أشتكي؟</a> ويطلع لك رقم الجهة ووش تسوي قبل تتصل.",
       "عندك متجر أو مدونة؟ <a href=\"vat-calculator-widget.html\">أضف حاسبة الضريبة 15% لموقعك</a> بنسخ سطرين ولصقهم، مجاناً.",
     ],
     "groups": [
       ("الحاسبات", ["customs-calculator", "vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "vat-calculator-widget"]),
-      ("أدوات قبل الشراء وبعده", ["store-trust-check", "running-shoes-size-guide", "aliexpress-tracking-status"]),
+      ("أدوات قبل الشراء وبعده", ["where-to-complain-saudi", "store-trust-check", "running-shoes-size-guide", "aliexpress-tracking-status"]),
       ("فواتير البيت", ["electricity-bill-2027-saudi", "water-bill-2027-saudi"]),
     ],
-    "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator", "vat-calculator-widget", "water-bill-2027-saudi", "electricity-bill-2027-saudi"],
+    "members": ["vat-calculator", "discount-calculator", "amazon-aliexpress-comparison", "running-shoes-size-guide", "customs-calculator", "vat-calculator-widget", "water-bill-2027-saudi", "electricity-bill-2027-saudi", "where-to-complain-saudi"],
     "faq": [
       ('هل أرقام الحاسبات دقيقة ونهائية؟', 'الحاسبات تعطي تقديراً مبنياً على القواعد المنشورة من هيئة الزكاة والضريبة والجمارك. الرقم الملزم هو ما يظهر في صفحة الدفع لدى المتجر أو في فاتورة شركة الشحن، فاستخدم التقدير للمقارنة قبل الشراء لا كإقرار جمركي.'),
       ('كم نسبة ضريبة القيمة المضافة في السعودية؟', '15% على قيمة الشحنة شاملة الشحن، ويُضاف إليها الرسم الجمركي إن وُجد ورسم المعالجة قبل حساب الضريبة.'),
@@ -227,7 +228,7 @@ HUBS = [
     "title": "حقوق المستهلك في السعودية: دليل الرسوم والضمان | Wafferna",
     "h1": "دليل حقوق المستهلك في السعودية: اعرف حقك قبل ما تدفع وبعده",
     "desc": "رسوم ممنوعة مثل رسوم الخدمة في المطاعم وزيادة الدفع بالشبكة، وحقك في الضمان والاسترجاع والاستدعاء، وكيف تبلّغ على 1900. كل أدلة وفّرنا في صفحة وحدة.",
-    "cover": "consumer-rights-saudi", "updated": ("2026-12-26", "26 ديسمبر 2026"),
+    "cover": "consumer-rights-saudi", "updated": ("2026-12-29", "29 ديسمبر 2026"),
     "lead": "كثير من المبالغ اللي تدفعها زيادة ما لها أساس: رسوم خدمة في فاتورة مطعم، أو سعر أغلى لأنك دفعت بالشبكة، أو لوحة تقول ما فيه استرجاع. هذا الدليل يجمع لك حقوقك اللي شرحناها في مقاطعنا وأدلتنا، بالمصدر الرسمي، عشان تعرف متى ترفض ومتى تبلّغ.",
     "steps": [
       "في المطعم أو المقهى: <a href=\"restaurant-service-fee-saudi.html\">رسوم الخدمة ممنوعة</a>، والمسموح حد أدنى للطلب معلن من البداية.",
@@ -235,7 +236,7 @@ HUBS = [
       "بعد الشراء: لوحة «لا ترد ولا تستبدل» <a href=\"video-no-return-sign.html\">ممنوعة</a>، وللشراء أونلاين <a href=\"video-return-7-days.html\">7 أيام للإرجاع</a> من يوم الاستلام بشرط ما تستخدم المنتج.",
       "عندك جهاز؟ شيّك إذا موديله عليه <a href=\"video-product-recall.html\">استدعاء</a>، لأن الإصلاح فيه مجاني.",
       "قبل تجديد تأمين سيارتك: اعرف <a href=\"car-insurance-deductible-saudi.html\">مبلغ التحمل</a> ومتى ما تدفعه أبداً.",
-      "صار عليك مخالفة؟ بلّغ وزارة التجارة في تطبيق «بلاغ تجاري» أو على 1900، وارفق الفاتورة والصور.",
+      "صار عليك مخالفة من متجر أو محل؟ امش على <a href=\"commercial-complaint-saudi.html\">خطوات رفع بلاغ تجاري</a> وانسخ النص الجاهز. وباقي الجهات رقمها في أداة <a href=\"where-to-complain-saudi.html\">وين أشتكي؟</a>",
     ],
     "groups": [
       ("الرسوم الممنوعة والمخفية", ["restaurant-service-fee-saudi", "video-restaurant-service-fee", "video-card-payment-fee", "video-bank-fees-free"]),
@@ -243,10 +244,11 @@ HUBS = [
       ("السفر والفواتير", ["video-flight-delay-compensation", "video-hotel-tax-total-price", "video-mobile-bill-dispute"]),
       ("العروض والأسعار", ["video-shelf-price-vs-cashier", "video-price-dropped-after-purchase", "video-buy-2-get-1-free", "video-ad-offer-not-available", "video-influencer-discount-code"]),
       ("قبل ما تشتري أو تجدد", ["car-insurance-deductible-saudi", "video-car-insurance-deductible", "video-rent-deposit", "video-printer-ink-cost", "video-customs-1000-limit", "electricity-bill-2027-saudi", "video-electricity-bill-2027"]),
+      ("وين تشتكي وكيف تبلّغ", ["commercial-complaint-saudi", "where-to-complain-saudi", "video-fake-complaint-site"]),
     ],
-    "members": ["restaurant-service-fee-saudi", "car-insurance-deductible-saudi"],
+    "members": ["restaurant-service-fee-saudi", "car-insurance-deductible-saudi", "commercial-complaint-saudi"],
     "faq": [
-      ('وين أبلّغ عن مخالفة لحقوق المستهلك في السعودية؟', 'في تطبيق «بلاغ تجاري» من وزارة التجارة أو على الرقم 1900. اكتب اسم المحل وفرعه والتاريخ، وارفق الفاتورة والصور.'),
+      ('وين أبلّغ عن مخالفة لحقوق المستهلك في السعودية؟', 'المتاجر والمحلات بلاغها في تطبيق «بلاغ تجاري» من وزارة التجارة أو على الرقم 1900، وارفق الفاتورة والصور. وتطبيقات التوصيل وشركات الشحن عند هيئة النقل 19929. وباقي الجهات في أداة «وين أشتكي؟».'),
       ('هل رسوم الخدمة في المطاعم مسموحة؟', 'لا. وزارة التجارة تمنع المطاعم والمقاهي من فرض أي رسوم على خدمة طلبات المشترين، والمسموح حد أدنى للطلب بشرط يكون معلناً.'),
       ('هل يحق للمحل يرفع السعر إذا دفعت بالبطاقة؟', 'لا. البنك المركزي يمنع الرسوم الزيادة على الدفع بالبطاقة الائتمانية، ونظام حماية المستهلك الجديد يمنعها على وسائل الدفع.'),
       ('كم مدة الإرجاع إذا اشتريت أونلاين؟', 'نظام التجارة الإلكترونية يعطيك 7 أيام من يوم الاستلام لإلغاء الشراء، بشرط ألا تكون استخدمت المنتج، مع استثناءات مثل المنتجات المصنوعة حسب الطلب.'),
@@ -286,7 +288,7 @@ def webp_set(cover):
 def card(p, first):
     src, srcset, w, h = webp_set(p["cover"])
     load = 'fetchpriority="high"' if first else 'loading="lazy"'
-    tag = "فيديو قصير" if p["video"] else ("أداة" if "calculator" in p["slug"] or p["slug"] in ("aliexpress-tracking-status", "running-shoes-size-guide", "amazon-aliexpress-comparison", "store-trust-check", "water-bill-2027-saudi", "electricity-bill-2027-saudi") else "دليل")
+    tag = "فيديو قصير" if p["video"] else ("أداة" if "calculator" in p["slug"] or p["slug"] in ("aliexpress-tracking-status", "running-shoes-size-guide", "amazon-aliexpress-comparison", "store-trust-check", "water-bill-2027-saudi", "electricity-bill-2027-saudi", "where-to-complain-saudi") else "دليل")
     return (f'    <a class="tip" href="{p["slug"]}.html"><img src="{src}" srcset="{srcset}" sizes="(max-width:600px) 90vw, 360px" '
             f'width="{w}" height="{h}" alt="{E(p["alt"])}" {load} decoding="async"><span class="tag">{tag}</span>'
             f'<b>{E(p["h1"])}</b><span>{E(short(p["desc"]))}</span></a>')

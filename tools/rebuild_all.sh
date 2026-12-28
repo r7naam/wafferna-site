@@ -26,5 +26,7 @@ python3 tools/fix_orphan_offers.py
 python3 tools/prune_sitemap_noindex.py
 # the bot still writes offer pages in the old terracotta palette: repaint them green (owner's decision 28 Dec 2026)
 python3 tools/green_theme.py
+# ...and with the older header images: give them the homepage's logo (owner's request 28 Dec 2026)
+python3 tools/unify_logo.py
 # root pages carry style.css inside the page (owner's decision 10 Dec 2026); last, so it covers every page rebuilt above
 python3 tools/inline_css.py

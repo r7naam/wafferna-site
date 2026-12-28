@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "34"  # raise it whenever style.css changes: offer pages load the file, root pages carry it inside
+CSS_VERSION = "35"  # raise it whenever style.css changes: offer pages load the file, root pages carry it inside
 SKIP = {ROOT / "index.html", ROOT / "boba-bon.html"}  # the homepage has its own green design; boba-bon is another project
 
 COLORS = {

@@ -12,6 +12,7 @@ class MenuTest(unittest.TestCase):
         out = add_hub_links(MENU)
         for u in ("electricity-bill-2027-saudi", "water-bill-2027-saudi", "where-to-complain-saudi", "ramadan-offers-2027"):
             self.assertEqual(out.count(f'href="/{u}.html"'), 1)
+        self.assertEqual(out.count('href="/consumer-rights-saudi.html#comp"'), 1)
         self.assertNotIn("white-friday-11-11-2026", out)
         self.assertEqual(add_hub_links(out), out)
 

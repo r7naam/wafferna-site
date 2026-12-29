@@ -14,12 +14,14 @@ Warnings (printed, exit 0):
   - archived offers without an archive_reason (so nobody can tell later why an offer was taken down)
   - an ended offer still shown in the offers box of customs-calculator.html (tools/build_customs_deals.py)
   - offer titles that start with a leaked writing instruction (tools/fix_leaked_titles.py removes them on rebuild)
+  - a page in the site root that does not let Google show its cover large (tools/image_preview.py adds the line on rebuild)
 Run from the repo root:  python3 tools/check_guards.py
 """
 import json, re, sys
 from pathlib import Path
 from wf_lib import norm_store, clean_title, is_evergreen
 from inline_css import stale_pages
+from image_preview import pages_without
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
@@ -90,6 +92,10 @@ def main():
     box = (ROOT / "customs-calculator.html").read_text("utf-8").partition("<!--EXDEALS-->")[2].partition("<!--/EXDEALS-->")[0]
     for slug in sorted(set(re.findall(r'class="xd-t" href="/offers/([^"]+)\.html"', box)) & ended):
         warnings.append(f"customs-calculator.html shows an ended offer: {slug} (run python3 tools/build_customs_deals.py)")
+
+    # 7) big covers in Google
+    for name in pages_without():
+        warnings.append(f"{name} has no max-image-preview line (run python3 tools/image_preview.py)")
 
     for w in warnings:
         print("WARN", w)

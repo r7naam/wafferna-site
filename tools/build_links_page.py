@@ -255,6 +255,7 @@ page = f'''<!doctype html>
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="{URL}">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:title" content="روابط وفّرنا: العروض والأدوات وكل حساباتنا">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="profile">

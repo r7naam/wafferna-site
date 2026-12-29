@@ -4,7 +4,8 @@ Run from the repo root:  python3 tools/build_video_pages.py
 Uses offers/under-100.html as the shell (head, header, drawer, footer)."""
 import json, html, re
 from pathlib import Path
-from wf_lib import add_hub_links, inline_site_css
+from compensation_calc import CSS_FLIGHT, JS_FLIGHT, flight_html, script
+from wf_lib import add_hub_links, allow_large_image, inline_site_css
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://wafferna.com"
@@ -52,6 +53,8 @@ JS = ("<script>document.querySelectorAll('.vid .vid-btn').forEach(function(b){b.
       "f.src='https://www.youtube-nocookie.com/embed/'+w.dataset.id+'?autoplay=1&rel=0';f.title=w.dataset.t;f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;w.replaceChild(f,b)})})</script>\n")
 
 UPDATED = "12 نوفمبر 2026"
+# optional "calc" in data/videos.json: a tool under the video, before its summary
+CALCS = {"flight": (flight_html(), CSS_FLIGHT, script(JS_FLIGHT))}
 
 STEP = re.compile(r"^(واحد|وحدة|اثنين|ثنتين|ثلاثة|ثلاث|أربعة|خمسة|(?:أول|ثاني|ثالث|رابع|خامس) (?:شيء|حيلة|خطوة)|الأول|الثاني|الثالث|الرابع|الخامس|أمازون|نون|علي إكسبرس):\s*")
 LINK = re.compile(r"\[([^\]]+)\]\((/[^)\s]*)\)")
@@ -115,6 +118,7 @@ for i, v in enumerate(videos):
             f'<a href="https://www.youtube.com/watch?v={E(v["id"])}" rel="noopener" target="_blank">شاهده على يوتيوب</a>.</p>')
     others = [videos[(i + k) % len(videos)] for k in (1, 2, 3)]
     more = "".join(f'<a class="vp-card" href="/{o["slug"]}.html"><img src="{E(absu(o["img"]))}" srcset="{E(abs_srcset(o["srcset"]))}" sizes="(max-width:700px) 40vw, 240px" width="{o["w"]}" height="{o["h"]}" alt="{E(o["alt"])}" loading="lazy" decoding="async"><b>{E(o["title"])}</b></a>' for o in others)
+    calc, calc_css, calc_js = CALCS.get(v.get("calc"), ("", "", ""))
     main = f'''<main class="wrap article">
   <p class="crumbs"><a href="/">الرئيسية</a> › <a href="/videos.html">فيديوهات وفّرنا</a> › {E(short)}</p>
   <h1>{E(v["title"])}</h1>
@@ -123,10 +127,13 @@ for i, v in enumerate(videos):
     <button type="button" class="vid-btn" aria-label="تشغيل الفيديو: {E(v["title"])}"><img src="{E(absu(v["img"]))}" srcset="{E(abs_srcset(v["srcset"]))}" sizes="(max-width:760px) 92vw, 728px" width="{v["w"]}" height="{v["h"]}" alt="{E(v["alt"])}" fetchpriority="high" decoding="async"><span class="vid-play" aria-hidden="true"></span></button>
   </div>
   {note}
-  {summary(v)}
+{calc}  {summary(v)}
 {affiliate(v)}{transcript(v)}  <h2>فيديوهات أخرى</h2>
   <div class="vp-more">{more}</div>
   <a class="vp-back" href="/videos.html">← كل الفيديوهات</a>
 </main>'''
-    (ROOT / f'{v["slug"]}.html').write_text(h + CSS + (TR_CSS if v.get("transcript") else "") + middle + main + tail.replace("</body>", JS + "</body>", 1), "utf-8")
+    css = CSS + (TR_CSS if v.get("transcript") else "") + (f"<style>{calc_css.strip()}</style>\n" if calc else "")
+    js = JS + (f"<script>{calc_js}</script>\n" if calc else "")
+    page = allow_large_image(h + css + middle + main + tail.replace("</body>", js + "</body>", 1))
+    (ROOT / f'{v["slug"]}.html').write_text(page, "utf-8")
     print(v["slug"], len(desc), len(title))

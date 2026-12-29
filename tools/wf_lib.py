@@ -148,6 +148,9 @@ _BILLS_ADD = ('<li><a href="/shipment-tracking.html">تتبع الشحنات</a>
 _ASK_AT = '<li><a href="/water-bill-2027-saudi.html">حاسبة فاتورة المياه 2027</a></li></ul>'
 _ASK_ADD = ('<li><a href="/water-bill-2027-saudi.html">حاسبة فاتورة المياه 2027</a></li>'
             '<li><a href="/where-to-complain-saudi.html">وين أشتكي؟</a></li></ul>')
+_COMP_AT = '<li><a href="/where-to-complain-saudi.html">وين أشتكي؟</a></li></ul>'
+_COMP_ADD = ('<li><a href="/where-to-complain-saudi.html">وين أشتكي؟</a></li>'
+             '<li><a href="/consumer-rights-saudi.html#comp">احسب تعويضك</a></li></ul>')
 _SEASON_OLD = '<li><a href="/white-friday-11-11-2026.html">الجمعة البيضاء و11.11</a></li>'
 _SEASON_NEW = '<li><a href="/ramadan-offers-2027.html">عروض رمضان 2027</a></li>'
 
@@ -162,6 +165,7 @@ def add_hub_links(t):
         t = t.replace(_AMZ_AT, _AMZ_ADD, 1)
     t = t.replace(_BILLS_AT, _BILLS_ADD, 1)  # the closing </ul> keeps it idempotent
     t = t.replace(_ASK_AT, _ASK_ADD, 1)
+    t = t.replace(_COMP_AT, _COMP_ADD, 1)
     return t.replace(_SEASON_OLD, _SEASON_NEW, 1)
 
 def fmt_price(v):
@@ -285,3 +289,14 @@ def inline_site_css(t, css=None):
     block = '<style id="site-css">' + (site_css() if css is None else css) + "</style>"
     t = CSS_LINK_RX.sub(lambda m: block, t)
     return CSS_BLOCK_RX.sub(lambda m: block, t)
+
+# ---- big covers in Google --------------------------------------------------------------------
+# Google shows a page's cover large (search results, Discover on phones) only when the page says so; without this line
+# it falls back to a small thumbnail. The covers are 1200x630 already, so one line in the head is all that was missing.
+LARGE_IMAGE = '<meta name="robots" content="max-image-preview:large">'
+
+def allow_large_image(t):
+    """Put the line after the canonical. A page that already carries a robots line (noindex) stays as it is. Idempotent."""
+    if 'name="robots"' in t[:t.find("</head>")]:
+        return t
+    return re.sub(r'<link rel="canonical"[^>]*>', lambda m: m.group(0) + "\n" + LARGE_IMAGE, t, count=1)

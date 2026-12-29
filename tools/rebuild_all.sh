@@ -28,5 +28,7 @@ python3 tools/prune_sitemap_noindex.py
 python3 tools/green_theme.py
 # ...and with the older header images: give them the homepage's logo (owner's request 28 Dec 2026)
 python3 tools/unify_logo.py
+# root pages let Google show their 1200 px cover large; new amazon-*.html pages get the line here (29 Dec 2026)
+python3 tools/image_preview.py
 # root pages carry style.css inside the page (owner's decision 10 Dec 2026); last, so it covers every page rebuilt above
 python3 tools/inline_css.py

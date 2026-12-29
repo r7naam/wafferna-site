@@ -79,7 +79,7 @@ def telegram():
     return re.search(r'<aside class="box" aria-labelledby="tg-cta".*?</aside>', (ROOT / FRAME).read_text("utf-8"), re.S).group(0)
 
 
-def page(slug, title, name, desc, alt, hub, css, blocks, main, js):
+def page(slug, title, name, desc, alt, hub, css, blocks, main, js, published=PUBLISHED, reviewed=REVIEWED):
     """FRAME's head, menu and footer around this page's own texts, style, JSON-LD, <main> and script."""
     url, img = f"{SITE}/{slug}.html", f"{SITE}/covers/{slug}.jpg"
     t = (ROOT / FRAME).read_text("utf-8")
@@ -95,7 +95,7 @@ def page(slug, title, name, desc, alt, hub, css, blocks, main, js):
         t, n = re.subn(pat, lambda m: new, t, count=1, flags=re.S)
         assert n == 1, pat
     article = {"@context": "https://schema.org", "@type": "Article", "headline": name, "description": desc, "image": img,
-               "inLanguage": "ar", "datePublished": PUBLISHED, "dateModified": REVIEWED, "author": ORG_REF, "publisher": ORG,
+               "inLanguage": "ar", "datePublished": published, "dateModified": reviewed, "author": ORG_REF, "publisher": ORG,
                "mainEntityOfPage": url}
     trail = [("الرئيسية", SITE + "/"), ("نصائح", SITE + "/tips.html"), (hub[1], f"{SITE}/{hub[0]}.html"), (name, url)]
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -107,11 +107,11 @@ def page(slug, title, name, desc, alt, hub, css, blocks, main, js):
     return inline_site_css(t)
 
 
-def top(name, tag, h1, hub, date_label):
+def top(name, tag, h1, hub, date_label, reviewed=(REVIEWED, REVIEWED_AR)):
     return f'''  <p class="crumbs"><a href="/">الرئيسية</a> › <a href="tips.html">نصائح</a> › <a href="{hub[0]}.html">{E(hub[1])}</a> › {E(name)}</p>
   <span class="tag">{E(tag)}</span>
   <h1>{E(h1)}</h1>
-  <p class="meta"><a href="/about.html#editorial">فريق وفّرنا</a> · {E(date_label)}: <time datetime="{REVIEWED}">{REVIEWED_AR}</time> · ضمن <a href="{hub[0]}.html">{E(hub[1])}</a></p>'''
+  <p class="meta"><a href="/about.html#editorial">فريق وفّرنا</a> · {E(date_label)}: <time datetime="{reviewed[0]}">{reviewed[1]}</time> · ضمن <a href="{hub[0]}.html">{E(hub[1])}</a></p>'''
 
 
 # ------------------------------------------------------------------------------------------------- the finder
@@ -452,7 +452,7 @@ PROBLEMS = {
         ("رفض ينفذ الضمان", "الجهاز تحت الضمان، والوكيل رفض يصلحه.", "إصلاح الجهاز حسب الضمان", 
          "جهازك الكهربائي تصلّح أكثر من مرتين لنفس العيب؟ من حقك تستبدله أو تسترد قيمته، حسب أسئلة وزارة التجارة.", ""),
         ("وكالة سيارات: ضمان أو تأخير", "السيارة تحت الضمان، والوكالة ما أصلحت العيب.", "إصلاح السيارة حسب الضمان",
-         "سيارتك عليها استدعاء؟ الإصلاح مجاني وما يتعدى يوم عمل من موعدك. وما فيه قطع غيار والسيارة واقفة؟ لك سيارة بديلة أو تعويض، حسب أسئلة وزارة التجارة.", "video-product-recall.html", "وكالة"),
+         "سيارتك عليها استدعاء؟ الإصلاح مجاني وما يتعدى يوم عمل من موعدك. وما فيه قطع غيار والسيارة واقفة؟ لك سيارة بديلة أو تعويض، حسب أسئلة وزارة التجارة.", "replacement-car-agency-saudi.html", "وكالة"),
         ("رسوم خدمة في مطعم", "المطعم أضاف رسوم خدمة على الفاتورة.", "رد رسوم الخدمة",
          "رسوم الخدمة في المطاعم ممنوعة.", "restaurant-service-fee-saudi.html", "مطعم"),
         ("ما فيه دفع بالشبكة", "المحل ما يوفر الدفع الإلكتروني.", "توفير الدفع الإلكتروني", "", ""),
